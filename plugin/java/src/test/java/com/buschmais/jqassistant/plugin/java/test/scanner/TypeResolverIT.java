@@ -1,18 +1,14 @@
 package com.buschmais.jqassistant.plugin.java.test.scanner;
 
-import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
 
 import com.buschmais.jqassistant.core.shared.map.MapBuilder;
 import com.buschmais.jqassistant.plugin.common.api.model.ArtifactDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.DependsOnDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.FileDescriptor;
-import com.buschmais.jqassistant.plugin.common.impl.scanner.filesystem.LocalFileResource;
 import com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeClassFileDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeDescriptor;
-import com.buschmais.jqassistant.plugin.java.api.scanner.JavaScope;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
 import com.buschmais.jqassistant.plugin.java.test.set.scanner.resolver.A;
 import com.buschmais.jqassistant.plugin.java.test.set.scanner.resolver.B;
@@ -256,21 +252,13 @@ class TypeResolverIT extends AbstractJavaPluginIT {
      */
     @Test
     void duplicateTypeInSameArtifact() {
-        File directory = getClassesDirectory(A.class);
         final String resource = "/" + A.class.getName()
             .replace(".", "/") + ".class";
-        final File file = new File(directory, resource);
-        try (LocalFileResource localFileResource = new LocalFileResource(file)) {
-            scanClasses("a1", B.class);
-            execute("a1", (artifact, scanner) -> {
-                List<FileDescriptor> result = new ArrayList<>();
-                FileDescriptor fileDescriptor1 = scanner.scan(localFileResource, "/1.0" + resource, JavaScope.CLASSPATH);
-                FileDescriptor fileDescriptor2 = scanner.scan(localFileResource, resource, JavaScope.CLASSPATH);
-                result.add(fileDescriptor1);
-                result.add(fileDescriptor2);
-                return result;
-            });
-        }
+
+        scanClasses(B.class);
+        scanClassPathResource(resource, "/1.0" + resource);
+        scanClassPathResource(resource);
+
         store.beginTransaction();
         List<? extends TypeClassFileDescriptor> descriptors = query("MATCH (t:Type) WHERE t.fqn ends with '.A' RETURN t ORDER BY t.fqn").getColumn("t");
 

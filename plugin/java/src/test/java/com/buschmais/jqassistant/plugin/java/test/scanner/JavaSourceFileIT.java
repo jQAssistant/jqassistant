@@ -6,7 +6,6 @@ import java.util.Map;
 import com.buschmais.jqassistant.core.scanner.api.Scanner;
 import com.buschmais.jqassistant.plugin.common.api.model.FileDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeClassFileDescriptor;
-import com.buschmais.jqassistant.plugin.java.api.scanner.JavaScope;
 import com.buschmais.jqassistant.plugin.java.impl.scanner.ClassFileScannerPlugin;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
 import com.buschmais.jqassistant.plugin.java.test.set.scanner.pojo.Pojo;
@@ -16,7 +15,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import static com.buschmais.jqassistant.core.scanner.api.DefaultScope.NONE;
 import static java.util.Collections.emptyMap;
-import static java.util.Collections.singletonList;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class JavaSourceFileIT extends AbstractJavaPluginIT {
@@ -30,10 +28,7 @@ class JavaSourceFileIT extends AbstractJavaPluginIT {
         File testSourceDirectory = new File(testClassesDirectory, "../../src/test/java");
         scanner.scan(testSourceDirectory, null, NONE);
 
-        execute(ARTIFACT_ID, (artifact, s) -> {
-            scanner.scan(testSourceDirectory, null, NONE);
-            return singletonList(scanner.scan(Pojo.class, Pojo.class.getName(), JavaScope.CLASSPATH));
-        }, scanner);
+        scanClassPathDirectory(getClassesDirectory(JavaSourceFileIT.class));
 
         store.beginTransaction();
         TestResult testResult = query("MATCH (t:Java:ByteCode:Type:Class{fqn:$fqn}) RETURN t", Map.of("fqn", Pojo.class.getName()));

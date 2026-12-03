@@ -1,8 +1,6 @@
-package com.buschmais.jqassistant.plugin.common.impl.scanner.filesystem;
+package com.buschmais.jqassistant.plugin.common.api.scanner.filesystem;
 
 import java.io.IOException;
-
-import com.buschmais.jqassistant.plugin.common.api.scanner.filesystem.DirectoryResource;
 
 /**
  * Represents a local directory resource.
