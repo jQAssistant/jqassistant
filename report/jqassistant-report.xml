@@ -3,11 +3,11 @@
   <context>
     <build>
       <name>jQAssistant Parent</name>
-      <timestamp>2026-11-28T16:30:05.617Z</timestamp>
+      <timestamp>2026-12-03T18:20:16.956Z</timestamp>
       <properties></properties>
     </build>
   </context>
-  <group id="jqa-legal" date="2026-11-28T16:38:17">
+  <group id="jqa-legal" date="2026-12-03T18:28:31">
     <constraint id="jqa-legal:license:is-correctly-defined">
       <description>The license definition seems to be wrong. Please ensure
 to declare the license in this project as follows:
@@ -58,7 +58,7 @@ to declare the license in this project as follows:
       </verificationResult>
       <status level="0">failure</status>
       <severity level="2">major</severity>
-      <duration>186</duration>
+      <duration>175</duration>
     </constraint>
     <constraint id="jqa-legal:license:only-one-in-pom">
       <description>A jQAssistant project must have exactly one license specified in
@@ -116,7 +116,7 @@ specified.</description>
       </verificationResult>
       <status level="1">warning</status>
       <severity level="3">minor</severity>
-      <duration>93</duration>
+      <duration>89</duration>
     </constraint>
     <concept id="jqa-maven-constraints:mark-root-project" abstract="false">
       <description>This concept labels the parent Maven POM of a Maven Project with
@@ -144,7 +144,7 @@ on the root Maven POM of a Maven project.</description>
       </verificationResult>
       <status level="2">success</status>
       <severity level="0">blocker</severity>
-      <duration>111</duration>
+      <duration>91</duration>
     </concept>
     <constraint id="jqa-legal:license:exists">
       <description>It must exist in the root directory of the project a
@@ -175,14 +175,14 @@ the project uses.</description>
       </verificationResult>
       <status level="2">success</status>
       <severity level="3">minor</severity>
-      <duration>41</duration>
+      <duration>35</duration>
       <required-concept id="jqa-maven-constraints:mark-root-project">
         <status level="2">success</status>
       </required-concept>
     </constraint>
-    <duration>672</duration>
+    <duration>588</duration>
   </group>
-  <group id="jqa-logging" date="2026-11-28T16:38:18">
+  <group id="jqa-logging" date="2026-12-03T18:28:32">
     <constraint id="jqa-logging:IllegalUsageOfSystemOutAndErr">
       <description>System.out or System.err should not be used for logging</description>
       <verificationResult>
@@ -216,7 +216,7 @@ the project uses.</description>
       </verificationResult>
       <status level="2">success</status>
       <severity level="4">info</severity>
-      <duration>64</duration>
+      <duration>54</duration>
     </concept>
     <concept id="jqa-logging:Logger" abstract="false">
       <description>Abstract anchor for all logging framework providers.</description>
@@ -254,7 +254,7 @@ the project uses.</description>
       </verificationResult>
       <status level="2">success</status>
       <severity level="4">info</severity>
-      <duration>37</duration>
+      <duration>33</duration>
       <required-concept id="jqa-logging:Logger">
         <status level="2">success</status>
       </required-concept>
@@ -268,14 +268,14 @@ the project uses.</description>
       </verificationResult>
       <status level="2">success</status>
       <severity level="2">major</severity>
-      <duration>112</duration>
+      <duration>67</duration>
       <required-concept id="jqa-logging:Slf4j">
         <status level="2">success</status>
       </required-concept>
     </constraint>
-    <duration>409</duration>
+    <duration>334</duration>
   </group>
-  <group id="jqa-maven-constraints" date="2026-11-28T16:38:18">
+  <group id="jqa-maven-constraints" date="2026-12-03T18:28:32">
     <constraint id="jqa-maven-constraints:project-name">
       <description>The name of the project must be given in the Maven project. Furthermore
 the name must start with JQAssistant.
@@ -291,7 +291,7 @@ present in the parent POM:
       </verificationResult>
       <status level="2">success</status>
       <severity level="3">minor</severity>
-      <duration>41</duration>
+      <duration>61</duration>
     </constraint>
     <constraint id="jqa-maven-constraints:java-compiler-target-version">
       <description>The Maven Compiler plugin must NOT define a Java bytecode target version other than
@@ -304,7 +304,7 @@ only Java 11 is available.</description>
       </verificationResult>
       <status level="2">success</status>
       <severity level="1">critical</severity>
-      <duration>160</duration>
+      <duration>150</duration>
     </constraint>
     <constraint id="jqa-maven-constraints:organisation-present">
       <description>The information on the organisation of the jQAssistant project
@@ -345,7 +345,7 @@ in the toplevel POM of the Maven project.
       </verificationResult>
       <status level="2">success</status>
       <severity level="2">major</severity>
-      <duration>148</duration>
+      <duration>134</duration>
       <required-concept id="jqa-maven-constraints:mark-root-project">
         <status level="2">success</status>
       </required-concept>
@@ -378,7 +378,7 @@ Example: &lt;version&gt;1.9&lt;/version&gt;</description>
       </verificationResult>
       <status level="2">success</status>
       <severity level="3">minor</severity>
-      <duration>135</duration>
+      <duration>120</duration>
     </constraint>
     <constraint id="jqa-maven-constraints:homepage">
       <description>The homepage of jQAssistant must be defined as the homepage of
@@ -393,7 +393,7 @@ present in the parent POM:
       </verificationResult>
       <status level="2">success</status>
       <severity level="3">minor</severity>
-      <duration>109</duration>
+      <duration>149</duration>
     </constraint>
     <constraint id="jqa-maven-constraints:scm-connection-declaration">
       <description>The SCM section of this jQAssistant project seems to be not correct. Please
@@ -427,7 +427,7 @@ The SCM section of this project should be similar to this one:
       </verificationResult>
       <status level="2">success</status>
       <severity level="0">blocker</severity>
-      <duration>61</duration>
+      <duration>66</duration>
     </constraint>
     <concept id="jqa-maven-constraints:jQAssistantArtifact" abstract="false">
       <description>This concept labels all artifacts with a groupId starting with "com.buschmais.jqassistant" with "jQAssistant".</description>
@@ -2092,7 +2092,7 @@ The SCM section of this project should be similar to this one:
       </verificationResult>
       <status level="2">success</status>
       <severity level="0">blocker</severity>
-      <duration>82</duration>
+      <duration>96</duration>
     </concept>
     <constraint id="jqa-maven-constraints:AvoidDependenciesTojQAssistantTestArtifacts">
       <description>The main artifact created by a jQAssistant Maven project must not depend on
@@ -2106,7 +2106,7 @@ Usually the reason is a missing "test" scope in the dependency declaration.</des
       </verificationResult>
       <status level="2">success</status>
       <severity level="1">critical</severity>
-      <duration>52</duration>
+      <duration>58</duration>
       <required-concept id="jqa-maven-constraints:jQAssistantArtifact">
         <status level="2">success</status>
       </required-concept>
@@ -2144,11 +2144,11 @@ Example:
       </verificationResult>
       <status level="2">success</status>
       <severity level="3">minor</severity>
-      <duration>86</duration>
+      <duration>78</duration>
     </constraint>
-    <duration>1129</duration>
+    <duration>954</duration>
   </group>
-  <group id="jqa-plugin:Default" date="2026-11-28T16:38:20">
+  <group id="jqa-plugin:Default" date="2026-12-03T18:28:33">
     <concept id="jqa-plugin:Label" abstract="false">
       <description>Adds the labels "XO" and "Label" to all interfaces representing XO labels.</description>
       <result>
@@ -3722,24 +3722,6 @@ Example:
             </column>
             <status level="2">success</status>
           </row>
-          <row key="a7de53e88a1c4f04ea422be9f4291350b5adcc71b7b6fa3914208d645fb8e3a2">
-            <column name="label.fqn">
-              <value>com.buschmais.jqassistant.plugin.maven3.api.model.MavenProjectParticipantDescriptor</value>
-            </column>
-            <status level="2">success</status>
-          </row>
-          <row key="890446ba7436e01694375cad0b87c156cb13f20ec00f33cba3124bd430b7c852">
-            <column name="label.fqn">
-              <value>com.buschmais.jqassistant.plugin.maven3.api.model.MavenDeveloperDescriptor</value>
-            </column>
-            <status level="2">success</status>
-          </row>
-          <row key="a733f35d7152a1e5de91d1bd4ff5f4f14ffd172d4f339bbd1cac58eaaf4dd4a9">
-            <column name="label.fqn">
-              <value>com.buschmais.jqassistant.plugin.maven3.api.model.MavenContributorDescriptor</value>
-            </column>
-            <status level="2">success</status>
-          </row>
           <row key="6904e19c6342584988d306ed6e4f414aba428f8968c347fb8216658f41aff88d">
             <column name="label.fqn">
               <value>com.buschmais.jqassistant.plugin.maven3.api.model.MavenPomDescriptor</value>
@@ -3887,6 +3869,24 @@ Example:
           <row key="626790e43ec026da3dba238303e3e34bb6abfab820b2c51967868a3e44548566">
             <column name="label.fqn">
               <value>com.buschmais.jqassistant.plugin.maven3.api.model.MavenPluginExecutionDescriptor</value>
+            </column>
+            <status level="2">success</status>
+          </row>
+          <row key="a7de53e88a1c4f04ea422be9f4291350b5adcc71b7b6fa3914208d645fb8e3a2">
+            <column name="label.fqn">
+              <value>com.buschmais.jqassistant.plugin.maven3.api.model.MavenProjectParticipantDescriptor</value>
+            </column>
+            <status level="2">success</status>
+          </row>
+          <row key="890446ba7436e01694375cad0b87c156cb13f20ec00f33cba3124bd430b7c852">
+            <column name="label.fqn">
+              <value>com.buschmais.jqassistant.plugin.maven3.api.model.MavenDeveloperDescriptor</value>
+            </column>
+            <status level="2">success</status>
+          </row>
+          <row key="a733f35d7152a1e5de91d1bd4ff5f4f14ffd172d4f339bbd1cac58eaaf4dd4a9">
+            <column name="label.fqn">
+              <value>com.buschmais.jqassistant.plugin.maven3.api.model.MavenContributorDescriptor</value>
             </column>
             <status level="2">success</status>
           </row>
@@ -4100,6 +4100,12 @@ Example:
             </column>
             <status level="2">success</status>
           </row>
+          <row key="8a56e0507402136b8ed87aba087e6d77c95eed538ad04183b8bf886cc7f1457c">
+            <column name="label.fqn">
+              <value>com.buschmais.jqassistant.plugin.yaml2.api.model.YMLItemDescriptor</value>
+            </column>
+            <status level="2">success</status>
+          </row>
           <row key="043cff3393254bb69e4a39e038058c955437c337e397374a74d1d00cfbb2c822">
             <column name="label.fqn">
               <value>com.buschmais.jqassistant.plugin.yaml2.api.model.YMLScalarDescriptor</value>
@@ -4139,12 +4145,6 @@ Example:
           <row key="d0e6ed8ce3bf7e96bf667eef24214c16aebdcc9f8174e822bfd2b50f43a1b68b">
             <column name="label.fqn">
               <value>com.buschmais.jqassistant.plugin.yaml2.api.model.YMLValueDescriptor</value>
-            </column>
-            <status level="2">success</status>
-          </row>
-          <row key="8a56e0507402136b8ed87aba087e6d77c95eed538ad04183b8bf886cc7f1457c">
-            <column name="label.fqn">
-              <value>com.buschmais.jqassistant.plugin.yaml2.api.model.YMLItemDescriptor</value>
             </column>
             <status level="2">success</status>
           </row>
@@ -4211,7 +4211,7 @@ Example:
       </verificationResult>
       <status level="2">success</status>
       <severity level="4">info</severity>
-      <duration>155</duration>
+      <duration>164</duration>
     </concept>
     <concept id="jqa-plugin:PluginDescriptor" abstract="false">
       <description>Adds a label "PluginDescriptor" to classpath resources "/META-INF/jqassistant-plugin.xml".</description>
@@ -4319,7 +4319,7 @@ Example:
       </verificationResult>
       <status level="2">success</status>
       <severity level="4">info</severity>
-      <duration>47</duration>
+      <duration>46</duration>
     </concept>
     <concept id="jqa-plugin:PluginDescriptorRegistersModel" abstract="false">
       <description>Creates a relationship REGISTERS_MODEL from /model/class-XML nodes to the corresponding model types.</description>
@@ -5045,7 +5045,7 @@ Example:
       </verificationResult>
       <status level="2">success</status>
       <severity level="4">info</severity>
-      <duration>340</duration>
+      <duration>251</duration>
       <required-concept id="jqa-plugin:PluginDescriptor">
         <status level="2">success</status>
       </required-concept>
@@ -5121,7 +5121,7 @@ Rationale: Reduce class loading/initialization time at startup in larger classpa
       </verificationResult>
       <status level="2">success</status>
       <severity level="4">info</severity>
-      <duration>64</duration>
+      <duration>51</duration>
       <required-concept id="jqa-plugin:PluginDescriptorRegistersModel">
         <status level="2">success</status>
       </required-concept>
@@ -5138,7 +5138,7 @@ Rationale: Reduce class loading/initialization time at startup in larger classpa
       </verificationResult>
       <status level="2">success</status>
       <severity level="2">major</severity>
-      <duration>93</duration>
+      <duration>79</duration>
       <required-concept id="jqa-plugin:PluginDescriptorRegistersModel">
         <status level="2">success</status>
       </required-concept>
@@ -5165,14 +5165,14 @@ descriptor must look like this
       </verificationResult>
       <status level="2">success</status>
       <severity level="2">major</severity>
-      <duration>97</duration>
+      <duration>111</duration>
       <required-concept id="jqa-plugin:PluginDescriptor">
         <status level="2">success</status>
       </required-concept>
     </constraint>
-    <duration>827</duration>
+    <duration>733</duration>
   </group>
-  <group id="jqa-project-layout" date="2026-11-28T16:38:20">
+  <group id="jqa-project-layout" date="2026-12-03T18:28:34">
     <constraint id="jqa-project-layout:documentation:releasenotes-exists">
       <description>There should be an Asciidoctor document for the release notes of this version.</description>
       <result>
@@ -5195,7 +5195,7 @@ descriptor must look like this
       </verificationResult>
       <status level="1">warning</status>
       <severity level="3">minor</severity>
-      <duration>100</duration>
+      <duration>104</duration>
     </constraint>
     <constraint id="jqa-project-layout:readme:exists">
       <description>It must exist in the root directory of the project a
@@ -5231,7 +5231,7 @@ the repositories.</description>
       </verificationResult>
       <status level="2">success</status>
       <severity level="3">minor</severity>
-      <duration>87</duration>
+      <duration>47</duration>
     </constraint>
     <constraint id="jqa-project-layout:editorconfig:exists">
       <description>Each repository should contain an editor config configuration file
@@ -5265,11 +5265,11 @@ details on '.editorconfig' see https://editorconfig.org/</description>
       </verificationResult>
       <status level="2">success</status>
       <severity level="3">minor</severity>
-      <duration>50</duration>
+      <duration>47</duration>
     </constraint>
-    <duration>251</duration>
+    <duration>210</duration>
   </group>
-  <group id="jqa-technical-debt" date="2026-11-28T16:38:21">
+  <group id="jqa-technical-debt" date="2026-12-03T18:28:34">
     <constraint id="jqa-technical-debt:CodeElementToBeRemoved">
       <description>Code elements annotated by "@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion" should have been removed in given version.</description>
       <result>
@@ -5335,7 +5335,7 @@ details on '.editorconfig' see https://editorconfig.org/</description>
       </verificationResult>
       <status level="0">failure</status>
       <severity level="2">major</severity>
-      <duration>798</duration>
+      <duration>563</duration>
     </constraint>
     <constraint id="jqa-technical-debt:CodeElementToBeRemovedInVersion">
       <description>Code elements annotated by "@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion" will be removed in the given version.</description>
@@ -5543,7 +5543,7 @@ details on '.editorconfig' see https://editorconfig.org/</description>
       </verificationResult>
       <status level="1">warning</status>
       <severity level="3">minor</severity>
-      <duration>691</duration>
+      <duration>620</duration>
     </constraint>
     <constraint id="java:TechnicalDebt">
       <description>Technical debt should be removed from code elements annotated by "@com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt".</description>
@@ -5651,8 +5651,8 @@ details on '.editorconfig' see https://editorconfig.org/</description>
       </verificationResult>
       <status level="0">failure</status>
       <severity level="2">major</severity>
-      <duration>298</duration>
+      <duration>242</duration>
     </constraint>
-    <duration>1799</duration>
+    <duration>1438</duration>
   </group>
 </jqassistant-report>
