@@ -43,6 +43,7 @@ import com.buschmais.jqassistant.core.scanner.api.configuration.Scan;
 import com.buschmais.jqassistant.core.scanner.impl.ScannerContextImpl;
 import com.buschmais.jqassistant.core.scanner.impl.ScannerImpl;
 import com.buschmais.jqassistant.core.scanner.spi.ScannerPluginRepository;
+import com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion;
 import com.buschmais.jqassistant.core.shared.artifact.ArtifactProvider;
 import com.buschmais.jqassistant.core.shared.configuration.ConfigurationBuilder;
 import com.buschmais.jqassistant.core.shared.configuration.ConfigurationMappingLoader;
@@ -93,6 +94,8 @@ public abstract class AbstractPluginIT {
 
     private static final File TEST_STORE_DIRECTORY = new File("target/jqassistant/test-store");
 
+    @Deprecated
+    @ToBeRemovedInVersion(major = 3, minor = 0)
     protected static final String ARTIFACT_ID = "artifact";
 
     private static ConfigSource mavenSettingsConfigSource;
@@ -283,6 +286,15 @@ public abstract class AbstractPluginIT {
         BaselineManager baselineManager = new BaselineManager(baselineConfiguration, baselineRepository);
         return new AnalyzerImpl(configuration.analyze(), pluginRepository.getClassLoader(), store, getRuleInterpreterPlugins(), baselineManager, reportPlugin,
             meterRegistry);
+    }
+
+    /**
+     * Determines the directory the current test class is located in (e.g. target/test-classes).
+     *
+     * @return The directory.
+     */
+    protected File getClassesDirectory() {
+        return getClassesDirectory(this.getClass());
     }
 
     /**
