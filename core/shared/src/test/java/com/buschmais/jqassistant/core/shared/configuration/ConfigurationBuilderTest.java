@@ -2,8 +2,6 @@ package com.buschmais.jqassistant.core.shared.configuration;
 
 import java.util.Map;
 
-import com.buschmais.jqassistant.core.shared.map.MapBuilder;
-
 import io.smallrye.config.ConfigMapping;
 import org.eclipse.microprofile.config.spi.ConfigSource;
 import org.junit.jupiter.api.Test;
@@ -20,17 +18,14 @@ class ConfigurationBuilderTest {
     static class TestMapping {
     }
 
-    private ConfigurationBuilder configurationBuilder = new ConfigurationBuilder("Test", 110);
+    private final ConfigurationBuilder configurationBuilder = new ConfigurationBuilder("Test", 110);
 
     @Test
     void properties() {
         configurationBuilder.with(TestMapping.class, "boolean-value", true);
         // null values must not override existing configuration properties
         configurationBuilder.with(TestMapping.class, "boolean-value", (Boolean) null);
-        Map<String, Object> map = MapBuilder.<String, Object>builder()
-            .entry("key.1", "value1")
-            .entry("key.2", "value2")
-            .build();
+        Map<String, Object> map = Map.of("key.1", "value1", "key.2", "value2");
         configurationBuilder.with(TestMapping.class, "map-value", map);
         configurationBuilder.with(TestMapping.class, "list-value", asList("element0", "element1"));
 

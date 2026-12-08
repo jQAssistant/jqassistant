@@ -1,10 +1,8 @@
 package com.buschmais.jqassistant.plugin.junit.test.scanner;
 
-import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-import com.buschmais.jqassistant.core.shared.map.MapBuilder;
 import com.buschmais.jqassistant.plugin.common.api.model.FileDescriptor;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
 import com.buschmais.jqassistant.plugin.junit.api.model.TestCaseDescriptor;
@@ -23,15 +21,13 @@ public class TestReportScannerIT extends AbstractJavaPluginIT {
     /**
      * Verifies that test reports files are scanned.
      *
-     * @throws java.io.IOException
-     *             If the test fails.
      */
     @Test
-    public void reportFile() throws IOException {
+    public void reportFile() {
         String testReportFile = "/TEST-com.buschmais.jqassistant.plugin.junit4.test.set.Example.xml";
         scanClassPathResource(JunitScope.TESTREPORTS, testReportFile);
         store.beginTransaction();
-        Map<String, Object> params = MapBuilder.<String, Object>builder().entry("fileName", testReportFile).build();
+        Map<String, Object> params = Map.of("fileName", testReportFile);
         List<FileDescriptor> fileDescriptors =
                 query("MATCH (suite:JUnit:File) where suite.fileName=$fileName RETURN suite", params).getColumn
                         ("suite");

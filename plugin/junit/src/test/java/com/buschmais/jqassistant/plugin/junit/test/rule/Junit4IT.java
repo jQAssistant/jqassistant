@@ -12,7 +12,6 @@ import com.buschmais.jqassistant.core.report.api.model.Row;
 import com.buschmais.jqassistant.core.rule.api.model.Concept;
 import com.buschmais.jqassistant.core.rule.api.model.Constraint;
 import com.buschmais.jqassistant.core.rule.api.model.RuleException;
-import com.buschmais.jqassistant.core.shared.map.MapBuilder;
 import com.buschmais.jqassistant.plugin.java.api.model.MethodDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeDescriptor;
 import com.buschmais.jqassistant.plugin.junit.test.set.junit4.Assertions4Junit4;
@@ -134,9 +133,7 @@ public class Junit4IT extends AbstractJunitIT {
         scanClasses(TestSuite.class, TestClass.class);
         assertThat(applyConcept("junit4:SuiteClass").getStatus(), equalTo(SUCCESS));
         store.beginTransaction();
-        Map<String, Object> params = MapBuilder.<String, Object>builder()
-            .entry("testClass", TestClass.class.getName())
-            .build();
+        Map<String, Object> params = Map.of("testClass", TestClass.class.getName());
         List<Object> suites = query("MATCH (s:Junit4:Suite:Class)-[:CONTAINS_TESTCLASS]->(testClass) WHERE testClass.fqn=$testClass RETURN s",
             params).getColumn("s");
         assertThat(suites, hasItem(typeDescriptor(TestSuite.class)));
@@ -153,10 +150,7 @@ public class Junit4IT extends AbstractJunitIT {
      */
     @Test
     public void suiteClassUnique() throws Exception {
-        Map<String, Object> params = MapBuilder.<String, Object>builder()
-            .entry("testClass", TestClass.class.getName())
-            .entry("suiteClass", TestSuite.class.getName())
-            .build();
+        Map<String, Object> params = Map.of("testClass", TestClass.class.getName(), "suiteClass", TestSuite.class.getName());
         scanClasses(TestSuite.class, TestClass.class);
         store.beginTransaction();
         // create existing relation with property
