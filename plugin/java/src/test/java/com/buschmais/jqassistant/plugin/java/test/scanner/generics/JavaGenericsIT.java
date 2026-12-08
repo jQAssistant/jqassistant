@@ -7,7 +7,6 @@ import java.util.AbstractList;
 import java.util.List;
 import java.util.Map;
 
-import com.buschmais.jqassistant.core.shared.map.MapBuilder;
 import com.buschmais.jqassistant.plugin.java.api.model.*;
 import com.buschmais.jqassistant.plugin.java.api.model.generics.*;
 import com.buschmais.jqassistant.plugin.java.impl.scanner.ClassFileScannerPlugin;
@@ -316,10 +315,7 @@ class JavaGenericsIT extends AbstractJavaPluginIT {
     void variableOfParameterizedType() {
         scanClasses(GenericFields.class);
         store.beginTransaction();
-        Map<String, Object> parameters = MapBuilder.<String, Object>builder()
-            .entry("typeName", "GenericFields")
-            .entry("variable", "parameterizedType")
-            .build();
+        Map<String, Object> parameters = Map.of("typeName", "GenericFields", "variable", "parameterizedType");
         List<VariableDescriptor> variables = query(
             "MATCH (:Type{name:$typeName})-[:DECLARES]->(:Java:ByteCode:Method)-[:DECLARES]->(variable:Variable{name:$variable}) RETURN variable",
             parameters).getColumn("variable");
@@ -339,10 +335,7 @@ class JavaGenericsIT extends AbstractJavaPluginIT {
     }
 
     private <T extends MemberDescriptor> T getMember(String typeName, String memberName) {
-        Map<String, Object> parameters = MapBuilder.<String, Object>builder()
-            .entry("typeName", typeName)
-            .entry("memberName", memberName)
-            .build();
+        Map<String, Object> parameters = Map.of("typeName", typeName, "memberName", memberName);
         List<T> members = query("MATCH (:Type{name:$typeName})-[:DECLARES]->(member:Java:ByteCode:Member{name:$memberName}) RETURN member",
             parameters).getColumn("member");
         assertThat(members).hasSize(1);

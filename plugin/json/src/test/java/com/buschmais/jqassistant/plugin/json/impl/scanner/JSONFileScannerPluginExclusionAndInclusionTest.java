@@ -1,11 +1,10 @@
 package com.buschmais.jqassistant.plugin.json.impl.scanner;
 
-import java.io.IOException;
+import java.util.HashMap;
 import java.util.Map;
 
 import com.buschmais.jqassistant.core.scanner.api.DefaultScope;
 import com.buschmais.jqassistant.core.scanner.api.ScannerContext;
-import com.buschmais.jqassistant.core.shared.map.MapBuilder;
 import com.buschmais.jqassistant.plugin.common.api.scanner.filesystem.FileResource;
 
 import org.junit.jupiter.api.Test;
@@ -24,10 +23,10 @@ class JSONFileScannerPluginExclusionAndInclusionTest {
     @Mock
     private FileResource fileResource;
 
-    private JSONFileScannerPlugin scannerPlugin = new JSONFileScannerPlugin();
+    private final JSONFileScannerPlugin scannerPlugin = new JSONFileScannerPlugin();
 
     @Test
-    void noFilePattern() throws IOException {
+    void noFilePattern() {
         configure(null, null);
 
         assertThat(scannerPlugin.accepts(fileResource, "test.txt", DefaultScope.NONE)).isFalse();
@@ -35,7 +34,7 @@ class JSONFileScannerPluginExclusionAndInclusionTest {
     }
 
     @Test
-    void includeFilePattern() throws IOException {
+    void includeFilePattern() {
         configure("*.json", null);
 
         assertThat(scannerPlugin.accepts(fileResource, "test.txt", DefaultScope.NONE)).isFalse();
@@ -43,7 +42,7 @@ class JSONFileScannerPluginExclusionAndInclusionTest {
     }
 
     @Test
-    void includeAndExcludeFilePattern() throws IOException {
+    void includeAndExcludeFilePattern() {
         configure("test.*", "*.json");
 
         assertThat(scannerPlugin.accepts(fileResource, "test.txt", DefaultScope.NONE)).isTrue();
@@ -51,7 +50,7 @@ class JSONFileScannerPluginExclusionAndInclusionTest {
     }
 
     @Test
-    void includeWithDirectoryPart() throws Exception {
+    void includeWithDirectoryPart() {
         configure("*/data/test.*", null);
 
         assertThat(scannerPlugin.accepts(fileResource, "test/data/test.txt", DefaultScope.NONE)).isTrue();
@@ -59,7 +58,7 @@ class JSONFileScannerPluginExclusionAndInclusionTest {
     }
 
     @Test
-    void excludeWithDirectoryPart() throws Exception {
+    void excludeWithDirectoryPart() {
         configure(null, "*/data/test.*");
 
         assertThat(scannerPlugin.accepts(fileResource, "test/data/test.txt", DefaultScope.NONE)).isFalse();
@@ -67,9 +66,13 @@ class JSONFileScannerPluginExclusionAndInclusionTest {
     }
 
     private void configure(String inclusionPattern, String exclusionPattern) {
-        Map<String, Object> properties =
-            MapBuilder.<String, Object>builder().entry(JSONFileScannerPlugin.PROPERTY_INCLUDE, inclusionPattern)
-                .entry(JSONFileScannerPlugin.PROPERTY_EXCLUDE, exclusionPattern).build();
+        Map<String, Object> properties = new HashMap<>();
+        if (inclusionPattern != null) {
+            properties.put(JSONFileScannerPlugin.PROPERTY_INCLUDE, inclusionPattern);
+        }
+        if (exclusionPattern != null) {
+            properties.put(JSONFileScannerPlugin.PROPERTY_EXCLUDE, exclusionPattern);
+        }
 
         scannerPlugin.configure(context, properties);
     }

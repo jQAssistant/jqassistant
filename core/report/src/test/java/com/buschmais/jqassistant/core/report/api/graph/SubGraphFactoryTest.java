@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.core.report.api.graph;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -13,7 +14,6 @@ import com.buschmais.jqassistant.core.report.api.model.Result;
 import com.buschmais.jqassistant.core.report.api.model.Row;
 import com.buschmais.jqassistant.core.rule.api.model.Concept;
 import com.buschmais.jqassistant.core.rule.api.model.ExecutableRule;
-import com.buschmais.jqassistant.core.shared.map.MapBuilder;
 import com.buschmais.xo.api.CompositeObject;
 import com.buschmais.xo.neo4j.api.model.Neo4jLabel;
 import com.buschmais.xo.neo4j.api.model.Neo4jNode;
@@ -46,88 +46,81 @@ public class SubGraphFactoryTest {
 
     @Test
     public void nodeAndRelationship() throws ReportException {
-        MapBuilder<String, Column<?>> builder = MapBuilder.builder();
+        Map<String, Column<?>> builder = new HashMap<>();
 
-        Map<String, Object> nodeProperties = MapBuilder.<String, Object>builder()
-            .entry("nodeKey", "value")
-            .build();
-        builder.entry("node", toColumn(getNeo4jNode(1l, nodeProperties, "Test1", "Test2")));
-        Map<String, Object> relationshipProperties = MapBuilder.<String, Object>builder()
-            .entry("relationshipKey", "value")
-            .build();
-        builder.entry("relation", toColumn(getNeo4jRelationship(1l, relationshipProperties, "TEST")));
-        Row row = toRow(concept, builder.build(), SUCCESS, Optional.empty());
+        Map<String, Object> nodeProperties = Map.of("nodeKey", "value");
+        builder.put("node", toColumn(getNeo4jNode(1L, nodeProperties, "Test1", "Test2")));
+        Map<String, Object> relationshipProperties = Map.of("relationshipKey", "value");
+        builder.put("relation", toColumn(getNeo4jRelationship(1L, relationshipProperties, "TEST")));
+        Row row = toRow(concept, builder, SUCCESS, Optional.empty());
         Result<ExecutableRule> result = Result.builder()
             .row(row)
             .build();
 
         SubGraph graph = factory.createSubGraph(result);
 
-        assertThat(graph.getId()).isEqualTo(-1l);
+        assertThat(graph.getId()).isEqualTo(-1L);
         assertThat(graph.getParent()).isNull();
         assertThat(graph.getSubGraphs()).isEmpty();
 
         Map<Long, Node> nodes = graph.getNodes();
         assertThat(nodes).hasSize(1);
-        Node node = nodes.get(1l);
-        assertThat(node.getId()).isEqualTo(1l);
+        Node node = nodes.get(1L);
+        assertThat(node.getId()).isEqualTo(1L);
         assertThat(node.getLabels()).containsExactly("Test1", "Test2");
         assertThat(node.getProperties()).isEqualTo(nodeProperties);
 
         Map<Long, Relationship> relationships = graph.getRelationships();
         assertThat(relationships).hasSize(1);
-        Relationship relationship = relationships.get(1l);
-        assertThat(relationship.getId()).isEqualTo(1l);
+        Relationship relationship = relationships.get(1L);
+        assertThat(relationship.getId()).isEqualTo(1L);
         assertThat(relationship.getType()).isEqualTo("TEST");
         assertThat(relationship.getProperties()).isEqualTo(relationshipProperties);
     }
 
     @Test
     public void collectionOfNodesAndCollectionOfRelationships() throws ReportException {
-        MapBuilder<String, Column<?>> builder = MapBuilder.builder();
+        Map<String, Column<?>> builder = new HashMap<>();
 
-        builder.entry("nodes", toColumn(asList(asList(getNeo4jNode(1l), getNeo4jNode(2l)))));
-        builder.entry("relations", toColumn(asList(asList(getNeo4jRelationship(1l, "TEST"), getNeo4jRelationship(2l, "TEST")))));
-        Row row = toRow(concept, builder.build(), SUCCESS, Optional.empty());
+        builder.put("nodes", toColumn(asList(asList(getNeo4jNode(1L), getNeo4jNode(2L)))));
+        builder.put("relations", toColumn(asList(asList(getNeo4jRelationship(1L, "TEST"), getNeo4jRelationship(2L, "TEST")))));
+        Row row = toRow(concept, builder, SUCCESS, Optional.empty());
         Result<ExecutableRule> result = Result.builder()
             .row(row)
             .build();
 
         SubGraph graph = factory.createSubGraph(result);
 
-        assertThat(graph.getId()).isEqualTo(-1l);
+        assertThat(graph.getId()).isEqualTo(-1L);
         assertThat(graph.getParent()).isNull();
         assertThat(graph.getSubGraphs()).isEmpty();
 
         Map<Long, Node> nodes = graph.getNodes();
         assertThat(nodes).hasSize(2);
-        Node node1 = nodes.get(1l);
-        assertThat(node1.getId()).isEqualTo(1l);
-        Node node2 = nodes.get(2l);
-        assertThat(node2.getId()).isEqualTo(2l);
+        Node node1 = nodes.get(1L);
+        assertThat(node1.getId()).isEqualTo(1L);
+        Node node2 = nodes.get(2L);
+        assertThat(node2.getId()).isEqualTo(2L);
 
         Map<Long, Relationship> relationships = graph.getRelationships();
         assertThat(relationships).hasSize(2);
-        Relationship relationship1 = relationships.get(1l);
-        assertThat(relationship1.getId()).isEqualTo(1l);
-        Relationship relationship2 = relationships.get(2l);
-        assertThat(relationship2.getId()).isEqualTo(2l);
+        Relationship relationship1 = relationships.get(1L);
+        assertThat(relationship1.getId()).isEqualTo(1L);
+        Relationship relationship2 = relationships.get(2L);
+        assertThat(relationship2.getId()).isEqualTo(2L);
     }
 
     @Test
     public void virtualNode() throws ReportException {
-        Map<Object, Object> properties = MapBuilder.builder()
-            .entry("key", "value")
-            .build();
-        Map<String, Object> virtualNode = MapBuilder.<String, Object>builder() //
-            .entry("role", "node") //
-            .entry("label", "Virtual Node") //
-            .entry("labels", singletonList("Test")) //
-            .entry("properties", properties) //
-            .build();
-        MapBuilder<String, Column<?>> builder = MapBuilder.builder();
-        builder.entry("nodes", toColumn(singletonList(virtualNode)));
-        Row row = toRow(concept, builder.build(), SUCCESS, Optional.empty());
+        Map<Object, Object> properties = Map.of("key", "value");
+        Map<String, Object> virtualNode = Map.of(
+            "role", "node",
+            "label", "Virtual Node",
+            "labels", singletonList("Test"),
+            "properties", properties);
+        Map<String, Column<?>> builder = new HashMap<>();
+        builder.put("nodes", toColumn(singletonList(virtualNode)));
+        Row row = toRow(concept, builder, SUCCESS, Optional.empty());
         Result<ExecutableRule> result = Result.builder()
             .row(row)
             .build();
@@ -136,9 +129,9 @@ public class SubGraphFactoryTest {
 
         Map<Long, Node> nodes = graph.getNodes();
         assertThat(nodes.size()).isEqualTo(1);
-        Node node = nodes.get(-1l);
+        Node node = nodes.get(-1L);
         assertThat(node).isNotNull();
-        assertThat(node.getId()).isEqualTo(-1l);
+        assertThat(node.getId()).isEqualTo(-1L);
         assertThat(node.getLabel()).isEqualTo("Virtual Node");
         assertThat(node.getLabels()).containsExactly("Test");
         assertThat(node.getProperties()).isEqualTo(properties);
@@ -146,20 +139,17 @@ public class SubGraphFactoryTest {
 
     @Test
     public void virtualRelationship() throws ReportException {
-        Map<Object, Object> properties = MapBuilder.builder()
-            .entry("key", "value")
-            .build();
-        Map<String, Object> virtualNode = MapBuilder.<String, Object>builder() //
-            .entry("role", "relationship") //
-            .entry("label", "Virtual Relationship") //
-            .entry("type", "TEST") //
-            .entry("properties", properties) //
-            .entry("startNode", getNeo4jNode(1l)) //
-            .entry("endNode", getNeo4jNode(2l)) //
-            .build();
-        MapBuilder<String, Column<?>> builder = MapBuilder.builder();
-        builder.entry("relationships", toColumn(singletonList(virtualNode)));
-        Row row = toRow(concept, builder.build(), SUCCESS, Optional.empty());
+        Map<Object, Object> properties = Map.of("key", "value");
+        Map<String, Object> virtualNode = Map.of(
+            "role", "relationship",
+            "label", "Virtual Relationship",
+            "type", "TEST",
+            "properties", properties,
+            "startNode", getNeo4jNode(1L),
+            "endNode", getNeo4jNode(2L));
+        Map<String, Column<?>> builder = new HashMap<>();
+        builder.put("relationships", toColumn(singletonList(virtualNode)));
+        Row row = toRow(concept, builder, SUCCESS, Optional.empty());
         Result<ExecutableRule> result = Result.builder()
             .row(row)
             .build();
@@ -168,33 +158,30 @@ public class SubGraphFactoryTest {
 
         Map<Long, Relationship> relationships = graph.getRelationships();
         assertThat(relationships.size()).isEqualTo(1);
-        Relationship relationship = relationships.get(-1l);
+        Relationship relationship = relationships.get(-1L);
         assertThat(relationship).isNotNull();
-        assertThat(relationship.getId()).isEqualTo(-1l);
+        assertThat(relationship.getId()).isEqualTo(-1L);
         assertThat(relationship.getLabel()).isEqualTo("Virtual Relationship");
         assertThat(relationship.getType()).isEqualTo("TEST");
         assertThat(relationship.getProperties()).isEqualTo(properties);
         Node startNode = relationship.getStartNode();
         assertThat(startNode).isNotNull();
-        assertThat(startNode.getId()).isEqualTo(1l);
+        assertThat(startNode.getId()).isEqualTo(1L);
         Node endNode = relationship.getEndNode();
         assertThat(endNode).isNotNull();
-        assertThat(endNode.getId()).isEqualTo(2l);
+        assertThat(endNode.getId()).isEqualTo(2L);
     }
 
     @Test
     public void subGraph() throws ReportException {
-        Map<String, Object> virtualGraph = MapBuilder.<String, Object>builder() //
-            .entry("role", "graph") //
-            .entry("label", "Virtual Graph") //
-            .entry("parent", getNeo4jNode(0l)) //
-            .entry("nodes", singletonList(getNeo4jNode(1l))) //
-            .entry("relationships", singletonList(getNeo4jRelationship(1l, "TEST"))) //
-            .build();
+        Map<String, Object> virtualGraph = Map.of(
+            "role", "graph",
+            "label", "Virtual Graph",
+            "parent", getNeo4jNode(0L),
+            "nodes", singletonList(getNeo4jNode(1L)),
+            "relationships", singletonList(getNeo4jRelationship(1L, "TEST")));
 
-        Map<String, Column<?>> columns = MapBuilder.<String, Column<?>>builder()
-            .entry("graph", toColumn(virtualGraph))
-            .build();
+        Map<String, Column<?>> columns = Map.of("graph", toColumn(virtualGraph));
         Row row = toRow(concept, columns, SUCCESS, Optional.empty());
 
         Result<ExecutableRule> result = Result.builder()
@@ -209,33 +196,32 @@ public class SubGraphFactoryTest {
 
         Map<Long, SubGraph> subGraphs = graph.getSubGraphs();
         assertThat(subGraphs).hasSize(1);
-        SubGraph subGraph = subGraphs.get(-2l);
-        assertThat(subGraph.getId()).isEqualTo(-2l);
+        SubGraph subGraph = subGraphs.get(-2L);
+        assertThat(subGraph.getId()).isEqualTo(-2L);
         assertThat(subGraph.getLabel()).isEqualTo("Virtual Graph");
         Node parent = subGraph.getParent();
         assertThat(parent).isNotNull();
-        assertThat(parent.getId()).isEqualTo(0l);
+        assertThat(parent.getId()).isEqualTo(0L);
 
         Map<Long, Node> nodes = subGraph.getNodes();
         assertThat(nodes).hasSize(1);
-        Node node1 = nodes.get(1l);
-        assertThat(node1.getId()).isEqualTo(1l);
+        Node node1 = nodes.get(1L);
+        assertThat(node1.getId()).isEqualTo(1L);
 
         Map<Long, Relationship> relationships = subGraph.getRelationships();
         assertThat(relationships).hasSize(1);
-        Relationship relationship1 = relationships.get(1l);
-        assertThat(relationship1.getId()).isEqualTo(1l);
+        Relationship relationship1 = relationships.get(1L);
+        assertThat(relationship1.getId()).isEqualTo(1L);
     }
 
     @Test
     public void compositeObject() throws ReportException {
         CompositeObject compositeObject = mock(CompositeObject.class);
-        Neo4jNode neo4jNode = getNeo4jNode(1l, "Test");
+        Neo4jNode neo4jNode = getNeo4jNode(1L, "Test");
         doReturn(neo4jNode).when(compositeObject)
             .getDelegate();
-        MapBuilder<String, Column<?>> builder = MapBuilder.builder();
-        builder.entry("nodes", toColumn(singletonList(compositeObject)));
-        Row row = toRow(concept, builder.build(), SUCCESS, Optional.empty());
+        Map<String, Column<?>> builder = Map.of("nodes", toColumn(singletonList(compositeObject)));
+        Row row = toRow(concept, builder, SUCCESS, Optional.empty());
         Result<ExecutableRule> result = Result.builder()
             .row(row)
             .build();
@@ -244,9 +230,9 @@ public class SubGraphFactoryTest {
 
         Map<Long, Node> nodes = graph.getNodes();
         assertThat(nodes).isNotEmpty();
-        Node node = nodes.get(1l);
+        Node node = nodes.get(1L);
         assertThat(node).isNotNull();
-        assertThat(node.getId()).isEqualTo(1l);
+        assertThat(node.getId()).isEqualTo(1L);
         assertThat(node.getLabels()).containsExactly("Test");
     }
 
