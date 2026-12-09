@@ -152,6 +152,8 @@ Pure bug fixes, refactorings without structural impact and dependency bumps usua
 - Branch from `master` (bug fixes for older lines go to `bugfix/*`). Branch names usually start with the issue
   number, e.g. `1392-custom-assert-method`.
 - Commit messages and PR titles reference the GitHub issue: `#<issue> <imperative summary>` (arc42 CO-5).
+- Commits created by AI agents end with a `Co-Authored-By:` trailer naming the agent (e.g.
+  `Co-Authored-By: Claude <noreply@anthropic.com>`); PR descriptions created by AI agents state that they were generated.
 - For non-trivial changes an issue should exist before a PR is opened.
 - Do not bump dependency versions as part of unrelated changes (Dependabot handles version bumps); never change the
   parent `jqassistant-build` version or project version unless asked (arc42 CO-1).
