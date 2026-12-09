@@ -9,7 +9,7 @@ Thus the deployment view describes how jQAssistant is distributed and how its ar
 
 === 7.1. Infrastructure Level 1
 
-[plantuml,07_deployment,svg]
+[plantuml,07_deployment]
 ----
 include::../plantuml/07_deployment.puml[]
 ----

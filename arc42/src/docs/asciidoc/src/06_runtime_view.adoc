@@ -11,7 +11,7 @@ The participants are the building blocks described in <<section-building-block-v
 Before any task is executed, the configuration is loaded and the plugins are resolved and initialized.
 The scenario shows the command line utility, the Maven plugin works in the same way (using the Maven project model and the Maven repository session of the build).
 
-[plantuml,06_bootstrap,svg]
+[plantuml,06_bootstrap]
 ----
 include::../plantuml/06_bootstrap.puml[]
 ----
@@ -28,7 +28,7 @@ The exit code of the command line utility is `0` on success, `1` for configurati
 A scan imports items (files, directories, URLs or - within Maven - the Maven project) into the store.
 The example shows a JAR file containing a Maven POM, which is processed by several scanner plugins of different plugins.
 
-[plantuml,06_scan,svg]
+[plantuml,06_scan]
 ----
 include::../plantuml/06_scan.puml[]
 ----
@@ -44,7 +44,7 @@ Plugins may declare that they require a descriptor created by another plugin (`@
 
 The analysis executes the selected rules against the store and reports the results.
 
-[plantuml,06_analyze,svg]
+[plantuml,06_analyze]
 ----
 include::../plantuml/06_analyze.puml[]
 ----
@@ -64,7 +64,7 @@ Results of constraints (and selected concepts) are matched against the baseline,
 Within a Maven reactor build the goals of the jQAssistant Maven plugin are executed for each module.
 jQAssistant aggregates the modules of a project, so that the analysis covers all modules at once.
 
-[plantuml,06_maven_reactor,svg]
+[plantuml,06_maven_reactor]
 ----
 include::../plantuml/06_maven_reactor.puml[]
 ----

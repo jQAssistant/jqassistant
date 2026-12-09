@@ -14,7 +14,7 @@ The following aspects are out of scope of jQAssistant:
 
 === 3.1. Business Context
 
-[plantuml,03_business_context,svg]
+[plantuml,03_business_context]
 ----
 include::../plantuml/03_business_context.puml[]
 ----
@@ -63,7 +63,7 @@ The supported artifact types depend on the active plugins.
 
 === 3.2. Technical Context
 
-[plantuml,03_technical_context,svg]
+[plantuml,03_technical_context]
 ----
 include::../plantuml/03_technical_context.puml[]
 ----

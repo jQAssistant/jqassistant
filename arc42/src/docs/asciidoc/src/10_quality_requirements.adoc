@@ -8,7 +8,7 @@ In addition to the quality goals, compatibility is included as it is an importan
 
 === 10.1. Quality Tree
 
-[plantuml,10_quality_tree,svg]
+[plantuml,10_quality_tree]
 ----
 include::../plantuml/10_quality_tree.puml[]
 ----

@@ -140,7 +140,8 @@ Pure bug fixes, refactorings without structural impact and dependency bumps usua
   from the folder structure). Add new ADRs to the overview table in `09_architecture_decisions.adoc`. Superseded ADRs
   are marked as such, not deleted.
 - Diagrams are PlantUML files in `arc42/src/docs/asciidoc/plantuml/`, named after their section (`05_core.puml`),
-  and included via `[plantuml,<name>,svg]`. In PlantUML labels `~` is an escape character, write `{user.home}`
+  and included via `[plantuml,<name>]` without a format; the format is set by the `plantuml-format` attribute in
+  `arc42/pom.xml` (SVG for HTML, PNG for Confluence). In PlantUML labels `~` is an escape character, write `{user.home}`
   instead of `~`.
 - Section 11.3/11.4 are generated from jQAssistant's own analysis results (`include::jQAssistant:...[]`); do not
   replace these includes with static content.
