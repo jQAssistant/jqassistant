@@ -17,10 +17,11 @@ Risks and debts which can be detected automatically are validated by jQAssistant
 Newer Neo4j versions (calendar versioning, e.g. 2025.x) require newer JDKs and may change APIs of the embedded database or Cypher syntax.
 |High
 |High
-|Store abstraction (XO, `core/neo4j`) encapsulates Neo4j specifics (ADR 9.4.1, 9.8.1); integration tests run against the supported Neo4j versions; rules of plugins avoid deprecated Cypher syntax.
+|Store abstraction (XO, `core/neo4j`) encapsulates Neo4j specifics (ADR 9.4.1, 9.8.2); integration tests run against the supported Neo4j version; rules of plugins avoid deprecated Cypher syntax.
 
 |TR-2
-|*End of life of Neo4j v4 / Java 11:* Neo4j v4.4 is no longer supported by Neo4j, but still bundled for users on JDK 11 (ADR 9.8.1).
+|*Resolved in 3.0 (ADR 9.8.2):* +
+*End of life of Neo4j v4 / Java 11:* Neo4j v4.4 is no longer supported by Neo4j, but was bundled for users on JDK 11 (ADR 9.8.1).
 Security fixes for Neo4j v4 are no longer available.
 |High
 |Medium
@@ -88,7 +89,7 @@ These engines may not keep up with new JDK versions.
 
 |TD-3
 |Two Neo4j variants (v4 and v5) have to be built, tested and released (ADR 9.8.1).
-|Drop the Neo4j v4 variant and the Java 11 baseline with the next major version (see TR-2).
+|Resolved in 3.0: the Neo4j v4 variant and the Java 11 baseline have been dropped (ADR 9.8.2).
 
 |TD-4
 |The `id` attribute of scanner plugins in `jqassistant-plugin.xml` is deprecated (since 2.2) but still supported.

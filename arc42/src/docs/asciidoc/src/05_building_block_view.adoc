@@ -92,7 +92,7 @@ Purpose/Responsibility::
 Support for basic technologies which are required by most users and by other plugins (e.g. file system scanning used by all file-based scanners).
 
 Interface(s)::
-Plugin descriptors, graph model (descriptors), rules (e.g. `java:*`, `maven3:*`), scanner scopes (e.g. `java:classpath`, `maven:repository`).
+Plugin descriptors, graph model (descriptors), rules (e.g. `java:*`, `maven:*`), scanner scopes (e.g. `java:classpath`, `maven:repository`).
 
 Fulfilled Requirements::
 R-1, R-5, R-10
@@ -158,7 +158,7 @@ Defines `ScannerPlugin` and `Scope`.
 |Management of the embedded Neo4j instance including the HTTP and Bolt connectors used by the `server` task.
 
 |`artifact-resolver`
-|Resolution of plugins and their dependencies from Maven repositories using Maven Resolver.
+|Resolution of plugins and their dependencies from Maven repositories using Maven Resolver (2.x).
 
 |`schemata`
 |XML and JSON schemas for plugin descriptors, rules, reports and baseline files.
@@ -203,7 +203,7 @@ include::../plantuml/05_plugins.puml[]
 |Model and rules for JUnit tests (e.g. test classes, test methods and assertions); scanner for JUnit XML test reports.
 
 |`maven`
-|Scanner and model for Maven projects, POMs, repositories and artifacts.
+|Scanner and model for Maven projects, POMs (including Maven 4.1.0 POMs), repositories and artifacts.
 |===
 
 ==== White Box Command Line Utility
@@ -215,8 +215,8 @@ include::../plantuml/05_plugins.puml[]
 |`application`
 |Command line parsing, configuration and the implementations of the tasks (`ScanTask`, `AnalyzeTask`, `ServerTask`, ...).
 
-|`neo4jv4`, `neo4jv5`
-|Distribution variants bundling Neo4j v4.x (JDK 11) or Neo4j v5.x (JDK 17 or later), see TC-2.
+|`neo4jv5`
+|Distribution bundling Neo4j v5.x (JDK 17 or later), see TC-2.
 
 |`assembly`
 |Packaging of the distribution archives (`*-distribution.zip`) including shell scripts.

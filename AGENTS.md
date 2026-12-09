@@ -19,7 +19,7 @@ Keep public contracts in `api`/`spi`; do not let `api` depend on `impl` (arc42 8
 
 ## Build and test
 
-Prerequisites: JDK 11, 17 (recommended) or 25, Maven 3.8+. Snapshot dependencies are resolved from the Sonatype OSS
+Prerequisites: JDK 17 (recommended) or 25, Maven 3.8+. Snapshot dependencies are resolved from the Sonatype OSS
 snapshot repository (see `readme.adoc`).
 
 ```shell
@@ -34,12 +34,17 @@ mvn verify -pl plugin/java -am
 
 # Run a single integration test in a module
 mvn verify -PIT -pl plugin/java -Dit.test=LambdaMethodIT -Dtest=NoSuchTest -Dsurefire.failIfNoSpecifiedTests=false
+
+# Run the Maven Invoker test for Maven 4.1.0 POMs (excluded from -PIT, requires a Maven 4 installation)
+mvn verify -Pmaven4-IT -Dmaven4.home=/path/to/maven4 -pl maven
 ```
 
-- The Neo4j version is selected by JDK: JDK 11 activates profile `neo4jv4` (Neo4j 4.4), JDK 17+ activates `neo4jv5`
-  (Neo4j 5.x). Code in `core` and `plugin` must work with both (arc42 TC-2, ADR 9.8.1).
-- The compiler target is Java 11 (`java.release`). Do not use language features or APIs newer than Java 11 outside of
+- Neo4j 5.x is the only supported Neo4j version; it is selected by profile `neo4jv5`, which is activated by JDK 17+
+  (arc42 TC-2, ADR 9.8.2).
+- The compiler target is Java 17 (`java.release`). Do not use language features or APIs newer than Java 17 outside of
   modules that are explicitly built for newer JDKs (arc42 TC-1).
+- The Maven plugin (`maven`) and the Maven scanner plugin (`plugin/maven`) are built against the Maven 4 API
+  (`maven-api.version`); `maven.version` is the minimum Maven version for building this project (enforcer).
 - Prefer running the narrowest build that covers a change (`-pl ... -am`); only run the full `-PIT` build when
   changes affect several modules or distributions.
 - Checkstyle (`jqa-code-style.xml` from `jqassistant-build`) runs during the build and covers test sources too – a
@@ -71,8 +76,8 @@ The underlying concepts are described in arc42 section 8 "Cross-cutting Concepts
 Plugin concept and rule model: arc42 8.2 and 8.3.
 
 - Rules live in `src/main/resources/META-INF/jqassistant-rules/` as XML (or YAML), declared in the plugin descriptor.
-  Rule IDs are namespaced by plugin (e.g. `java:TestMethod`, `junit5:TestClass`).
-- Cypher must be valid for both Neo4j 4.4 and 5.x. Expensive concepts that write large numbers of relations use
+  Rule IDs are namespaced by plugin (e.g. `java:TestMethod`, `junit5:TestClass`, `maven:*`).
+- Cypher must be valid for Neo4j 5.x. Expensive concepts that write large numbers of relations use
   `CALL { ... } IN TRANSACTIONS` (see `java-classpath.xml`, arc42 8.6).
 - Every new or changed concept/constraint needs an integration test and documentation (rule descriptions are rendered
   into the manual).
@@ -80,7 +85,7 @@ Plugin concept and rule model: arc42 8.2 and 8.3.
 ## Testing
 
 - Test infrastructure overview: arc42 8.10.
-- Unit tests: `*Test`, JUnit 5 and Mockito.
+- Unit tests: `*Test`, JUnit Jupiter (JUnit 6) and Mockito.
 - Use AssertJ (`org.assertj.core.api.Assertions.assertThat`) for all assertions. Do not write new assertions with
   Hamcrest or JUnit `Assertions`.
 - Existing tests using Hamcrest are to be migrated: when touching such a test class, rewrite all of its assertions to
@@ -150,7 +155,8 @@ Pure bug fixes, refactorings without structural impact and dependency bumps usua
 
 ## Git and pull requests
 
-- Branch from `master` (bug fixes for older lines go to `bugfix/*`). Branch names usually start with the issue
+- Branch from `master` (bug fixes for older lines go to `bugfix/*`, the next major version is developed on
+  `release/*`, e.g. `release/3.0`). Branch names usually start with the issue
   number, e.g. `1392-custom-assert-method`.
 - Commit messages and PR titles reference the GitHub issue: `#<issue> <imperative summary>` (arc42 CO-5).
 - Commits created by AI agents end with a `Co-Authored-By:` trailer naming the agent (e.g.
