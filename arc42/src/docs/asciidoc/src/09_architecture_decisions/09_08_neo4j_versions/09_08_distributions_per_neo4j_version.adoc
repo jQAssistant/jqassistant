@@ -1,0 +1,22 @@
+== 9.8.1. Distributions per Neo4j Version
+
+=== Status
+Accepted
+
+=== Context
+jQAssistant requires Java 11 (since 2.0) to support users with older build environments.
+Neo4j v5 requires Java 17, whereas Neo4j v4 runs on Java 11.
+Users on Java 17 or later shall benefit from the current Neo4j version.
+
+=== Decision
+The code base is compiled for Java 11 and supports both Neo4j v4 and Neo4j v5:
+
+* The Neo4j version is selected by Maven profiles (`neo4jv4` for JDK 11, `neo4jv5` for JDK 17 or later).
+* Two CLI distributions are provided: `jqassistant-commandline-neo4jv4` and `jqassistant-commandline-neo4jv5` (recommended).
+* The embedded Neo4j integration (module `core/neo4j`) and the distributions are built against the Neo4j version of the active profile.
+
+=== Consequences
+* *Positive:* jQAssistant can be used on Java 11 as well as on current JDKs with the current Neo4j version.
+* *Negative:* builds, tests and releases have to cover two Neo4j versions; Neo4j features available only in v5 cannot be used in the core or in rules provided by plugins.
+* *Negative:* users have to choose the matching distribution.
+* *Open:* support for Neo4j v4 and Java 11 is expected to be removed when Java 11 is no longer relevant for users.

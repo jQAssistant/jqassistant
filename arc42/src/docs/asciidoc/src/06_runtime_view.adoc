@@ -3,18 +3,80 @@ ifndef::imagesdir[:imagesdir: ../images]
 [[section-runtime-view]]
 == 6. Runtime View
 
+The following scenarios describe the most important runtime behavior of jQAssistant.
+The participants are the building blocks described in <<section-building-block-view>>.
 
+=== 6.1. Bootstrap
 
+Before any task is executed, the configuration is loaded and the plugins are resolved and initialized.
+The scenario shows the command line utility, the Maven plugin works in the same way (using the Maven project model and the Maven repository session of the build).
 
-=== 6.1. <Runtime Scenario 1>
+[plantuml,06_bootstrap,svg]
+----
+include::../plantuml/06_bootstrap.puml[]
+----
 
+* The configuration is created from all configuration sources (see R-13): command line options, system properties, environment variables and YAML files from the working directory, the project directory, the classpath and the user home.
+Sources with a higher priority override values of lower ones, e.g. system properties override YAML files, and YAML files in the working directory override those in the user home.
+* The configured plugins (`jqassistant.plugins`) are resolved from Maven repositories including their transitive dependencies and loaded by a single `PluginClassLoader`, which is also set as the context class loader during task execution.
+* The `PluginRepository` reads the plugin descriptors of the core and of all resolved plugins and provides the plugin repositories for scanners, rules, store (model classes) and analysis.
+* The tasks are executed in the given order (e.g. `scan analyze`).
+The exit code of the command line utility is `0` on success, `1` for configuration or execution errors and `2` if rule violations exceed the configured failure severity.
 
-* _<insert runtime diagram or textual description of the scenario>_
-* _<insert description of the notable aspects of the interactions between the
-building block instances depicted in this diagram.>_
+=== 6.2. Scan
 
-=== 6.2. <Runtime Scenario 2>
+A scan imports items (files, directories, URLs or - within Maven - the Maven project) into the store.
+The example shows a JAR file containing a Maven POM, which is processed by several scanner plugins of different plugins.
 
-=== ...
+[plantuml,06_scan,svg]
+----
+include::../plantuml/06_scan.puml[]
+----
 
-=== 6.3. <Runtime Scenario n>
+* The scanner asks all scanner plugins whether they accept an item, based on its type (e.g. `FileResource`), its path and the scope (e.g. `java:classpath`).
+Plugins may declare that they require a descriptor created by another plugin (`@Requires`, e.g. a POM scanner requiring an XML document).
+* Accepting plugins are executed one after another for the same item; each plugin adds its type (labels, properties) to the same descriptor, i.e. node.
+* Scanner plugins delegate to the scanner for contained items (e.g. entries of an archive or files of a directory), which leads to a recursive scan.
+* The `ScannerContext` allows plugins to share contextual information (e.g. the current artifact or a resolver for types) with plugins executed further down in the pipeline.
+* Within the Maven plugin the Maven project is scanned, i.e. the scanner of the Maven plugin determines POM, dependencies, classes and test classes directories and passes them to the scanner with appropriate scopes.
+
+=== 6.3. Analyze
+
+The analysis executes the selected rules against the store and reports the results.
+
+[plantuml,06_analyze,svg]
+----
+include::../plantuml/06_analyze.puml[]
+----
+
+* The rules are read from the active plugins and the project rule directory (`jqassistant/`) by the rule parser plugins (XML, YAML) into a `RuleSet`.
+* The rule selection is determined by the configuration (groups, constraints and concepts); if nothing is selected, the group `default` is used.
+* The `RuleSetExecutor` walks the dependency graph: required concepts and providing concepts are executed before the depending rule, every rule is executed only once and cyclic dependencies between concepts are not followed again.
+Required concepts are optional by default (`jqassistant.analyze.rule.required-concepts-are-optional-by-default=true`), i.e. depending rules are executed even if a required concept fails; they are skipped only if the dependency is declared as not optional (`optional="false"`) or the default is changed.
+* By default all concepts are executed. If `jqassistant.analyze.execute-applied-concepts` is set to `false`, concepts which have already been applied in a previous analysis on the same store are skipped and their status is taken from the graph.
+* The `RuleInterpreterPlugin` matching the language of the rule (e.g. Cypher, JavaScript) executes the rule and verifies the result, i.e. determines its status.
+Results of constraints (and selected concepts) are matched against the baseline, accepted violations are not reported as failures.
+* Results are passed to all active report plugins (e.g. XML, CSV, JUnit and plugin-specific reports), which write their reports to the directory `report` below the output directory, i.e. `target/jqassistant/report` for Maven and `jqassistant/report` (relative to the project directory) for the command line utility.
+* Finally the results are evaluated against `warn-on-severity` and `fail-on-severity`: warnings are logged, failures break the build (Maven) or lead to exit code `2` (command line), unless `continue-on-failure` is set.
+
+=== 6.4. Multi-Module Maven Build
+
+Within a Maven reactor build the goals of the jQAssistant Maven plugin are executed for each module.
+jQAssistant aggregates the modules of a project, so that the analysis covers all modules at once.
+
+[plantuml,06_maven_reactor,svg]
+----
+include::../plantuml/06_maven_reactor.puml[]
+----
+
+* For each module the _root module_ is determined: the execution root of the build or the module containing the rule directory (`jqassistant/`) when going up the parent hierarchy.
+All modules with the same root module share one store, which is held by the `CachingStoreProvider` for the duration of the build.
+* The Maven tasks distinguish between `enterProject` (first module of a root module), `enterModule` (each module) and `leaveProject` (last module of a root module):
+`scan` scans every module, whereas `analyze`, `server` and other goals working on the whole project are executed only after the last module of a root module.
+* Sharing the store requires that the plugin is declared as Maven extension or that the store is explicitly allowed to be reused (see Known Issues in the user manual).
+
+=== 6.5. Server
+
+The `server` task opens the store and starts the embedded Neo4j with its HTTP and Bolt connectors (default ports 7474 and 7687).
+Users can explore the graph using the Neo4j Browser (optionally opened automatically) until the server is stopped by pressing `<Enter>`.
+In daemon mode the server keeps running until the process is terminated, e.g. for using jQAssistant in a container.

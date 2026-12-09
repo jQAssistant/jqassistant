@@ -1,0 +1,11 @@
+ifndef::imagesdir[:imagesdir: ../images]
+
+== 9.5. Plugin Architecture
+
+ifndef::confluence[]
+:leveloffset: +1
+
+include::09_05_plugin_architecture/09_05_plugin_based_extensibility.adoc[]
+
+:leveloffset: -1
+endif::confluence[]

@@ -1,0 +1,28 @@
+@startuml
+
+folder "Core Plugins" {
+  component maven as "maven"
+  component junit as "junit"
+  component java as "java"
+  component annotation as "java-annotation"
+  component xml as "xml"
+  component json as "json"
+  component yaml as "yaml"
+  component common as "common"
+
+  maven -down-> junit
+  maven -down-> java
+  maven -down-> xml
+  junit -down-> java
+  junit -down-> xml
+  java -down-> xml
+  java -down-> annotation
+  java -down-> common
+  xml -down-> common
+  json -down-> common
+  yaml -down-> common
+}
+
+component core as "Core Framework"
+common -down-> core
+@enduml

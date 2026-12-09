@@ -1,44 +1,111 @@
 ifndef::imagesdir[:imagesdir: ../images]
 
 [[section-deployment-view]]
-
-
 == 7. Deployment View
 
-
+jQAssistant is not operated as a service.
+It is a tool which is downloaded and executed on demand on developer machines and CI agents, either as Maven plugin or as command line utility (see <<section-context-and-scope>>).
+Thus the deployment view describes how jQAssistant is distributed and how its artifacts are mapped to the infrastructure at runtime.
 
 === 7.1. Infrastructure Level 1
 
-
-
-_**<Overview Diagram>**_
+[plantuml,07_deployment,svg]
+----
+include::../plantuml/07_deployment.puml[]
+----
 
 Motivation::
-
-_<explanation in text form>_
+jQAssistant runs in the same environment as the build of the analyzed software system and requires no infrastructure beyond a JVM and access to a Maven repository (QG 2 Ease of integration).
 
 Quality and/or Performance Features::
-
-_<explanation in text form>_
+* The embedded Neo4j shares the JVM with Maven or the CLI, i.e. memory settings (`MAVEN_OPTS`, `JQASSISTANT_OPTS`) determine the possible size of the graph and the performance of scan and analysis.
+* Plugins and Neo4j extensions are downloaded only once and then served from the local Maven repository, which can be cached by CI systems.
+* For large code bases or for sharing the graph between users, a remote Neo4j server can be used instead of the embedded instance.
 
 Mapping of Building Blocks to Infrastructure::
-_<description of the mapping>_
++
+[options="header",cols="2,3,4"]
+|===
+|Element|Location|Description
 
+|Maven Plugin
+|JVM of the Maven build
+|Declared in the POM (as build plugin, optionally as extension for sharing the store in a reactor) and resolved by Maven from the configured repositories into `~/.m2/repository`.
 
-=== 7.2. Infrastructure Level 2
+|Command Line Utility
+|JVM started by `bin/jqassistant` (`bin/jqassistant.cmd` on Windows)
+|Unpacked distribution or installed via SDKMAN!; started with `java -jar lib/...jar`, JVM options are passed via `JQASSISTANT_OPTS`.
 
+|jQAssistant Plugins
+|Plugin class loader within the JVM
+|Resolved at runtime from the remote repositories into the local repository: `~/.m2/repository` (Maven plugin) or `~/.jqassistant/repository` (CLI, configurable via `jqassistant.repositories`).
 
+|Embedded Neo4j
+|Within the JVM, database files on the file system
+|Store directory `target/jqassistant/store` (Maven, below the build directory of the root module) or `jqassistant/store` (CLI).
+Optional Neo4j plugins (e.g. APOC) are resolved at runtime matching the Neo4j version.
 
-==== _<Infrastructure Element 1>_
+|Remote Neo4j (optional)
+|Separate Neo4j server
+|Provided and operated outside of jQAssistant, accessed via Bolt (see TC-3).
 
-_<diagram + explanation>_
+|Configuration and rules
+|Project directory (version controlled)
+|`.jqassistant.yml` / `.jqassistant/`, rule directory `jqassistant/` and baseline file are part of the analyzed project; user specific settings may be placed in the user home.
 
-==== _<Infrastructure Element 2>_
+|Reports
+|Output directory
+|Report files (e.g. XML, CSV, JUnit) in `.../jqassistant/report`, which are archived by the CI system or consumed by other tools.
+|===
 
-_<diagram + explanation>_
+=== 7.2. Deployment Scenarios
 
-...
+[options="header",cols="2,5"]
+|===
+|Scenario|Description
 
-==== _<Infrastructure Element n>_
+|Local Maven build
+|Developers run `mvn verify` (or explicitly `mvn jqassistant:scan jqassistant:analyze`) and explore the result using `mvn jqassistant:server`.
 
-_<diagram + explanation>_
+|CI pipeline
+|The same Maven build or the CLI runs on a CI agent.
+The build fails on violations (Maven) or returns exit code `2` (CLI); reports are published as build artifacts or imported into quality platforms.
+Caching the local Maven repository between pipeline runs avoids repeated downloads of plugins.
+
+|Standalone CLI
+|The CLI is used for non-Maven projects or for analyzing existing artifacts (e.g. JAR or WAR files), e.g. `jqassistant scan -f my-application.war` followed by `jqassistant analyze` or `jqassistant server`.
+
+|Shared remote database
+|Scan results are written to a remote Neo4j server, e.g. to provide the graph of a system to several users or for analyses spanning multiple builds.
+|===
+
+=== 7.3. Distribution Artifacts
+
+All artifacts are published to https://central.sonatype.com/[Maven Central] (see OC-3).
+
+[options="header",cols="3,5"]
+|===
+|Artifact|Description
+
+|`com.buschmais.jqassistant:jqassistant-maven-plugin`
+|The Maven plugin including the core framework and the plugins defined by the distribution specification.
+
+|`com.buschmais.jqassistant.cli:jqassistant-commandline-neo4jv5` (`*-distribution.zip`)
+|CLI distribution bundling Neo4j v5.x, requires JDK 17 or later (recommended); also available via SDKMAN! (`sdk install jqassistant`).
+
+|`com.buschmais.jqassistant.cli:jqassistant-commandline-neo4jv4` (`*-distribution.zip`)
+|CLI distribution bundling Neo4j v4.x for JDK 11.
+
+|Plugins (e.g. `com.buschmais.jqassistant.plugin:*`, `org.jqassistant.plugin:*`)
+|Plugin JARs which are not part of the distributions are declared in the configuration (`jqassistant.plugins`) and resolved at runtime.
+|===
+
+The CLI distribution archive has the following structure:
+
+----
+jqassistant-commandline-neo4jv5-<version>/
+├── bin/
+│   ├── jqassistant         (Linux / macOS)
+│   └── jqassistant.cmd     (Windows)
+└── lib/                    (application JAR and all dependencies including Neo4j)
+----

@@ -1,114 +1,242 @@
 ifndef::imagesdir[:imagesdir: ../images]
 
 [[section-building-block-view]]
-
-
 == 5. Building Block View
 
-
+The building blocks correspond to the Maven modules of the https://github.com/jqassistant/jqassistant[jqassistant repository].
+Level 1 shows the top-level modules, level 2 refines the core framework, the core plugins and the integrations.
 
 === 5.1. Whitebox Overall System
 
-
-_**<Overview Diagram>**_
-
-[plantuml]
+[plantuml,05_whitebox,svg]
 ----
 include::../plantuml/05_whitebox.puml[]
 ----
 
 Motivation::
-
-_<text explanation>_
-
+The decomposition follows the solution strategy "small core, functionality in plugins" and "thin integrations, shared runtime" (see <<section-solution-strategy>>).
+The core framework provides the infrastructure, the plugins provide support for concrete technologies, and the Maven plugin and the command line utility make jQAssistant available in different execution environments.
 
 Contained Building Blocks::
-_<Description of contained building block (black boxes)>_
++
+[options="header",cols="2,2,5"]
+|===
+|Building Block|Directory|Responsibility
+
+|Core Framework
+|`core/`
+|Infrastructure for plugin management, scanning, rule handling, analysis, reporting, configuration and access to the Neo4j store.
+Defines the APIs and SPIs implemented by plugins.
+
+|Core Plugins
+|`plugin/`
+|Plugins maintained together with the core, providing scanners, models, rules and reports for basic technologies (file system and archives, XML, JSON, YAML, Java, JUnit, Maven).
+Further plugins are maintained in separate repositories (https://github.com/jqassistant-plugin[jqassistant-plugin]) and use the same mechanisms.
+
+|Maven Plugin
+|`maven/`
+|Integrates jQAssistant into Maven builds by providing goals (Mojos) like `scan`, `analyze` or `server`.
+
+|Command Line Utility
+|`cli/`
+|Standalone distribution which runs jQAssistant tasks from the command line, independent of a build tool.
+
+|Distribution Specification
+|`distribution-specification/`
+|Specifies the plugins (and their versions) which are part of the distributions, i.e. available in the Maven plugin and command line utility by default.
+
+|BOM
+|`bom/`
+|Bill of materials with the versions of all dependencies used by the core plugins; can also be used by external plugin developers.
+|===
++
+The modules `manual/` (user manual) and `arc42/` (this documentation) contain documentation only.
 
 Important Interfaces::
-_<Description of important interfaces>_
++
+[options="header",cols="2,5"]
+|===
+|Interface|Description
 
+|Plugin descriptor
+|`META-INF/jqassistant-plugin.xml` in a plugin JAR declares its model classes, scanner plugins, rules, rule parsers, rule interpreters and report plugins (XML schema in `core/schemata`).
 
+|Plugin SPIs
+|Java interfaces implemented by plugins, e.g. `ScannerPlugin`, `RuleParserPlugin`, `RuleInterpreterPlugin` and `ReportPlugin`.
 
+|Graph model
+|Descriptor interfaces (based on `Descriptor`) defining labels, properties and relationships, mapped by XO. Plugins build on descriptors of other plugins (e.g. `java` uses `FileDescriptor` from `common`).
 
-==== <Name black box 1>
+|Rules
+|Rule files in XML or YAML provided by plugins (`META-INF/jqassistant-rules/`) or by the project, referencing each other by their ids.
 
+|Configuration
+|Typed configuration interfaces (`com.buschmais.jqassistant.core.runtime.api.configuration.Configuration` and nested interfaces) shared by all integrations.
+|===
 
+==== Core Framework
 
-_<Purpose/Responsibility>_
+Purpose/Responsibility::
+Provides the execution environment for scan, analysis and report independent of the integration.
+Bootstraps the plugin repository from the configured plugins, opens the store and executes the scanner and the rule executor.
 
-_<Interface(s)>_
+Interface(s)::
+APIs used by the integrations (e.g. `PluginRepository`, `Store`, `Scanner`, `Analyzer`) and SPIs implemented by plugins (see above).
 
-_<(Optional) Quality/Performance Characteristics>_
+Fulfilled Requirements::
+R-1 - R-14 (infrastructure)
 
-_<(Optional) Directory/File Location>_
+==== Core Plugins
 
-_<(Optional) Fulfilled Requirements>_
+Purpose/Responsibility::
+Support for basic technologies which are required by most users and by other plugins (e.g. file system scanning used by all file-based scanners).
 
-_<(optional) Open Issues/Problems/Risks>_
+Interface(s)::
+Plugin descriptors, graph model (descriptors), rules (e.g. `java:*`, `maven3:*`), scanner scopes (e.g. `java:classpath`, `maven:repository`).
 
+Fulfilled Requirements::
+R-1, R-5, R-10
 
+==== Maven Plugin
 
+Purpose/Responsibility::
+Execution of jQAssistant within Maven builds, including support for multi-module (reactor) projects, e.g. sharing a store between the modules of a reactor.
 
-==== <Name black box 2>
+Interface(s)::
+Maven goals `scan`, `analyze`, `report`, `reset`, `server`, `available-rules`, `available-scopes`, `effective-rules`, `effective-configuration`, `export-rules`.
 
-_<black box template>_
+Fulfilled Requirements::
+R-12
 
-==== <Name black box n>
+==== Command Line Utility
 
-_<black box template>_
+Purpose/Responsibility::
+Execution of jQAssistant outside of build tools, e.g. on CI servers, for non-Maven projects or for exploring existing artifacts.
 
+Interface(s)::
+Shell scripts (`bin/jqassistant`) with tasks `scan`, `analyze`, `report`, `reset`, `server`, `available-rules`, `available-scopes`, `effective-rules`, `effective-configuration` and the process exit code.
 
-==== <Name interface 1>
-
-...
-
-==== <Name interface m>
-
-
+Fulfilled Requirements::
+R-12
 
 === 5.2. Level 2
 
+==== White Box Core Framework
 
-==== White Box _<building block 1>_
+[plantuml,05_core,svg]
+----
+include::../plantuml/05_core.puml[]
+----
 
+The dependencies shown are the Maven dependencies between the modules.
 
+[options="header",cols="2,5"]
+|===
+|Module|Responsibility
 
-_<white box template>_
+|`runtime`
+|Bootstrap of jQAssistant: reads plugin descriptors, resolves configured plugins and creates the plugin repositories (scanner, rule, store and analyzer plugins) using a `PluginClassLoader`.
+Contains the top-level `Configuration` interface.
 
-==== White Box _<building block 2>_
+|`scanner`
+|`Scanner` implementation executing the scanner pipeline: selects the scanner plugins which accept an item (type, path and scope), calls them recursively and manages the `ScannerContext`.
+Defines `ScannerPlugin` and `Scope`.
 
+|`rule`
+|Rule model (concepts, constraints, groups, severities, parameters), rule parsers for XML and YAML, rule sources and the `RuleSetExecutor` which resolves rule dependencies and visits the rules in the correct order.
 
-_<white box template>_
+|`analysis`
+|`Analyzer` implementation executing concepts and constraints using rule interpreter plugins (Cypher, scripting), verification of results, baseline management and storing of analysis results in the graph.
 
-...
+|`report`
+|Report API (`ReportPlugin`, `ReportContext`, result model) and built-in report plugins (e.g. XML report, composite report). Evaluates warnings and failures based on severity thresholds.
 
-==== White Box _<building block m>_
+|`store`
+|Store abstraction (`Store`) based on XO with embedded and remote (Bolt) implementations; base `Descriptor` model.
 
+|`neo4j`
+|Management of the embedded Neo4j instance including the HTTP and Bolt connectors used by the `server` task.
 
-_<white box template>_
+|`artifact-resolver`
+|Resolution of plugins and their dependencies from Maven repositories using Maven Resolver.
 
+|`schemata`
+|XML and JSON schemas for plugin descriptors, rules, reports and baseline files.
 
+|`shared`
+|Common utilities, e.g. configuration support, lifecycle, IO, XML handling, transactions.
 
-=== 5.3. Level 3
+|`test`
+|Base classes for integration tests of plugins (e.g. `AbstractPluginIT`) running scans and rules against a real store.
+|===
 
+==== White Box Core Plugins
 
+[plantuml,05_plugins,svg]
+----
+include::../plantuml/05_plugins.puml[]
+----
 
+[options="header",cols="2,5"]
+|===
+|Plugin|Responsibility
 
-==== White Box <_building block x.1_>
+|`common`
+|Base model and scanners for the file system, directories, archives and URLs; common report plugins (e.g. CSV, JUnit).
 
+|`xml`
+|Scanner and model for XML documents; scanner for XSD files.
 
+|`json`
+|Scanner and model for JSON documents.
 
+|`yaml`
+|Scanner and model for YAML documents.
 
-_<white box template>_
+|`java-annotation`
+|Annotations to be used in the analyzed Java code, e.g. `@jQASuppress` (suppress rule violations), `@TechnicalDebt` or `@CustomAssertMethod`.
 
+|`java`
+|Scanner and model for Java byte code (types, members, dependencies, packages, artifacts), property files and manifests; Java-related concepts and constraints.
 
-==== White Box <_building block x.2_>
+|`junit`
+|Model and rules for JUnit tests (e.g. test classes, test methods and assertions); scanner for JUnit XML test reports.
 
-_<white box template>_
+|`maven`
+|Scanner and model for Maven projects, POMs, repositories and artifacts.
+|===
 
+==== White Box Command Line Utility
 
+[options="header",cols="2,5"]
+|===
+|Module|Responsibility
 
-==== White Box <_building block y.1_>
+|`application`
+|Command line parsing, configuration and the implementations of the tasks (`ScanTask`, `AnalyzeTask`, `ServerTask`, ...).
 
-_<white box template>_
+|`neo4jv4`, `neo4jv5`
+|Distribution variants bundling Neo4j v4.x (JDK 11) or Neo4j v5.x (JDK 17 or later), see TC-2.
+
+|`assembly`
+|Packaging of the distribution archives (`*-distribution.zip`) including shell scripts.
+
+|`test`
+|Integration tests of the command line distributions.
+|===
+
+==== White Box Maven Plugin
+
+[options="header",cols="2,5"]
+|===
+|Package|Responsibility
+
+|`com.buschmais.jqassistant.scm.maven`
+|Mojos for the Maven goals and the common task infrastructure (`AbstractMojo`, `MavenTask`, `MavenTaskContext`).
+
+|`...maven.configuration`
+|Mapping of the Maven plugin configuration and the Maven project model to the jQAssistant configuration sources.
+
+|`...maven.provider`
+|Providers managing objects across the modules of a reactor build, e.g. the plugin repository and the shared store.
+|===

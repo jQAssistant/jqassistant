@@ -1,0 +1,11 @@
+ifndef::imagesdir[:imagesdir: ../images]
+
+== 9.9. Documentation Support
+
+ifndef::confluence[]
+:leveloffset: +1
+
+include::09_09_documentation_support/09_09_removal_of_asciidoc_support_from_core.adoc[]
+
+:leveloffset: -1
+endif::confluence[]

@@ -1,0 +1,36 @@
+@startuml
+
+folder "Core Framework" {
+  component runtime as "runtime"
+  component analysis as "analysis"
+  component scanner as "scanner"
+  component report as "report"
+  component rule as "rule"
+  component resolver as "artifact-resolver"
+  component store as "store"
+  component neo4j as "neo4j"
+  component schemata as "schemata"
+  component shared as "shared"
+  component test as "test"
+
+  test -down-> runtime
+  test -down-> resolver
+  runtime -down-> scanner
+  runtime -down-> analysis
+  runtime -down-> report
+  runtime -down-> schemata
+  analysis -down-> rule
+  analysis -down-> report
+  analysis -down-> store
+  report -down-> rule
+  report -down-> store
+  report -down-> schemata
+  scanner -down-> store
+  rule -down-> schemata
+  rule -down-> shared
+  store -down-> neo4j
+  store -down-> shared
+  neo4j -down-> shared
+  resolver -down-> shared
+}
+@enduml
