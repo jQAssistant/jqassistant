@@ -3,13 +3,106 @@ ifndef::imagesdir[:imagesdir: ../images]
 [[section-technical-risks]]
 == 11. Risks and Technical Debts
 
-=== 11.1. Overview
+This section lists known technical risks and technical debts.
+Risks and debts which can be detected automatically are validated by jQAssistant itself during the build; their current state is included in <<section-technical-risks-overview>> and <<section-technical-risks-details>>.
+
+=== 11.1. Technical Risks
+
+[options="header",cols="1,3,1,1,5"]
+|===
+|ID|Risk|Probability|Impact|Mitigation
+
+|TR-1
+|*Neo4j evolution:* jQAssistant depends on Neo4j's release cycle and JDK requirements.
+Newer Neo4j versions (calendar versioning, e.g. 2025.x) require newer JDKs and may change APIs of the embedded database or Cypher syntax.
+|High
+|High
+|Store abstraction (XO, `core/neo4j`) encapsulates Neo4j specifics (ADR 9.4.1, 9.8.1); integration tests run against the supported Neo4j versions; rules of plugins avoid deprecated Cypher syntax.
+
+|TR-2
+|*End of life of Neo4j v4 / Java 11:* Neo4j v4.4 is no longer supported by Neo4j, but still bundled for users on JDK 11 (ADR 9.8.1).
+Security fixes for Neo4j v4 are no longer available.
+|High
+|Medium
+|Recommend the Neo4j v5 distribution (JDK 17+); plan removal of the Neo4j v4 variant with the next major version.
+
+|TR-3
+|*Library conflicts between plugins:* all plugins share one class loader (ADR 9.5.1); plugins requiring different versions of the same library (or conflicting with Maven or Neo4j libraries) can fail at runtime.
+|Medium
+|High
+|Common BOM for the core plugins; plugin developers are advised to align dependencies with the BOM and to shade conflicting libraries.
+
+|TR-4
+|*Small maintainer team:* the core, XO and many plugins are maintained by a small group of people (OC-1); knowledge is concentrated (bus factor).
+|Medium
+|High
+|Architecture documentation (this document), user manual, self-application of rules, automated dependency updates (e.g. Dependabot) and integration tests reduce maintenance effort and lower the barrier for contributors.
+
+|TR-5
+|*Supply chain:* plugins and their dependencies are downloaded at runtime from Maven repositories (ADR 9.6.1); the CLI uses checksum policy `warn` by default.
+Compromised or spoofed artifacts would be executed within the build.
+|Low
+|High
+|Use of HTTPS and trusted repositories (Maven Central, company repository managers); CycloneDX SBOMs for distributions and plugins; users may set the checksum policy to `fail`.
+
+|TR-6
+|*Performance and memory for large code bases:* the embedded database shares the JVM with the build; large scans or expensive rules can lead to long build times or out-of-memory errors.
+|Medium
+|Medium
+|Auto-commit threshold, caches, warnings for long-running rules, remote Neo4j as alternative (see 8.6, QS-11, QS-12).
+
+|TR-7
+|*Backward compatibility burden:* the graph model, rule formats, APIs and SPIs are public interfaces (OC-4, OC-5); keeping them compatible restricts refactorings and accumulates deprecated code.
+|High
+|Medium
+|Deprecations are marked with `@ToBeRemovedInVersion` and tracked by the rule `jqa-technical-debt:CodeElementToBeRemovedInVersion`; removals are bundled in major versions.
+
+|TR-8
+|*Scripting engines:* JavaScript rules depend on the standalone Nashorn engine (removed from the JDK since Java 15), Ruby and Groovy rules on further engines bundled with the `common` plugin.
+These engines may not keep up with new JDK versions.
+|Low
+|Medium
+|Cypher is the recommended rule language (ADR 9.3.1); scripting is limited to special cases.
+
+|TR-9
+|*Maven evolution:* the Maven plugin relies on Maven internals for reactor handling (root modules, shared store, extension mode); Maven 4 may change these mechanisms.
+|Medium
+|Medium
+|Integration tests for single and multi-module builds (Maven Invoker); test against Maven 4 release candidates.
+|===
+
+=== 11.2. Technical Debts
+
+[options="header",cols="1,4,4"]
+|===
+|ID|Technical Debt|Planned Action
+
+|TD-1
+|Elements marked for removal in versions which have already been released are still present:
+`Store.find(Class, String)` (`@ToBeRemovedInVersion(major = 1, minor = 9)`) and `RuleSource.getInputStream()` (`@ToBeRemovedInVersion(major = 2, minor = 6)`).
+|Remove the elements or update the planned version, e.g. together with the other elements scheduled for 3.0.
+
+|TD-2
+|Nine further API elements are deprecated and scheduled for removal in version 3.0 (`@ToBeRemovedInVersion(major = 3, minor = 0)`), further deprecated classes exist without a planned version (e.g. `FilePattern`, `FileNameNormalizer`, `ClasspathResource`, `MapBuilder`).
+|Remove in 3.0; assign a target version to all deprecated elements.
+
+|TD-3
+|Two Neo4j variants (v4 and v5) have to be built, tested and released (ADR 9.8.1).
+|Drop the Neo4j v4 variant and the Java 11 baseline with the next major version (see TR-2).
+
+|TD-4
+|The `id` attribute of scanner plugins in `jqassistant-plugin.xml` is deprecated (since 2.3) but still supported.
+|Remove support in the next major version.
+|===
+
+[[section-technical-risks-overview]]
+=== 11.3. Rule Results Overview
+
+The following overview is generated from the results of jQAssistant's own analysis of this repository (see CO-3), e.g. the constraints of the groups `jqa-logging` and `jqa-technical-debt`.
 
 include::jQAssistant:Summary[constraints="*"]
 
-=== 11.2. Details
+[[section-technical-risks-details]]
+=== 11.4. Rule Results Details
 
 include::jQAssistant:Rules[constraints="*", leveloffset=+3]
-
-
-

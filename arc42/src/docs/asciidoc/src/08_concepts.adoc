@@ -3,22 +3,139 @@ ifndef::imagesdir[:imagesdir: ../images]
 [[section-concepts]]
 == 8. Cross-cutting Concepts
 
+This section describes concepts which apply to several building blocks of jQAssistant, i.e. the core framework and the plugins.
 
+=== 8.1. Graph Model
 
+All information is represented by a property graph in Neo4j.
+The graph model is defined in Java by _descriptor_ interfaces, which are mapped to the graph by the https://github.com/buschmais/extended-objects[XO (eXtended Objects)] framework:
 
+* A descriptor interface extends `Descriptor` and declares a label (`@Label("File")`), properties (getters/setters) and relationships (`@Relation("CONTAINS")`).
+* A node may have several types at once (composite types), e.g. `:File:Xml:Document:Maven:Pom`.
+This is the basis for the scanner pipeline: plugins enrich nodes created by other plugins by adding their type instead of creating new nodes (see <<section-runtime-view>>, scan).
+* Descriptors are declared as model classes in the plugin descriptor, so that XO knows all types at startup.
+This is verified during the build by the constraint `jqa-plugin:UnregisteredLabel` (provided by the jQAssistant rules of https://github.com/jQAssistant/jqassistant-build[jqassistant-build]).
+* Labels may declare indexed properties (e.g. `usingIndexedPropertyOf`) to look up nodes efficiently, e.g. files by their name or types by their fully qualified name.
 
-=== 8.1. _<Concept 1>_
+Conventions::
+* Labels are written in UpperCamelCase (e.g. `Type`, `Artifact`), relationship types in UPPER_SNAKE_CASE (e.g. `DEPENDS_ON`, `DECLARES`), properties in lowerCamelCase (e.g. `fqn`, `fileName`).
+* The graph model of a plugin is part of its public API: rules of users and other plugins rely on it, so changes must be backward compatible (see OC-4).
 
-_<explanation>_
+=== 8.2. Plugin Concept
 
+All functionality beyond the infrastructure is provided by plugins, including the built-in functionality of the core (see <<section-solution-strategy>>).
 
+* A plugin is a JAR file containing `META-INF/jqassistant-plugin.xml`, which declares its id, name and the provided model classes, scanner plugins, rules (`META-INF/jqassistant-rules/`), rule parsers, rule interpreters and report plugins.
+* All plugins are loaded by one `PluginClassLoader`, which is set as thread context class loader while tasks are executed; thus plugins can use classes of other plugins (e.g. the `java` plugin uses the file model of `common`).
+* Scanner, rule interpreter and report plugins follow a common lifecycle (`LifecycleAware`, `ConfigurableLifecycleAware`): `initialize()` once after creation, `configure(context, properties)` before use with plugin-specific properties from the configuration (e.g. `jqassistant.scan.properties`), and `destroy()` at the end.
+* Plugins are independent of the execution environment (Maven or CLI); environment-specific information is provided via contexts (e.g. `ScannerContext`, `ReportContext`) or scopes.
 
-=== 8.2._<Concept 2>_
+=== 8.3. Rule Model
 
-_<explanation>_
+Rules are the main mechanism for users to adapt jQAssistant to their needs.
 
-...
+* *Rule types:* _concepts_ enrich the graph, _constraints_ detect violations, _groups_ combine rules for execution.
+* *Identification:* every rule has a unique id, usually prefixed by a namespace (e.g. `java:VirtualInvokes`, `my-project:LayerDependencies`).
+Rules reference each other by id, wildcards (`*`, `?`) are supported, e.g. `my-project:*`.
+* *Dependencies:* `requiresConcept` (explicit dependency, optionally optional) and `providesConcept` (extension of a concept by other concepts, with activation `if-available` or `if-required`). Concepts may be declared `abstract`.
+* *Overriding:* groups, concepts and constraints can be overridden by a rule of the same type, e.g. to replace a rule provided by a plugin with a project-specific variant.
+* *Severity:* `info`, `minor`, `major`, `critical`, `blocker`; defaults are `minor` for concepts and `major` for constraints, groups may override the severity of included rules.
+* *Parameters:* rules can declare typed parameters with defaults, values are provided by the configuration.
+* *Languages:* rules are executed by rule interpreter plugins selected by language, e.g. Cypher or JSR-223 scripting languages.
+Cypher queries of rules provided by plugins must be valid for all supported Neo4j versions, i.e. v4.4 and v5.x (see TC-2).
+* *Formats and schemas:* rules are written in XML or YAML; both formats are versioned and validated against published schemas (XSD, JSON schema), which also enables code completion in IDEs.
 
-=== 8.3._<Concept n>_
+=== 8.4. Result Verification, Suppression and Baseline
 
-_<explanation>_
+The result of a rule is a table of rows and columns, its status is determined by a verification strategy:
+
+* `rowCount` (default): a concept succeeds if it returns at least one row, a constraint if it returns no row; `min`/`max` thresholds can be specified.
+* `aggregation`: numeric values of a column are verified against thresholds for each row.
+
+Columns of a result have defined roles:
+
+* The _primary column_ identifies the element a row refers to (e.g. a class), which is used by tools like SonarQube to attach issues to source locations (default: first column).
+* _Key columns_ determine a key for each row to identify it across executions, e.g. for the baseline or for tracking findings in other tools (default: all columns).
+
+Rows of a result may be _hidden_, i.e. not considered for the status:
+
+* *Suppression:* elements in the analyzed code can be annotated with `@jQASuppress` (provided by `java-annotation`) to suppress specific rules; the rule `java-suppress:SuppressElementMustProvideAReason` enforces a reason.
+* *Baseline:* existing violations are recorded in `jqassistant-baseline.xml` (part of the rule directory, version controlled). Rows contained in the baseline are hidden, entries for rows which no longer occur are removed automatically. This allows introducing rules into existing code bases without failing builds (R-9).
+
+=== 8.5. Configuration
+
+* The configuration is defined by Java interfaces annotated with `@ConfigMapping` (e.g. `Configuration`, `Scan`, `Analyze`, `Store`), which are bound using SmallRye Config (MicroProfile Config).
+All properties share the prefix `jqassistant` (e.g. `jqassistant.scan.continue-on-error`).
+* Each property is described by `@Description` and has either a default value (`@WithDefault`) or is declared as `Optional`; it is documented in the user manual.
+Configuration properties are part of the public interface of jQAssistant (see <<section-concepts-compatibility>>).
+* Sources are YAML files (`.jqassistant.yml`, `.jqassistant/**/*.yml`) in the user home, the project directory and the working directory, environment variables, system properties and options of the integration (Maven plugin configuration, CLI options), with a defined priority.
+* Values may contain property placeholders (e.g. `${src-dir}/folder1`) referring to properties from any configuration source.
+* A JSON schema is generated from the configuration interfaces and published, so that IDEs can provide code completion and validation of YAML configuration files.
+* The tasks `effective-configuration` and `effective-rules` show the resulting configuration and rule set to support troubleshooting.
+
+=== 8.6. Transactions and Performance
+
+* *Transactions:* all access to the store happens within transactions.
+The scanner starts a transaction for each top-level item and reuses it for nested items; large scans are split into several commits by an auto-commit threshold (number of created or deleted nodes, default 32678 for embedded and 1048 for remote stores, configurable via `jqassistant.store.auto-commit-threshold`).
+Rule execution uses separate transactions; a rule interpreter returning with an active transaction is rolled back and a warning is logged.
+Concepts creating or modifying a large number of elements split their work into batches using `CALL { ... } IN TRANSACTIONS` (e.g. the concepts of `java-classpath.xml` resolving types and members).
+* *Caching:* the store provides named caches (based on Caffeine) for descriptors which are frequently resolved during a scan, e.g. files by their path (file resolvers) or Maven artifacts by their coordinates; the caches are cleared on reset of the store.
+* *Reuse of results:* concepts already applied to a store can be skipped in subsequent analyses on the same store by setting `jqassistant.analyze.execute-applied-concepts` to `false` (default: `true`), e.g. when running several analyses with different rule selections.
+* *Monitoring:* rules whose execution exceeds a configurable time (`jqassistant.analyze.warn-on-rule-execution-time-seconds`) are logged with a warning.
+
+=== 8.7. Error Handling
+
+jQAssistant distinguishes between technical errors and rule violations:
+
+[options="header",cols="2,3,3"]
+|===
+|Situation|Behavior|Result
+
+|Error while scanning an item
+|The transaction is rolled back; if `jqassistant.scan.continue-on-error` is set, the error is logged and the scan continues (with possibly inconsistent data), otherwise the scan is aborted.
+|CLI: exit code `1`, Maven: `MojoExecutionException`
+
+|Invalid configuration or rules, failing rule execution
+|Analysis is aborted with an exception (`RuleException`, configuration exceptions).
+|CLI: exit code `1`, Maven: `MojoExecutionException`
+
+|Rule violations above `fail-on-severity`
+|Reported as failures, analysis continues for all selected rules; the build fails at the end unless `continue-on-failure` is set.
+|CLI: exit code `2`, Maven: `MojoFailureException`
+
+|Rule violations above `warn-on-severity`
+|Reported as warnings.
+|Success
+|===
+
+Error messages include the context (e.g. item, path, scope and scanner pipeline for scan errors, rule id for analysis errors) to support users in reporting problems.
+
+[[section-concepts-logging]]
+=== 8.8. Logging
+
+* All modules use SLF4J as logging facade; the binding is provided by the execution environment (Maven logging or `slf4j-simple` in the CLI).
+* The rules for logging are described in <<section-design-decisions>> (Logging with SLF4J) and validated by jQAssistant itself using the rules in `jqassistant/logging.xml` (group `jqa-logging`).
+
+[[section-concepts-compatibility]]
+=== 8.9. Compatibility and Versioning
+
+* Rule, plugin descriptor, report and baseline formats are versioned by their XML/JSON schemas (e.g. `jqassistant-rule-v2.9.xsd`); older schema versions remain supported, so that existing rules and plugins continue to work.
+* Public APIs and SPIs used by plugins, the graph model (labels, relationship types, properties), rule ids and configuration properties are kept backward compatible within a major version (OC-4, OC-5).
+Incompatible changes require a deprecation first: elements planned for removal are marked with `@ToBeRemovedInVersion` and tracked by jQAssistant's own technical debt rules (`jqassistant/technical-debt.xml`, see TR-7 and <<section-technical-risks>>).
+* The XML report is the stable interface for external tools (TC-7).
+
+=== 8.10. Testing
+
+* Unit tests (`*Test`) are written with JUnit 5 and Mockito, integration tests (`*IT`) are executed in a separate build profile (`IT`); assertions are written with AssertJ.
+* The module `core/test` provides base classes (e.g. `AbstractPluginIT`) for integration tests of plugins: they start an embedded store, scan test resources and execute rules, so that scanners and rules are tested against a real graph.
+* The Maven plugin is tested with Maven Invoker based integration tests (`maven/src/it`), the CLI distributions by the module `cli/test`.
+* jQAssistant analyzes its own code base as part of the build (CO-3); project rules are located in `jqassistant/` and configured by `.jqassistant.yml`.
+
+[[section-concepts-code-structure]]
+=== 8.11. Code Structure and Implementation Conventions
+
+* *Package structure:* modules of the core and the plugins separate their packages into `api` (contracts used by integrations, plugins and rules), `spi` (interfaces to be implemented by plugins) and `impl` (internal implementation), e.g. `com.buschmais.jqassistant.core.analysis.{api,spi,impl}`.
+Public contracts are located in `api`/`spi` only, `api` must not depend on `impl`.
+* *Boilerplate:* Lombok is used for generating code (e.g. `@Getter`, `@RequiredArgsConstructor`, `@Builder`, `@Slf4j`); `lombok.config` marks generated code with `@Generated`, so that tools (e.g. code coverage) can distinguish it from hand-written code.
+* *Character encoding:* files and streams are read and written with an explicitly specified charset, i.e. the result never depends on the platform default encoding.
+* *Logging:* see <<section-concepts-logging>>; output to `System.out`/`System.err` is reserved to the command line utility.

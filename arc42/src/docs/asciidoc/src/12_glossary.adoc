@@ -3,15 +3,136 @@ ifndef::imagesdir[:imagesdir: ../images]
 [[section-glossary]]
 == 12. Glossary
 
-
-
-[cols="e,2e" options="header"]
+[cols="1,3" options="header"]
 |===
 |Term |Definition
 
-|<Term-1>
-|<definition-1>
+|*Abstract Concept*
+|A concept without an executable query which is implemented by providing concepts. Ensures that preconditions are covered by the concepts providing it.
 
-|<Term-2>
-|<definition-2>
+|*ADR*
+|Architecture Decision Record, documentation of an architecture decision including context and consequences (see <<section-design-decisions>>).
+
+|*Analyze*
+|Task which executes the selected rules (concepts and constraints) against the store and reports the results.
+
+|*APOC*
+|"Awesome Procedures on Cypher", a library of procedures and functions for Neo4j which can be added to the embedded store as Neo4j plugin.
+
+|*Baseline*
+|File (`jqassistant-baseline.xml`) containing accepted rule results. Rows contained in the baseline are not reported as violations, which allows introducing rules into existing code bases.
+
+|*BOM*
+|Bill of Materials, a Maven POM defining the versions of dependencies used by the core plugins; can be imported by plugin developers.
+
+|*Bolt*
+|Binary network protocol of Neo4j, used to connect to a remote Neo4j server and by the connectors of the embedded store.
+
+|*Concept*
+|Rule which enriches the graph with higher-level information, e.g. by adding labels, properties or relationships. A concept is successful if it returns at least one row.
+
+|*Constraint*
+|Rule which detects violations, e.g. of architecture or design rules. A constraint is successful if it returns no row.
+
+|*Cypher*
+|Declarative graph query language of Neo4j, primary language for jQAssistant rules.
+
+|*Descriptor*
+|Java interface representing a type of nodes or relationships in the graph (e.g. `FileDescriptor`), mapped to labels, properties and relationships by XO.
+
+|*Distribution*
+|Packaged form of jQAssistant for an execution environment, i.e. the Maven plugin or the command line utility (CLI) for Neo4j v4 or v5.
+
+|*Distribution Specification*
+|Module defining the plugins and their versions which are included in the distributions by default.
+
+|*Embedded Store*
+|Neo4j instance running within the JVM of jQAssistant, storing its data on the local file system. Default store.
+
+|*Group*
+|Set of rules (concepts, constraints and other groups) which are executed together, optionally overriding their severities.
+
+|*Item*
+|Element passed to the scanner, e.g. a file, directory, URL, archive entry or Maven project.
+
+|*Key Column*
+|Column of a rule result used to compute a key which identifies a row across executions, e.g. for the baseline or external tools.
+
+|*Label*
+|Neo4j concept for typing nodes (e.g. `:Java:Type:Class`). A node may have several labels.
+
+|*Mojo*
+|Implementation of a Maven goal, e.g. `jqassistant:scan` or `jqassistant:analyze`.
+
+|*Neo4j Browser*
+|Web based user interface of Neo4j for executing Cypher queries and visualizing results, provided by the `server` task.
+
+|*Plugin*
+|JAR file extending jQAssistant by models, scanner plugins, rules, rule parsers, rule interpreters or report plugins, declared by a plugin descriptor.
+
+|*Plugin Descriptor*
+|File `META-INF/jqassistant-plugin.xml` within a plugin declaring the contributions of the plugin.
+
+|*Primary Column*
+|Column of a rule result containing the element a row refers to (e.g. a class), used by tools like SonarQube to locate findings. Default: first column.
+
+|*Providing Concept*
+|Concept which extends another (provided) concept by adding the same labels or relationships, declared by `providesConcept`. Providing concepts are executed before the provided concept.
+
+|*Reactor*
+|The set of modules of a Maven multi-module build.
+
+|*Remote Store*
+|Neo4j server operated outside of jQAssistant, accessed via Bolt.
+
+|*Report Plugin*
+|Plugin which receives rule results and creates reports, e.g. XML, CSV or JUnit.
+
+|*Required Concept*
+|Concept which must be executed before a depending rule, declared by `requiresConcept`.
+
+|*Root Module*
+|Module of a Maven reactor which shares a store with its submodules; the execution root or the module containing the rule directory.
+
+|*Rule*
+|Generic term for concepts, constraints and groups, identified by a unique id (e.g. `java:VirtualInvokes`).
+
+|*Rule Directory*
+|Directory containing project rules and the baseline, default: `jqassistant/`.
+
+|*Rule Interpreter Plugin*
+|Plugin which executes rules of a specific language, e.g. Cypher or JavaScript.
+
+|*Rule Parser Plugin*
+|Plugin which reads rule files of a specific format, i.e. XML or YAML.
+
+|*Scan*
+|Task which imports items into the store using scanner plugins.
+
+|*Scanner Pipeline*
+|Recursive processing of an item by all accepting scanner plugins, which enrich the same descriptor and pass contained items back to the scanner.
+
+|*Scanner Plugin*
+|Plugin which accepts items of a specific type (and scope) and creates or enriches descriptors in the store.
+
+|*Scope*
+|Context information for scanning an item, e.g. `java:classpath` for a directory containing Java classes or `maven:repository` for a URL.
+
+|*Severity*
+|Importance of a rule: `info`, `minor`, `major`, `critical`, `blocker`. Determines together with thresholds whether violations lead to warnings or failures.
+
+|*SmallRye Config*
+|Implementation of Eclipse MicroProfile Config used for loading the configuration of jQAssistant.
+
+|*Store*
+|Abstraction of the Neo4j database used by jQAssistant, either embedded or remote.
+
+|*Suppression*
+|Exclusion of specific elements from rule results, e.g. by annotating Java code with `@jQASuppress`.
+
+|*Task*
+|Unit of execution of jQAssistant, e.g. `scan`, `analyze`, `report`, `server`; corresponds to a command of the CLI or a goal of the Maven plugin.
+
+|*XO (eXtended Objects)*
+|Object-graph mapping framework used to map descriptor interfaces to Neo4j.
 |===

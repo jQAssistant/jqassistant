@@ -3,16 +3,71 @@ ifndef::imagesdir[:imagesdir: ../images]
 [[section-design-decisions]]
 == 9. Architecture Decisions
 
+This section documents important architecture decisions as Architecture Decision Records (ADR).
+Each record describes the context, the decision and its consequences.
+The fundamental decisions are summarized in <<section-solution-strategy>>.
+
+[options="header",cols="1,4,2"]
+|===
+|ADR|Decision|Status
+
+|9.1.1
+|Logging with SLF4J
+|Accepted
+
+|9.2.1
+|Neo4j as Graph Database
+|Accepted
+
+|9.3.1
+|Cypher as Primary Rule Language
+|Accepted
+
+|9.4.1
+|XO for Mapping the Graph Model
+|Accepted
+
+|9.5.1
+|Plugin Based Extensibility
+|Accepted
+
+|9.6.1
+|Plugin Provisioning via Maven Repositories
+|Accepted (since 1.12)
+
+|9.7.1
+|Configuration Based on MicroProfile Config
+|Accepted (since 1.12)
+
+|9.8.1
+|Distributions per Neo4j Version
+|Accepted
+
+|9.9.1
+|Removal of AsciiDoc and PlantUML Support from Core
+|Accepted (since 2.0)
+|===
+
 ifndef::confluence[]
 :leveloffset: +1
 
 include::09_architecture_decisions/09_01_logging.adoc[]
 
+include::09_architecture_decisions/09_02_graph_database.adoc[]
+
+include::09_architecture_decisions/09_03_rule_language.adoc[]
+
+include::09_architecture_decisions/09_04_graph_mapping.adoc[]
+
+include::09_architecture_decisions/09_05_plugin_architecture.adoc[]
+
+include::09_architecture_decisions/09_06_plugin_provisioning.adoc[]
+
+include::09_architecture_decisions/09_07_configuration.adoc[]
+
+include::09_architecture_decisions/09_08_neo4j_versions.adoc[]
+
+include::09_architecture_decisions/09_09_documentation_support.adoc[]
+
 :leveloffset: -1
 endif::confluence[]
-
-
-
-
-
-
