@@ -338,6 +338,28 @@
         "check_name" : "[jQAssistant]jqa-technical-debt:CodeElementToBeRemovedInVersion"
       }
     }, {
+      "ruleId" : "d97390746cfaece140b32e72350da2aca8e3e0898610fac3d3d7b4857041f663",
+      "level" : "warning",
+      "message" : {
+        "text" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version.",
+        "markdown" : "|Type: com.buschmais.jqassistant.core.test.plugin.AbstractPluginIT\n|Member: java.lang.String ARTIFACT_ID\n|MajorVersion: 3\n|MinorVersion: 0\n"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : ".jqassistant.yml"
+          },
+          "region" : {
+            "startLine" : 1,
+            "endLine" : 1
+          }
+        }
+      } ],
+      "properties" : {
+        "type" : "issue",
+        "check_name" : "[jQAssistant]jqa-technical-debt:CodeElementToBeRemovedInVersion"
+      }
+    }, {
       "ruleId" : "768f8a13c138cf027877d6d9de483071dc58b8ecd87102155cc76243f1c177aa",
       "level" : "warning",
       "message" : {
@@ -365,6 +387,160 @@
       "message" : {
         "text" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version.",
         "markdown" : "|Type: com.buschmais.jqassistant.plugin.common.api.scanner.AbstractContainerScannerPlugin\n|Member: java.lang.String getContainerPath(java.lang.Object,java.lang.String)\n|MajorVersion: 3\n|MinorVersion: 0\n"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : ".jqassistant.yml"
+          },
+          "region" : {
+            "startLine" : 1,
+            "endLine" : 1
+          }
+        }
+      } ],
+      "properties" : {
+        "type" : "issue",
+        "check_name" : "[jQAssistant]jqa-technical-debt:CodeElementToBeRemovedInVersion"
+      }
+    }, {
+      "ruleId" : "b51794a7483d7c4407c0804878ee6dd3e63ce72cf95912d591f7097634a939d9",
+      "level" : "warning",
+      "message" : {
+        "text" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version.",
+        "markdown" : "|Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT\n|Member: com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor getArtifactDescriptor(java.lang.String)\n|MajorVersion: 3\n|MinorVersion: 0\n"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : ".jqassistant.yml"
+          },
+          "region" : {
+            "startLine" : 1,
+            "endLine" : 1
+          }
+        }
+      } ],
+      "properties" : {
+        "type" : "issue",
+        "check_name" : "[jQAssistant]jqa-technical-debt:CodeElementToBeRemovedInVersion"
+      }
+    }, {
+      "ruleId" : "7ef658b072afe65086a0b63d0edaedda98ec94e560b890116315880a29fab9b2",
+      "level" : "warning",
+      "message" : {
+        "text" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version.",
+        "markdown" : "|Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT\n|Member: java.lang.Class getInnerClass(java.lang.Class,java.lang.String)\n|MajorVersion: 3\n|MinorVersion: 0\n"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : ".jqassistant.yml"
+          },
+          "region" : {
+            "startLine" : 1,
+            "endLine" : 1
+          }
+        }
+      } ],
+      "properties" : {
+        "type" : "issue",
+        "check_name" : "[jQAssistant]jqa-technical-debt:CodeElementToBeRemovedInVersion"
+      }
+    }, {
+      "ruleId" : "f54be4c72001f3ec9a74b8bee54644d2524284297f094b599dd76ffd77c0a24b",
+      "level" : "warning",
+      "message" : {
+        "text" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version.",
+        "markdown" : "|Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT\n|Member: void execute(com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor,com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT$ScanClassPathOperation,com.buschmais.jqassistant.core.scanner.api.Scanner)\n|MajorVersion: 3\n|MinorVersion: 0\n"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : ".jqassistant.yml"
+          },
+          "region" : {
+            "startLine" : 1,
+            "endLine" : 1
+          }
+        }
+      } ],
+      "properties" : {
+        "type" : "issue",
+        "check_name" : "[jQAssistant]jqa-technical-debt:CodeElementToBeRemovedInVersion"
+      }
+    }, {
+      "ruleId" : "4d99444b0b29a4620d2eb1acd406dc577a28b7e61a464dbbce922d8c9122b80b",
+      "level" : "warning",
+      "message" : {
+        "text" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version.",
+        "markdown" : "|Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT\n|Member: void execute(java.lang.String,com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT$ScanClassPathOperation)\n|MajorVersion: 3\n|MinorVersion: 0\n"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : ".jqassistant.yml"
+          },
+          "region" : {
+            "startLine" : 1,
+            "endLine" : 1
+          }
+        }
+      } ],
+      "properties" : {
+        "type" : "issue",
+        "check_name" : "[jQAssistant]jqa-technical-debt:CodeElementToBeRemovedInVersion"
+      }
+    }, {
+      "ruleId" : "af9ff2e711748b3199a9e9964e7d9579016f28d66ba61d784fef0dcafc39ae44",
+      "level" : "warning",
+      "message" : {
+        "text" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version.",
+        "markdown" : "|Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT\n|Member: void scanClassPathResource(com.buschmais.jqassistant.core.scanner.api.Scope,java.lang.String)\n|MajorVersion: 3\n|MinorVersion: 0\n"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : ".jqassistant.yml"
+          },
+          "region" : {
+            "startLine" : 1,
+            "endLine" : 1
+          }
+        }
+      } ],
+      "properties" : {
+        "type" : "issue",
+        "check_name" : "[jQAssistant]jqa-technical-debt:CodeElementToBeRemovedInVersion"
+      }
+    }, {
+      "ruleId" : "9422dd73bce4b0cdafd77e6b0e43b01c65f56a5b31b3f7b381054a61bf252c70",
+      "level" : "warning",
+      "message" : {
+        "text" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version.",
+        "markdown" : "|Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT\n|Member: \n|MajorVersion: 3\n|MinorVersion: 0\n"
+      },
+      "locations" : [ {
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : ".jqassistant.yml"
+          },
+          "region" : {
+            "startLine" : 1,
+            "endLine" : 1
+          }
+        }
+      } ],
+      "properties" : {
+        "type" : "issue",
+        "check_name" : "[jQAssistant]jqa-technical-debt:CodeElementToBeRemovedInVersion"
+      }
+    }, {
+      "ruleId" : "34be5b39217327ba3de08d5797a1d2392a3b7787bfa394c57ca8d513eff1fff5",
+      "level" : "warning",
+      "message" : {
+        "text" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version.",
+        "markdown" : "|Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT$ScanClassPathOperation\n|Member: \n|MajorVersion: 3\n|MinorVersion: 0\n"
       },
       "locations" : [ {
         "physicalLocation" : {
