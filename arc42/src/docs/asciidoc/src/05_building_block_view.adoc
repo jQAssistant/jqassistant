@@ -8,7 +8,7 @@ Level 1 shows the top-level modules, level 2 refines the core framework, the cor
 
 === 5.1. Whitebox Overall System
 
-[plantuml,05_whitebox,svg]
+[plantuml,05_whitebox]
 ----
 include::../plantuml/05_whitebox.puml[]
 ----
@@ -123,7 +123,7 @@ R-12
 
 ==== White Box Core Framework
 
-[plantuml,05_core,svg]
+[plantuml,05_core]
 ----
 include::../plantuml/05_core.puml[]
 ----
@@ -172,7 +172,7 @@ Defines `ScannerPlugin` and `Scope`.
 
 ==== White Box Core Plugins
 
-[plantuml,05_plugins,svg]
+[plantuml,05_plugins]
 ----
 include::../plantuml/05_plugins.puml[]
 ----
