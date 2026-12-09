@@ -452,7 +452,13 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_1_3_stakeholders">1.3. Stakeholders</a></li>
 </ul>
 </li>
-<li><a href="#section-architecture-constraints">2. Architecture Constraints</a></li>
+<li><a href="#section-architecture-constraints">2. Architecture Constraints</a>
+<ul class="sectlevel2">
+<li><a href="#_2_1_technical_constraints">2.1. Technical Constraints</a></li>
+<li><a href="#_2_2_organizational_constraints">2.2. Organizational Constraints</a></li>
+<li><a href="#_2_3_conventions">2.3. Conventions</a></li>
+</ul>
+</li>
 <li><a href="#section-context-and-scope">3. Context and Scope</a>
 <ul class="sectlevel2">
 <li><a href="#_3_1_business_context">3.1. Business Context</a></li>
@@ -464,33 +470,50 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <ul class="sectlevel2">
 <li><a href="#_5_1_whitebox_overall_system">5.1. Whitebox Overall System</a></li>
 <li><a href="#_5_2_level_2">5.2. Level 2</a></li>
-<li><a href="#_5_3_level_3">5.3. Level 3</a></li>
 </ul>
 </li>
 <li><a href="#section-runtime-view">6. Runtime View</a>
 <ul class="sectlevel2">
-<li><a href="#_6_1_runtime_scenario_1">6.1. &lt;Runtime Scenario 1&gt;</a></li>
-<li><a href="#_6_2_runtime_scenario_2">6.2. &lt;Runtime Scenario 2&gt;</a></li>
-<li><a href="#">&#8230;&#8203;</a></li>
-<li><a href="#_6_3_runtime_scenario_n">6.3. &lt;Runtime Scenario n&gt;</a></li>
+<li><a href="#_6_1_bootstrap">6.1. Bootstrap</a></li>
+<li><a href="#_6_2_scan">6.2. Scan</a></li>
+<li><a href="#_6_3_analyze">6.3. Analyze</a></li>
+<li><a href="#_6_4_multi_module_maven_build">6.4. Multi-Module Maven Build</a></li>
+<li><a href="#_6_5_server">6.5. Server</a></li>
 </ul>
 </li>
 <li><a href="#section-deployment-view">7. Deployment View</a>
 <ul class="sectlevel2">
 <li><a href="#_7_1_infrastructure_level_1">7.1. Infrastructure Level 1</a></li>
-<li><a href="#_7_2_infrastructure_level_2">7.2. Infrastructure Level 2</a></li>
+<li><a href="#_7_2_deployment_scenarios">7.2. Deployment Scenarios</a></li>
+<li><a href="#_7_3_distribution_artifacts">7.3. Distribution Artifacts</a></li>
 </ul>
 </li>
 <li><a href="#section-concepts">8. Cross-cutting Concepts</a>
 <ul class="sectlevel2">
-<li><a href="#_8_1_concept_1">8.1. <em>&lt;Concept 1&gt;</em></a></li>
-<li><a href="#_8_2_concept_2">8.2.<em>&lt;Concept 2&gt;</em></a></li>
-<li><a href="#_8_3_concept_n">8.3.<em>&lt;Concept n&gt;</em></a></li>
+<li><a href="#_8_1_graph_model">8.1. Graph Model</a></li>
+<li><a href="#_8_2_plugin_concept">8.2. Plugin Concept</a></li>
+<li><a href="#_8_3_rule_model">8.3. Rule Model</a></li>
+<li><a href="#_8_4_result_verification_suppression_and_baseline">8.4. Result Verification, Suppression and Baseline</a></li>
+<li><a href="#_8_5_configuration">8.5. Configuration</a></li>
+<li><a href="#_8_6_transactions_and_performance">8.6. Transactions and Performance</a></li>
+<li><a href="#_8_7_error_handling">8.7. Error Handling</a></li>
+<li><a href="#section-concepts-logging">8.8. Logging</a></li>
+<li><a href="#section-concepts-compatibility">8.9. Compatibility and Versioning</a></li>
+<li><a href="#_8_10_testing">8.10. Testing</a></li>
+<li><a href="#section-concepts-code-structure">8.11. Code Structure and Implementation Conventions</a></li>
 </ul>
 </li>
 <li><a href="#section-design-decisions">9. Architecture Decisions</a>
 <ul class="sectlevel2">
 <li><a href="#_9_1_logging">9.1. Logging</a></li>
+<li><a href="#_9_2_graph_database">9.2. Graph Database</a></li>
+<li><a href="#_9_3_rule_language">9.3. Rule Language</a></li>
+<li><a href="#_9_4_graph_mapping">9.4. Graph Mapping</a></li>
+<li><a href="#_9_5_plugin_architecture">9.5. Plugin Architecture</a></li>
+<li><a href="#_9_6_plugin_provisioning">9.6. Plugin Provisioning</a></li>
+<li><a href="#_9_7_configuration">9.7. Configuration</a></li>
+<li><a href="#_9_8_neo4j_versions">9.8. Neo4j Versions</a></li>
+<li><a href="#_9_9_documentation_support">9.9. Documentation Support</a></li>
 </ul>
 </li>
 <li><a href="#section-quality-scenarios">10. Quality Requirements</a>
@@ -501,8 +524,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#section-technical-risks">11. Risks and Technical Debts</a>
 <ul class="sectlevel2">
-<li><a href="#_11_1_overview">11.1. Overview</a></li>
-<li><a href="#_11_2_details">11.2. Details</a></li>
+<li><a href="#_11_1_technical_risks">11.1. Technical Risks</a></li>
+<li><a href="#_11_2_technical_debts">11.2. Technical Debts</a></li>
+<li><a href="#section-technical-risks-overview">11.3. Rule Results Overview</a></li>
+<li><a href="#section-technical-risks-details">11.4. Rule Results Details</a></li>
 </ul>
 </li>
 <li><a href="#section-glossary">12. Glossary</a></li>
@@ -532,39 +557,289 @@ See <a href="https://arc42.org" class="bare">https://arc42.org</a>.</p>
 <div class="sect1">
 <h2 id="section-introduction-and-goals">1. Introduction and Goals</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>jQAssistant is a highly flexible and extensible open-source framework for software analysis and validation.</p>
+</div>
+<div class="paragraph">
+<p>It allows scanning related information from various sources, e.g. code structures, descriptors, models, version control systems, etc. into a <a href="https://neo4j.com">Neo4j</a> graph database.</p>
+</div>
+<div class="paragraph">
+<p>The gathered data can directly be used to execute <a href="https://neo4j.com/docs/cypher-manual/current/introduction/">Cypher</a> queries. Use cases include identification of dependencies in software systems, e.g., to identify impact, risks and efforts for intended technology migrations or refactorings.</p>
+</div>
+<div class="paragraph">
+<p>Furthermore, queries can be used as rules to validate architecture and design constraints as part of build processes and continuous integration.
+Identified violations can be reported to other tools, e.g. to annotate pull requests (e.g. GitHub, GitLab) or manage technical debt in quality dashboards (e.g. SonarQube, Teamscale).
+Rules may also be used to provide reports in various formats about software structures or metrics, e.g. CSV files or diagrams.</p>
+</div>
+<div class="paragraph">
+<p>The flexibility and extensibility of jQAssistant is based on <a href="https://github.com/jqassistant-plugin">plugins</a>, which provide scanners, rules and reports.</p>
+</div>
 <div class="sect2">
 <h3 id="_1_1_requirements_overview">1.1. Requirements Overview</h3>
-
+<div class="paragraph">
+<p>jQAssistant follows a three-step approach which is typically integrated into the build process of a software system:</p>
 </div>
-<div class="sect2">
-<h3 id="_1_2_quality_goals">1.2. Quality Goals</h3>
-
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Scan</strong> artifacts of a software system and store structural information about them in a graph database.</p>
+</li>
+<li>
+<p><strong>Analyze</strong> the stored structures by executing rules represented by queries.</p>
+</li>
+<li>
+<p><strong>Report</strong> the results, e.g. violations of constraints, to users and other tools.</p>
+</li>
+</ol>
 </div>
-<div class="sect2">
-<h3 id="_1_3_stakeholders">1.3. Stakeholders</h3>
+<div class="paragraph">
+<p>The following table gives an overview of the essential functional requirements.</p>
+</div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 20%;">
-<col style="width: 40%;">
-<col style="width: 40%;">
+<col style="width: 10%;">
+<col style="width: 30%;">
+<col style="width: 60%;">
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">Role/Name</th>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Requirement</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>Scan</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scan software artifacts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Information from various sources (e.g. Java byte code, Maven POMs, XML, YAML or JSON files, archives, version control systems) is scanned and stored as nodes, labels, relationships and properties in a Neo4j graph database.
+Scanners decide on their own whether they accept an item, based on its type (e.g. file name extension) and an optional scope providing context information (e.g. <code>java:classpath</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use embedded or remote database</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">By default an embedded Neo4j instance is managed by jQAssistant, i.e. no setup of a dedicated database server is required.
+Alternatively, a remote Neo4j instance can be used.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Explore scanned data</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Users can directly explore the graph and execute ad-hoc Cypher queries, e.g. using the Neo4j Browser provided by the <code>server</code> task.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>Analyze</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Define rules as queries</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rules are defined as Cypher queries (alternatively in scripting languages) in XML or YAML files, which can be part of the analyzed project or provided by plugins.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enrich the graph using concepts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Concepts</em> add higher-level information (e.g. labels for layers, modules or technical roles) to the raw scanned structures.
+This makes project-specific and framework-specific semantics available for further queries.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Validate using constraints</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Constraints</em> detect violations of architecture and design rules, e.g. illegal dependencies, naming conventions or the usage of forbidden APIs.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Organize rules</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rules are combined into <em>groups</em> which can be selected for execution, e.g. different rule sets for CI builds and for report builds.
+Dependencies between rules (<code>requiresConcept</code>, <code>providesConcept</code>) are resolved automatically and the rules are executed in the correct order.
+Rules may declare parameters which are provided by the execution context.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Control the build result by severities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rules have severities (<code>info</code> to <code>blocker</code>). Configurable thresholds determine whether violations lead to warnings or failures, i.e. break the build.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manage technical debt incrementally</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A baseline allows accepting existing violations, so that only new violations are reported.
+This enables introducing rules into existing (legacy) systems and reducing technical debt step by step.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>Report</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Report analysis results</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Results of concepts and constraints are reported on the console and in various formats (e.g. XML, CSV, JUnit, Asciidoc, diagrams).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integrate with other tools</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Results can be provided to other tools, e.g. to annotate pull requests (GitHub, GitLab) or to manage technical debt in quality dashboards (SonarQube, Teamscale).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>Execution and Extensibility</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-12</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Run in different environments</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant can be executed by a command line utility and as Maven plugin, both locally and in build pipelines (CI).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-13</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configure in a uniform way</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The configuration (e.g. plugins, scan includes, rules, thresholds, store) is uniformly provided by YAML files, environment variables and system properties, independent of the execution environment.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R-14</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extend by plugins</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanners, rules and report formats are provided by plugins.
+Plugins can be developed independently of the core framework and are resolved from Maven repositories as configured by the user.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_1_2_quality_goals">1.2. Quality Goals</h3>
+<div class="paragraph">
+<p>The following table lists the most important quality goals of jQAssistant, ordered by priority.
+The quality characteristics refer to <a href="https://iso25000.com/index.php/en/iso-25000-standards/iso-25010">ISO/IEC 25010</a>.
+Detailed quality requirements and scenarios are described in <a href="#section-quality-scenarios">10. Quality Requirements</a>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 9.0909%;">
+<col style="width: 18.1818%;">
+<col style="width: 18.1818%;">
+<col style="width: 54.5455%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Priority</th>
+<th class="tableblock halign-left valign-top">Quality Goal</th>
+<th class="tableblock halign-left valign-top">ISO 25010</th>
+<th class="tableblock halign-left valign-top">Motivation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extensibility</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maintainability (Modifiability)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant is a framework: scanners, rules and reports are provided by plugins (R-1, R-4, R-10, R-14).
+New technologies, languages and report formats can be supported by plugins developed independently of the core.
+Project-specific rules and concepts can be added without changing jQAssistant itself (R-5, R-7).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ease of integration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compatibility (Interoperability), Portability (Installability)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant runs as part of existing build processes and CI pipelines (R-12).
+It needs no additional infrastructure (embedded database, R-2) and can be set up with a few lines of configuration (R-13).
+Results are passed to established tools such as pull request platforms and quality dashboards (R-11).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reliability of analysis results</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Functional Suitability (Correctness), Reliability</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analysis results are used to break builds (R-8).
+They must therefore be correct and reproducible: the same input and configuration always lead to the same result, and rules are executed in a well-defined order (R-7).
+False positives would erode trust in the rules and lead to them being disabled.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Performance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Performance Efficiency</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scan and analysis are executed in builds, often for every change.
+Their duration and resource usage must be acceptable for local developer builds and CI pipelines, also for large code bases with millions of nodes and relationships in the graph.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Usability</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Usability (Learnability, Operability)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Users (developers and architects) need to understand the scanned graph model, write their own rules using Cypher and understand reported violations.
+Explaining descriptions of rules, comprehensible reports and the ability to explore the graph (R-3) lower the barrier to entry.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_1_3_stakeholders">1.3. Stakeholders</h3>
+<div class="paragraph">
+<p>As an open-source project jQAssistant has no single customer.
+The stakeholders are groups of users and contributors, which are reached by the public channels of the project:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/jqassistant/jqassistant/issues">GitHub issues</a> for bug reports and feature requests</p>
+</li>
+<li>
+<p><a href="https://stackoverflow.com/questions/tagged/jqassistant">Stack Overflow</a> and the <a href="https://groups.google.com/g/jqassistant">Google Group</a> for questions</p>
+</li>
+<li>
+<p><a href="https://jqassistant.github.io/jqassistant">User Manual</a>, <a href="https://github.com/jqassistant-tutorials">tutorials</a> and the <a href="https://jqassistant.org">project homepage</a> for documentation</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 22.2222%;">
+<col style="width: 55.5556%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Role</th>
 <th class="tableblock halign-left valign-top">Contact</th>
 <th class="tableblock halign-left valign-top">Expectations</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;Role-1&gt;</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;Contact-1&gt;</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;Expectation-1&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Software developers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Users (public channels)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Run jQAssistant locally and in builds with little effort.
+Get fast feedback about rule violations with comprehensible explanations of what is wrong and how to fix it.
+Do not get disturbed by false positives or long build times.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;Role-2&gt;</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;Contact-2&gt;</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;Expectation-2&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Software architects</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Users (public channels)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Explore the structure of a system and its dependencies, e.g. to assess impact, risks and efforts of refactorings or migrations.
+Define architecture and design rules (e.g. layers, modules, naming conventions) in an expressive way and enforce them continuously.
+Get reports about structures and metrics, e.g. as diagrams.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quality managers / team leads</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Users (public channels)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Make technical debt visible and manageable, e.g. in quality dashboards (SonarQube, Teamscale).
+Introduce rules into existing systems incrementally without breaking builds (baseline, severities).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Build and DevOps engineers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Users (public channels)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integrate jQAssistant into build tools (Maven, command line) and CI pipelines with minimal and uniform configuration.
+Stable exit codes and machine-readable reports, reproducible results.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin developers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/jqassistant-plugin">jqassistant-plugin</a> organization, public channels</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stable, documented APIs and SPIs for scanners, rules and reports.
+Compatibility of plugins across jQAssistant versions and a well-defined graph model to build on.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Contributors</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/jqassistant/jqassistant">GitHub repository</a> (issues, pull requests)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Understandable architecture and code base, documented build and development setup, and a transparent process for accepting contributions.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant development team</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://jqassistant.org">jqassistant.org</a>, GitHub</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maintainable and extensible framework that can follow the evolution of its main dependencies (Java, Maven, Neo4j).
+Growing community and ecosystem of plugins.</p></td>
 </tr>
 </tbody>
 </table>
@@ -575,32 +850,340 @@ See <a href="https://arc42.org" class="bare">https://arc42.org</a>.</p>
 <div class="sect1">
 <h2 id="section-architecture-constraints">2. Architecture Constraints</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>The following constraints restrict the freedom of design and implementation decisions for jQAssistant.</p>
+</div>
+<div class="sect2">
+<h3 id="_2_1_technical_constraints">2.1. Technical Constraints</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 30%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Constraint</th>
+<th class="tableblock halign-left valign-top">Background / Motivation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Java as implementation platform</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant is implemented in Java and runs on the Java Virtual Machine.
+The code base is compiled for Java 11 (<code>java.release</code>), i.e. language features and APIs beyond Java 11 cannot be used in the core framework.
+Java is also the main analysis target and the platform of the integrated tools (Maven, Neo4j).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC-2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neo4j as graph database</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neo4j is used as the store for scanned structures and Cypher is the primary query language for rules (see <a href="#section-introduction-and-goals">1. Introduction and Goals</a>).
+The Neo4j version depends on the Java runtime: Neo4j v4.x is used with JDK 11, Neo4j v5.x with JDK 17 or later.
+Therefore two variants (<code>neo4jv4</code>, <code>neo4jv5</code>) of the distributions are built and the core must support both Neo4j versions.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC-3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Embedded and remote database operation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The embedded Neo4j instance runs in the same JVM as jQAssistant, i.e. it shares memory and class path with the build tool (e.g. Maven) and plugins.
+The remote store is accessed via the Neo4j Bolt protocol using the Neo4j Java driver.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC-4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integration into Apache Maven</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Maven plugin must run within the Maven runtime (Maven 3.6.3 or later) and comply with its class loading, lifecycle and reactor (multi-module) model.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC-5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugins resolved from Maven repositories</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugins are distributed as Maven artifacts and resolved at runtime using Maven Resolver, also by the command line utility.
+This requires access to a Maven repository (e.g. Maven Central or a company repository manager).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC-6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration based on MicroProfile Config</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The configuration is implemented using SmallRye Config (YAML files, environment variables, system properties) and must be consistent across the command line utility and the Maven plugin.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC-7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stable rule and report formats</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rules are defined in XML (with a published XML schema) and YAML (with a JSON schema).
+Existing rule files and reports (e.g. XML report consumed by SonarQube or Teamscale integrations) must remain valid, i.e. format changes must be backward compatible.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_2_2_organizational_constraints">2.2. Organizational Constraints</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 30%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Constraint</th>
+<th class="tableblock halign-left valign-top">Background / Motivation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OC-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open-source project</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant is developed as an open-source project on <a href="https://github.com/jqassistant/jqassistant">GitHub</a> by a small core team and contributors from the community.
+Development resources are limited, therefore simplicity and maintainability are favored over feature richness.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OC-2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">License GPL v3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant is licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License, v3</a>.
+Third-party libraries must have compatible licenses.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OC-3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Release via Maven Central</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All artifacts (core, Maven plugin, command line distributions, plugins) are published to Maven Central.
+This requires compliance with its publishing requirements (e.g. signatures, sources, javadoc, POM metadata).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OC-4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Independent plugin development</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugins are maintained in separate repositories (<a href="https://github.com/jqassistant-plugin">jqassistant-plugin</a>) with their own release cycles, partly by third parties.
+APIs and SPIs used by plugins must remain backward compatible within a major version.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OC-5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Backward compatibility for users</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant is used in builds of many projects. Upgrades shall not require changes to existing configurations and rules; breaking changes are limited to major versions and must be documented in the release notes.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_2_3_conventions">2.3. Conventions</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 30%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Convention</th>
+<th class="tableblock halign-left valign-top">Background / Motivation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CO-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Build with Apache Maven</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant itself is built with Maven, using the common parent POM from <a href="https://github.com/jQAssistant/jqassistant-build">jqassistant-build</a>.
+Versions of third-party dependencies are managed centrally by properties in the root POM; version updates are proposed by Dependabot.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CO-2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Code formatting and style</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Code formatting and import order are defined by IDE settings provided by <a href="https://github.com/jQAssistant/jqassistant-build/tree/main/ide">jqassistant-build</a> and checked using Checkstyle.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CO-3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Self-application</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant is analyzed by itself during its own build, i.e. the architecture and design rules of the project are expressed and validated as jQAssistant rules.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CO-4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Documentation in AsciiDoc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The user manual and this architecture documentation (following the <a href="https://arc42.org">arc42</a> template) are written in AsciiDoc and maintained together with the source code.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CO-5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Issue-driven development</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Changes are based on GitHub issues; non-trivial pull requests require a prior discussion in an issue.
+Commit messages and pull request titles reference the issue (<code>#&lt;issue&gt; &lt;summary&gt;</code>); release notes are generated from pull request titles and labels by release-drafter.</p></td>
+</tr>
+</tbody>
+</table>
 <div style="page-break-after: always;"></div>
+</div>
 </div>
 </div>
 <div class="sect1">
 <h2 id="section-context-and-scope">3. Context and Scope</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>jQAssistant is a tool which is executed on demand, e.g. by a developer on the command line or as part of a build process.
+It takes software artifacts, rules and configuration as input, analyzes them and provides the results to users and other tools.</p>
+</div>
+<div class="paragraph">
+<p>The following aspects are out of scope of jQAssistant:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Building, compiling or running the analyzed software system, jQAssistant only analyzes artifacts which already exist (e.g. created by a preceding build step).</p>
+</li>
+<li>
+<p>Displaying results in dashboards or managing issues; this is delegated to specialized tools.</p>
+</li>
+<li>
+<p>Operating a Neo4j server; if a remote database is used it must be provided and managed separately.</p>
+</li>
+</ul>
+</div>
 <div class="sect2">
 <h3 id="_3_1_business_context">3.1. Business Context</h3>
-<div class="paragraph">
-<p><strong>&lt;Diagram or Table&gt;</strong></p>
+<div class="imageblock">
+<div class="content">
+<img src="./03_business_context.svg" alt="03 business context" width="951" height="385">
 </div>
-<div class="paragraph">
-<p><strong>&lt;optionally: Explanation of external domain interfaces&gt;</strong></p>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 12.5%;">
+<col style="width: 62.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Communication Partner</th>
+<th class="tableblock halign-left valign-top">Direction</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Software developer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">in / out</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Runs scan and analysis locally or in the build, receives feedback about rule violations and explores the scanned graph using Cypher queries.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Software architect</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">in / out</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines concepts and constraints for the architecture and design of a software system and explores its structures, e.g. to assess dependencies, impact and risks.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Software system</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">in</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Provides the artifacts to be analyzed, e.g. Java byte code, archives, Maven POMs, XML, YAML or JSON files, Git repositories.
+The supported artifact types depend on the active plugins.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Project rules &amp; configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">in</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Project-specific rules (concepts, constraints, groups) and the configuration that controls scan, analysis and reporting.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant plugins</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">in</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Provide scanners, rules and report formats for specific technologies and frameworks (e.g. Java, Spring, JPA, Maven, Git, PlantUML).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Build tool / CI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">out</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Receives the build result, i.e. the build fails if violations reach the configured severity threshold (see <a href="#section-introduction-and-goals">1. Introduction and Goals</a>, R-8).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quality dashboards</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">out</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Import rule violations to track technical debt over time (e.g. SonarQube, Teamscale).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pull request platforms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">out</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Show rule violations as annotations of pull requests (e.g. GitHub, GitLab).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Documentation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">out</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use generated reports, e.g. tables or diagrams of software structures, which are included in architecture or project documentation (e.g. AsciiDoc).</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="sect2">
 <h3 id="_3_2_technical_context">3.2. Technical Context</h3>
-<div class="paragraph">
-<p><strong>&lt;Diagram or Table&gt;</strong></p>
+<div class="imageblock">
+<div class="content">
+<img src="./03_technical_context.svg" alt="03 technical context" width="973" height="542">
+</div>
 </div>
 <div class="paragraph">
-<p><strong>&lt;optionally: Explanation of technical interfaces&gt;</strong></p>
+<p>jQAssistant is executed either as Maven plugin within a Maven build or as standalone command line utility.
+Both run in a single JVM on the build host or developer machine.</p>
 </div>
-<div class="paragraph">
-<p><strong>&lt;Mapping Input/Output to Channels&gt;</strong></p>
-</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 22.2222%;">
+<col style="width: 55.5556%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Interface</th>
+<th class="tableblock halign-left valign-top">Channel / Protocol</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maven plugin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maven Plugin API (in-process)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Maven plugin is executed by Maven as part of the build lifecycle (e.g. <code>jqassistant:scan</code>, <code>jqassistant:analyze</code>) and uses the Maven project model, e.g. to determine artifacts and modules of a reactor build.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Command line</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shell, process exit code</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The command line utility is started by users or scripts with tasks (e.g. <code>scan</code>, <code>analyze</code>, <code>server</code>) and options.
+The result is signaled by its exit code.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File system, environment variables, system properties</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">YAML files (<code>.jqassistant.yml</code> or files in <code>.jqassistant/</code>) located in the working directory or the user home, overridden by environment variables and system properties.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Artifacts to scan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File system, URLs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Files, directories and URLs to scan, either configured explicitly or derived from the Maven project model.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Project rules</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File system</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">XML and YAML rule files located in the rule directory (default: <code>jqassistant/</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File system, console</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analysis results are logged to the console and written as report files (e.g. XML, CSV, JUnit) to the output directory (default: <code>target/jqassistant</code>).
+Other tools (dashboards, pull request integrations) consume these files.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugins and Neo4j extensions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HTTP(S), Maven Resolver</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugins (and optional Neo4j plugins, e.g. APOC) are resolved from Maven repositories, e.g. Maven Central or a repository manager, and cached in the local Maven repository.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Embedded Neo4j store</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Java API (in-process), file system</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">By default jQAssistant starts an embedded Neo4j instance within its JVM.
+The database files are stored on the file system (URI scheme <code>file</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remote Neo4j store</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bolt (Neo4j Java driver)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Alternatively jQAssistant connects to a running Neo4j server (URI scheme <code>bolt</code> or <code>neo4j</code>), optionally using encryption and authentication.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graph exploration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HTTP (default port 7474), Bolt (default port 7687)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>server</code> task enables the connectors of the embedded Neo4j instance, so that users can explore the graph using the Neo4j Browser or other Neo4j clients.</p></td>
+</tr>
+</tbody>
+</table>
 <div style="page-break-after: always;"></div>
 </div>
 </div>
@@ -608,125 +1191,511 @@ See <a href="https://arc42.org" class="bare">https://arc42.org</a>.</p>
 <div class="sect1">
 <h2 id="section-solution-strategy">4. Solution Strategy</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>The following table summarizes the fundamental decisions and solution approaches of jQAssistant and relates them to the quality goals (QG, see <a href="#section-introduction-and-goals">1. Introduction and Goals</a>) and constraints (see <a href="#section-architecture-constraints">2. Architecture Constraints</a>).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 55.5555%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Approach</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Addresses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>Technology</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graph database as central data model</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All scanned information is stored as nodes, labels, relationships and properties in a Neo4j graph.
+Software structures are naturally graphs (e.g. containment, dependencies, inheritance), and the graph serves as the single integration point between scanners, rules and reports: they do not depend on each other directly but only on a shared graph model.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 1 Extensibility, QG 5 Usability, TC-2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cypher as rule language</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rules are primarily expressed as Cypher queries, an established, declarative query language which is well suited for pattern matching on graphs.
+Users can develop and test rules interactively using the Neo4j Browser before adding them to the build.
+For special cases scripting languages (JSR-223) can be used.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 5 Usability, R-4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Embedded database by default</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neo4j is started embedded in the JVM of jQAssistant, so that no database server must be installed or operated.
+For larger or shared setups a remote Neo4j server can be used, both variants are hidden behind a common store abstraction.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 2 Ease of integration, R-2, TC-3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Typed graph model via XO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The graph model is defined by Java interfaces (<em>descriptors</em>) mapped to labels, relationships and properties using the XO (eXtended Objects) framework.
+Descriptors can be combined (a node may have several types), which allows plugins to enrich nodes created by other plugins (e.g. a file which is also an XML document).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 1 Extensibility, QG 4 Performance</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>Decomposition</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Small core, functionality in plugins</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The core framework only provides infrastructure: plugin management, scanner pipeline, rule execution, store abstraction, reporting and configuration.
+Support for languages, frameworks and tools (e.g. Java, Maven, XML, JSON, Git) as well as report formats is implemented in plugins.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 1 Extensibility, OC-1, OC-4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Separation of scan, analyze and report</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The processing is split into independent tasks (<code>scan</code>, <code>analyze</code>, <code>report</code>, <code>server</code>) which communicate only via the graph store and report files.
+They can be executed separately or combined, e.g. scan once and analyze repeatedly with different rules.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 2 Ease of integration, QG 4 Performance</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Thin integrations, shared runtime</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Maven plugin and the command line utility only adapt the execution environment (e.g. project model, arguments, class loading) and delegate to the same core runtime.
+This ensures consistent behavior and results in all environments.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 2 Ease of integration, QG 3 Reliability, R-12</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>Key Mechanisms</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin model</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugins are JAR files containing a descriptor (<code>META-INF/jqassistant-plugin.xml</code>), which declares the provided model classes, scanners, rules, rule parsers, rule interpreters and report plugins.
+Plugins are resolved from Maven repositories at runtime and loaded by a dedicated plugin class loader.
+The core uses the same mechanism for its own built-in functionality (e.g. XML/YAML rule parsers, Cypher and script rule interpreters, XML report).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 1 Extensibility, R-14, TC-5</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanner pipeline</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanning is a recursive pipeline: each scanner plugin decides whether it accepts an item (based on item type, path and scope), creates or enriches a descriptor and may pass derived items to the scanner again (e.g. archive &#8594; file entry &#8594; XML document &#8594; Maven POM).
+Thus scanners can be combined without knowing each other.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 1 Extensibility, R-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rules as a dependency graph</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Concepts, constraints and groups form a dependency graph (<code>requiresConcept</code>, <code>providesConcept</code>, group inclusions).
+The rule executor resolves this graph and executes each rule exactly once in a well-defined order, applying severities, parameters and the baseline.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 3 Reliability, R-5 - R-9</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Concepts for enrichment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Instead of hard-coding interpretations in scanners, scanners create a raw technical model which is enriched by concepts (e.g. labels for layers, roles or generated code).
+This keeps scanners simple and allows users to adapt interpretations to their project without programming.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 1 Extensibility, QG 5 Usability, R-5</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Report as a stable result format</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analysis results are passed to report plugins.
+The XML report is the stable, schema-based exchange format for other tools (e.g. dashboards); results are also stored in the graph and can be reused.
+Build success or failure is derived from severities and configurable thresholds.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 2 Ease of integration, QG 3 Reliability, R-8, R-10, R-11, TC-7</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uniform configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The configuration is defined by typed configuration interfaces based on MicroProfile Config (SmallRye) with YAML files, environment variables and system properties as sources.
+The same configuration model applies to all execution environments.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 2 Ease of integration, R-13, TC-6</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>Quality Assurance</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Self-application</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant validates its own architecture and design using jQAssistant rules as part of its build.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 3 Reliability, CO-3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin test support</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The core provides a test module with base classes and utilities to develop scanner and rule tests for plugins against a real store.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QG 1 Extensibility, QG 3 Reliability</p></td>
+</tr>
+</tbody>
+</table>
 <div style="page-break-after: always;"></div>
 </div>
 </div>
 <div class="sect1">
 <h2 id="section-building-block-view">5. Building Block View</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>The building blocks correspond to the Maven modules of the <a href="https://github.com/jqassistant/jqassistant">jqassistant repository</a>.
+Level 1 shows the top-level modules, level 2 refines the core framework, the core plugins and the integrations.</p>
+</div>
 <div class="sect2">
 <h3 id="_5_1_whitebox_overall_system">5.1. Whitebox Overall System</h3>
-<div class="paragraph">
-<p><em><strong>&lt;Overview Diagram&gt;</strong></em></p>
-</div>
 <div class="imageblock">
 <div class="content">
-<img src="./diag-plantuml-md5-dabd04f74c54b5c9ec00f90dbc0391cd.png" alt="Diagram" width="408" height="293">
+<img src="./05_whitebox.svg" alt="05 whitebox" width="963" height="431">
 </div>
 </div>
 <div class="dlist">
 <dl>
 <dt class="hdlist1">Motivation</dt>
 <dd>
-<p><em>&lt;text explanation&gt;</em></p>
+<p>The decomposition follows the solution strategy "small core, functionality in plugins" and "thin integrations, shared runtime" (see <a href="#section-solution-strategy">4. Solution Strategy</a>).
+The core framework provides the infrastructure, the plugins provide support for concrete technologies, and the Maven plugin and the command line utility make jQAssistant available in different execution environments.</p>
 </dd>
 <dt class="hdlist1">Contained Building Blocks</dt>
 <dd>
-<p><em>&lt;Description of contained building block (black boxes)&gt;</em></p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 22.2222%;">
+<col style="width: 55.5556%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Building Block</th>
+<th class="tableblock halign-left valign-top">Directory</th>
+<th class="tableblock halign-left valign-top">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Core Framework</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>core/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Infrastructure for plugin management, scanning, rule handling, analysis, reporting, configuration and access to the Neo4j store.
+Defines the APIs and SPIs implemented by plugins.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Core Plugins</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plugin/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugins maintained together with the core, providing scanners, models, rules and reports for basic technologies (file system and archives, XML, JSON, YAML, Java, JUnit, Maven).
+Further plugins are maintained in separate repositories (<a href="https://github.com/jqassistant-plugin">jqassistant-plugin</a>) and use the same mechanisms.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maven Plugin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>maven/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integrates jQAssistant into Maven builds by providing goals (Mojos) like <code>scan</code>, <code>analyze</code> or <code>server</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Command Line Utility</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cli/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Standalone distribution which runs jQAssistant tasks from the command line, independent of a build tool.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Distribution Specification</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>distribution-specification/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the plugins (and their versions) which are part of the distributions, i.e. available in the Maven plugin and command line utility by default.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BOM</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bom/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bill of materials with the versions of all dependencies used by the core plugins; can also be used by external plugin developers.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The modules <code>manual/</code> (user manual) and <code>arc42/</code> (this documentation) contain documentation only.</p>
+</div>
 </dd>
 <dt class="hdlist1">Important Interfaces</dt>
 <dd>
-<p><em>&lt;Description of important interfaces&gt;</em></p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Interface</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin descriptor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>META-INF/jqassistant-plugin.xml</code> in a plugin JAR declares its model classes, scanner plugins, rules, rule parsers, rule interpreters and report plugins (XML schema in <code>core/schemata</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin SPIs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Java interfaces implemented by plugins, e.g. <code>ScannerPlugin</code>, <code>RuleParserPlugin</code>, <code>RuleInterpreterPlugin</code> and <code>ReportPlugin</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graph model</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Descriptor interfaces (based on <code>Descriptor</code>) defining labels, properties and relationships, mapped by XO. Plugins build on descriptors of other plugins (e.g. <code>java</code> uses <code>FileDescriptor</code> from <code>common</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rules</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rule files in XML or YAML provided by plugins (<code>META-INF/jqassistant-rules/</code>) or by the project, referencing each other by their ids.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Typed configuration interfaces (<code>com.buschmais.jqassistant.core.runtime.api.configuration.Configuration</code> and nested interfaces) shared by all integrations.</p></td>
+</tr>
+</tbody>
+</table>
 </dd>
 </dl>
 </div>
 <div class="sect3">
-<h4 id="_name_black_box_1">&lt;Name black box 1&gt;</h4>
-<div class="paragraph">
-<p><em>&lt;Purpose/Responsibility&gt;</em></p>
-</div>
-<div class="paragraph">
-<p><em>&lt;Interface(s)&gt;</em></p>
-</div>
-<div class="paragraph">
-<p><em>&lt;(Optional) Quality/Performance Characteristics&gt;</em></p>
-</div>
-<div class="paragraph">
-<p><em>&lt;(Optional) Directory/File Location&gt;</em></p>
-</div>
-<div class="paragraph">
-<p><em>&lt;(Optional) Fulfilled Requirements&gt;</em></p>
-</div>
-<div class="paragraph">
-<p><em>&lt;(optional) Open Issues/Problems/Risks&gt;</em></p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="_name_black_box_2">&lt;Name black box 2&gt;</h4>
-<div class="paragraph">
-<p><em>&lt;black box template&gt;</em></p>
+<h4 id="_core_framework">Core Framework</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Purpose/Responsibility</dt>
+<dd>
+<p>Provides the execution environment for scan, analysis and report independent of the integration.
+Bootstraps the plugin repository from the configured plugins, opens the store and executes the scanner and the rule executor.</p>
+</dd>
+<dt class="hdlist1">Interface(s)</dt>
+<dd>
+<p>APIs used by the integrations (e.g. <code>PluginRepository</code>, <code>Store</code>, <code>Scanner</code>, <code>Analyzer</code>) and SPIs implemented by plugins (see above).</p>
+</dd>
+<dt class="hdlist1">Fulfilled Requirements</dt>
+<dd>
+<p>R-1 - R-14 (infrastructure)</p>
+</dd>
+</dl>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_name_black_box_n">&lt;Name black box n&gt;</h4>
-<div class="paragraph">
-<p><em>&lt;black box template&gt;</em></p>
+<h4 id="_core_plugins">Core Plugins</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Purpose/Responsibility</dt>
+<dd>
+<p>Support for basic technologies which are required by most users and by other plugins (e.g. file system scanning used by all file-based scanners).</p>
+</dd>
+<dt class="hdlist1">Interface(s)</dt>
+<dd>
+<p>Plugin descriptors, graph model (descriptors), rules (e.g. <code>java:*</code>, <code>maven3:*</code>), scanner scopes (e.g. <code>java:classpath</code>, <code>maven:repository</code>).</p>
+</dd>
+<dt class="hdlist1">Fulfilled Requirements</dt>
+<dd>
+<p>R-1, R-5, R-10</p>
+</dd>
+</dl>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_name_interface_1">&lt;Name interface 1&gt;</h4>
-<div class="paragraph">
-<p>&#8230;&#8203;</p>
+<h4 id="_maven_plugin">Maven Plugin</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Purpose/Responsibility</dt>
+<dd>
+<p>Execution of jQAssistant within Maven builds, including support for multi-module (reactor) projects, e.g. sharing a store between the modules of a reactor.</p>
+</dd>
+<dt class="hdlist1">Interface(s)</dt>
+<dd>
+<p>Maven goals <code>scan</code>, <code>analyze</code>, <code>report</code>, <code>reset</code>, <code>server</code>, <code>available-rules</code>, <code>available-scopes</code>, <code>effective-rules</code>, <code>effective-configuration</code>, <code>export-rules</code>.</p>
+</dd>
+<dt class="hdlist1">Fulfilled Requirements</dt>
+<dd>
+<p>R-12</p>
+</dd>
+</dl>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_name_interface_m">&lt;Name interface m&gt;</h4>
-
+<h4 id="_command_line_utility">Command Line Utility</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Purpose/Responsibility</dt>
+<dd>
+<p>Execution of jQAssistant outside of build tools, e.g. on CI servers, for non-Maven projects or for exploring existing artifacts.</p>
+</dd>
+<dt class="hdlist1">Interface(s)</dt>
+<dd>
+<p>Shell scripts (<code>bin/jqassistant</code>) with tasks <code>scan</code>, <code>analyze</code>, <code>report</code>, <code>reset</code>, <code>server</code>, <code>available-rules</code>, <code>available-scopes</code>, <code>effective-rules</code>, <code>effective-configuration</code> and the process exit code.</p>
+</dd>
+<dt class="hdlist1">Fulfilled Requirements</dt>
+<dd>
+<p>R-12</p>
+</dd>
+</dl>
+</div>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_5_2_level_2">5.2. Level 2</h3>
 <div class="sect3">
-<h4 id="_white_box_building_block_1">White Box <em>&lt;building block 1&gt;</em></h4>
-<div class="paragraph">
-<p><em>&lt;white box template&gt;</em></p>
+<h4 id="_white_box_core_framework">White Box Core Framework</h4>
+<div class="imageblock">
+<div class="content">
+<img src="./05_core.svg" alt="05 core" width="371" height="584">
 </div>
+</div>
+<div class="paragraph">
+<p>The dependencies shown are the Maven dependencies between the modules.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Module</th>
+<th class="tableblock halign-left valign-top">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>runtime</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bootstrap of jQAssistant: reads plugin descriptors, resolves configured plugins and creates the plugin repositories (scanner, rule, store and analyzer plugins) using a <code>PluginClassLoader</code>.
+Contains the top-level <code>Configuration</code> interface.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Scanner</code> implementation executing the scanner pipeline: selects the scanner plugins which accept an item (type, path and scope), calls them recursively and manages the <code>ScannerContext</code>.
+Defines <code>ScannerPlugin</code> and <code>Scope</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rule</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rule model (concepts, constraints, groups, severities, parameters), rule parsers for XML and YAML, rule sources and the <code>RuleSetExecutor</code> which resolves rule dependencies and visits the rules in the correct order.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>analysis</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Analyzer</code> implementation executing concepts and constraints using rule interpreter plugins (Cypher, scripting), verification of results, baseline management and storing of analysis results in the graph.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>report</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Report API (<code>ReportPlugin</code>, <code>ReportContext</code>, result model) and built-in report plugins (e.g. XML report, composite report). Evaluates warnings and failures based on severity thresholds.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>store</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Store abstraction (<code>Store</code>) based on XO with embedded and remote (Bolt) implementations; base <code>Descriptor</code> model.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>neo4j</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Management of the embedded Neo4j instance including the HTTP and Bolt connectors used by the <code>server</code> task.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>artifact-resolver</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Resolution of plugins and their dependencies from Maven repositories using Maven Resolver.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schemata</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">XML and JSON schemas for plugin descriptors, rules, reports and baseline files.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>shared</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Common utilities, e.g. configuration support, lifecycle, IO, XML handling, transactions.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>test</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Base classes for integration tests of plugins (e.g. <code>AbstractPluginIT</code>) running scans and rules against a real store.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="sect3">
-<h4 id="_white_box_building_block_2">White Box <em>&lt;building block 2&gt;</em></h4>
-<div class="paragraph">
-<p><em>&lt;white box template&gt;</em></p>
+<h4 id="_white_box_core_plugins">White Box Core Plugins</h4>
+<div class="imageblock">
+<div class="content">
+<img src="./05_plugins.svg" alt="05 plugins" width="471" height="501">
 </div>
-<div class="paragraph">
-<p>&#8230;&#8203;</p>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Plugin</th>
+<th class="tableblock halign-left valign-top">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>common</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Base model and scanners for the file system, directories, archives and URLs; common report plugins (e.g. CSV, JUnit).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>xml</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanner and model for XML documents; scanner for XSD files.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanner and model for JSON documents.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>yaml</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanner and model for YAML documents.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>java-annotation</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Annotations to be used in the analyzed Java code, e.g. <code>@jQASuppress</code> (suppress rule violations), <code>@TechnicalDebt</code> or <code>@CustomAssertMethod</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>java</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanner and model for Java byte code (types, members, dependencies, packages, artifacts), property files and manifests; Java-related concepts and constraints.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>junit</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Model and rules for JUnit tests (e.g. test classes, test methods and assertions); scanner for JUnit XML test reports.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>maven</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanner and model for Maven projects, POMs, repositories and artifacts.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="sect3">
-<h4 id="_white_box_building_block_m">White Box <em>&lt;building block m&gt;</em></h4>
-<div class="paragraph">
-<p><em>&lt;white box template&gt;</em></p>
+<h4 id="_white_box_command_line_utility">White Box Command Line Utility</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Module</th>
+<th class="tableblock halign-left valign-top">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>application</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Command line parsing, configuration and the implementations of the tasks (<code>ScanTask</code>, <code>AnalyzeTask</code>, <code>ServerTask</code>, &#8230;&#8203;).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>neo4jv4</code>, <code>neo4jv5</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Distribution variants bundling Neo4j v4.x (JDK 11) or Neo4j v5.x (JDK 17 or later), see TC-2.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>assembly</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Packaging of the distribution archives (<code>*-distribution.zip</code>) including shell scripts.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>test</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integration tests of the command line distributions.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_5_3_level_3">5.3. Level 3</h3>
 <div class="sect3">
-<h4 id="_white_box_building_block_x_1">White Box &lt;_building block x.1_&gt;</h4>
-<div class="paragraph">
-<p><em>&lt;white box template&gt;</em></p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="_white_box_building_block_x_2">White Box &lt;_building block x.2_&gt;</h4>
-<div class="paragraph">
-<p><em>&lt;white box template&gt;</em></p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="_white_box_building_block_y_1">White Box &lt;_building block y.1_&gt;</h4>
-<div class="paragraph">
-<p><em>&lt;white box template&gt;</em></p>
-</div>
+<h4 id="_white_box_maven_plugin">White Box Maven Plugin</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Package</th>
+<th class="tableblock halign-left valign-top">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>com.buschmais.jqassistant.scm.maven</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mojos for the Maven goals and the common task infrastructure (<code>AbstractMojo</code>, <code>MavenTask</code>, <code>MavenTaskContext</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&#8230;&#8203;maven.configuration</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mapping of the Maven plugin configuration and the Maven project model to the jQAssistant configuration sources.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&#8230;&#8203;maven.provider</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Providers managing objects across the modules of a reactor build, e.g. the plugin repository and the shared store.</p></td>
+</tr>
+</tbody>
+</table>
 <div style="page-break-after: always;"></div>
 </div>
 </div>
@@ -735,30 +1704,144 @@ See <a href="https://arc42.org" class="bare">https://arc42.org</a>.</p>
 <div class="sect1">
 <h2 id="section-runtime-view">6. Runtime View</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>The following scenarios describe the most important runtime behavior of jQAssistant.
+The participants are the building blocks described in <a href="#section-building-block-view">5. Building Block View</a>.</p>
+</div>
 <div class="sect2">
-<h3 id="_6_1_runtime_scenario_1">6.1. &lt;Runtime Scenario 1&gt;</h3>
+<h3 id="_6_1_bootstrap">6.1. Bootstrap</h3>
+<div class="paragraph">
+<p>Before any task is executed, the configuration is loaded and the plugins are resolved and initialized.
+The scenario shows the command line utility, the Maven plugin works in the same way (using the Maven project model and the Maven repository session of the build).</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./06_bootstrap.svg" alt="06 bootstrap" width="1351" height="644">
+</div>
+</div>
 <div class="ulist">
 <ul>
 <li>
-<p><em>&lt;insert runtime diagram or textual description of the scenario&gt;</em></p>
+<p>The configuration is created from all configuration sources (see R-13): command line options, system properties, environment variables and YAML files from the working directory, the project directory, the classpath and the user home.
+Sources with a higher priority override values of lower ones, e.g. system properties override YAML files, and YAML files in the working directory override those in the user home.</p>
 </li>
 <li>
-<p><em>&lt;insert description of the notable aspects of the interactions between the
-building block instances depicted in this diagram.&gt;</em></p>
+<p>The configured plugins (<code>jqassistant.plugins</code>) are resolved from Maven repositories including their transitive dependencies and loaded by a single <code>PluginClassLoader</code>, which is also set as the context class loader during task execution.</p>
+</li>
+<li>
+<p>The <code>PluginRepository</code> reads the plugin descriptors of the core and of all resolved plugins and provides the plugin repositories for scanners, rules, store (model classes) and analysis.</p>
+</li>
+<li>
+<p>The tasks are executed in the given order (e.g. <code>scan analyze</code>).
+The exit code of the command line utility is <code>0</code> on success, <code>1</code> for configuration or execution errors and <code>2</code> if rule violations exceed the configured failure severity.</p>
 </li>
 </ul>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_6_2_runtime_scenario_2">6.2. &lt;Runtime Scenario 2&gt;</h3>
-
+<h3 id="_6_2_scan">6.2. Scan</h3>
+<div class="paragraph">
+<p>A scan imports items (files, directories, URLs or - within Maven - the Maven project) into the store.
+The example shows a JAR file containing a Maven POM, which is processed by several scanner plugins of different plugins.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./06_scan.svg" alt="06 scan" width="881" height="798">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The scanner asks all scanner plugins whether they accept an item, based on its type (e.g. <code>FileResource</code>), its path and the scope (e.g. <code>java:classpath</code>).
+Plugins may declare that they require a descriptor created by another plugin (<code>@Requires</code>, e.g. a POM scanner requiring an XML document).</p>
+</li>
+<li>
+<p>Accepting plugins are executed one after another for the same item; each plugin adds its type (labels, properties) to the same descriptor, i.e. node.</p>
+</li>
+<li>
+<p>Scanner plugins delegate to the scanner for contained items (e.g. entries of an archive or files of a directory), which leads to a recursive scan.</p>
+</li>
+<li>
+<p>The <code>ScannerContext</code> allows plugins to share contextual information (e.g. the current artifact or a resolver for types) with plugins executed further down in the pipeline.</p>
+</li>
+<li>
+<p>Within the Maven plugin the Maven project is scanned, i.e. the scanner of the Maven plugin determines POM, dependencies, classes and test classes directories and passes them to the scanner with appropriate scopes.</p>
+</li>
+</ul>
+</div>
 </div>
 <div class="sect2">
-<h3 id="">&#8230;&#8203;</h3>
-
+<h3 id="_6_3_analyze">6.3. Analyze</h3>
+<div class="paragraph">
+<p>The analysis executes the selected rules against the store and reports the results.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./06_analyze.svg" alt="06 analyze" width="1830" height="768">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The rules are read from the active plugins and the project rule directory (<code>jqassistant/</code>) by the rule parser plugins (XML, YAML) into a <code>RuleSet</code>.</p>
+</li>
+<li>
+<p>The rule selection is determined by the configuration (groups, constraints and concepts); if nothing is selected, the group <code>default</code> is used.</p>
+</li>
+<li>
+<p>The <code>RuleSetExecutor</code> walks the dependency graph: required concepts and providing concepts are executed before the depending rule, every rule is executed only once and cyclic dependencies between concepts are not followed again.
+Required concepts are optional by default (<code>jqassistant.analyze.rule.required-concepts-are-optional-by-default=true</code>), i.e. depending rules are executed even if a required concept fails; they are skipped only if the dependency is declared as not optional (<code>optional="false"</code>) or the default is changed.</p>
+</li>
+<li>
+<p>By default all concepts are executed. If <code>jqassistant.analyze.execute-applied-concepts</code> is set to <code>false</code>, concepts which have already been applied in a previous analysis on the same store are skipped and their status is taken from the graph.</p>
+</li>
+<li>
+<p>The <code>RuleInterpreterPlugin</code> matching the language of the rule (e.g. Cypher, JavaScript) executes the rule and verifies the result, i.e. determines its status.
+Results of constraints (and selected concepts) are matched against the baseline, accepted violations are not reported as failures.</p>
+</li>
+<li>
+<p>Results are passed to all active report plugins (e.g. XML, CSV, JUnit and plugin-specific reports), which write their reports to the directory <code>report</code> below the output directory, i.e. <code>target/jqassistant/report</code> for Maven and <code>jqassistant/report</code> (relative to the project directory) for the command line utility.</p>
+</li>
+<li>
+<p>Finally the results are evaluated against <code>warn-on-severity</code> and <code>fail-on-severity</code>: warnings are logged, failures break the build (Maven) or lead to exit code <code>2</code> (command line), unless <code>continue-on-failure</code> is set.</p>
+</li>
+</ul>
+</div>
 </div>
 <div class="sect2">
-<h3 id="_6_3_runtime_scenario_n">6.3. &lt;Runtime Scenario n&gt;</h3>
+<h3 id="_6_4_multi_module_maven_build">6.4. Multi-Module Maven Build</h3>
+<div class="paragraph">
+<p>Within a Maven reactor build the goals of the jQAssistant Maven plugin are executed for each module.
+jQAssistant aggregates the modules of a project, so that the analysis covers all modules at once.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./06_maven_reactor.svg" alt="06 maven reactor" width="835" height="686">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>For each module the <em>root module</em> is determined: the execution root of the build or the module containing the rule directory (<code>jqassistant/</code>) when going up the parent hierarchy.
+All modules with the same root module share one store, which is held by the <code>CachingStoreProvider</code> for the duration of the build.</p>
+</li>
+<li>
+<p>The Maven tasks distinguish between <code>enterProject</code> (first module of a root module), <code>enterModule</code> (each module) and <code>leaveProject</code> (last module of a root module):
+<code>scan</code> scans every module, whereas <code>analyze</code>, <code>server</code> and other goals working on the whole project are executed only after the last module of a root module.</p>
+</li>
+<li>
+<p>Sharing the store requires that the plugin is declared as Maven extension or that the store is explicitly allowed to be reused (see Known Issues in the user manual).</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_6_5_server">6.5. Server</h3>
+<div class="paragraph">
+<p>The <code>server</code> task opens the store and starts the embedded Neo4j with its HTTP and Bolt connectors (default ports 7474 and 7687).
+Users can explore the graph using the Neo4j Browser (optionally opened automatically) until the server is stopped by pressing <code>&lt;Enter&gt;</code>.
+In daemon mode the server keeps running until the process is terminated, e.g. for using jQAssistant in a container.</p>
+</div>
 <div style="page-break-after: always;"></div>
 </div>
 </div>
@@ -766,77 +1849,487 @@ building block instances depicted in this diagram.&gt;</em></p>
 <div class="sect1">
 <h2 id="section-deployment-view">7. Deployment View</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>jQAssistant is not operated as a service.
+It is a tool which is downloaded and executed on demand on developer machines and CI agents, either as Maven plugin or as command line utility (see <a href="#section-context-and-scope">3. Context and Scope</a>).
+Thus the deployment view describes how jQAssistant is distributed and how its artifacts are mapped to the infrastructure at runtime.</p>
+</div>
 <div class="sect2">
 <h3 id="_7_1_infrastructure_level_1">7.1. Infrastructure Level 1</h3>
-<div class="paragraph">
-<p><em><strong>&lt;Overview Diagram&gt;</strong></em></p>
+<div class="imageblock">
+<div class="content">
+<img src="./07_deployment.svg" alt="07 deployment" width="1249" height="696">
+</div>
 </div>
 <div class="dlist">
 <dl>
 <dt class="hdlist1">Motivation</dt>
 <dd>
-<p><em>&lt;explanation in text form&gt;</em></p>
+<p>jQAssistant runs in the same environment as the build of the analyzed software system and requires no infrastructure beyond a JVM and access to a Maven repository (QG 2 Ease of integration).</p>
 </dd>
 <dt class="hdlist1">Quality and/or Performance Features</dt>
 <dd>
-<p><em>&lt;explanation in text form&gt;</em></p>
+<div class="ulist">
+<ul>
+<li>
+<p>The embedded Neo4j shares the JVM with Maven or the CLI, i.e. memory settings (<code>MAVEN_OPTS</code>, <code>JQASSISTANT_OPTS</code>) determine the possible size of the graph and the performance of scan and analysis.</p>
+</li>
+<li>
+<p>Plugins and Neo4j extensions are downloaded only once and then served from the local Maven repository, which can be cached by CI systems.</p>
+</li>
+<li>
+<p>For large code bases or for sharing the graph between users, a remote Neo4j server can be used instead of the embedded instance.</p>
+</li>
+</ul>
+</div>
 </dd>
 <dt class="hdlist1">Mapping of Building Blocks to Infrastructure</dt>
 <dd>
-<p><em>&lt;description of the mapping&gt;</em></p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 33.3333%;">
+<col style="width: 44.4445%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Element</th>
+<th class="tableblock halign-left valign-top">Location</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maven Plugin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JVM of the Maven build</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Declared in the POM (as build plugin, optionally as extension for sharing the store in a reactor) and resolved by Maven from the configured repositories into <code>~/.m2/repository</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Command Line Utility</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JVM started by <code>bin/jqassistant</code> (<code>bin/jqassistant.cmd</code> on Windows)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unpacked distribution or installed via SDKMAN!; started with <code>java -jar lib/&#8230;&#8203;jar</code>, JVM options are passed via <code>JQASSISTANT_OPTS</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant Plugins</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin class loader within the JVM</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Resolved at runtime from the remote repositories into the local repository: <code>~/.m2/repository</code> (Maven plugin) or <code>~/.jqassistant/repository</code> (CLI, configurable via <code>jqassistant.repositories</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Embedded Neo4j</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Within the JVM, database files on the file system</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Store directory <code>target/jqassistant/store</code> (Maven, below the build directory of the root module) or <code>jqassistant/store</code> (CLI).
+Optional Neo4j plugins (e.g. APOC) are resolved at runtime matching the Neo4j version.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remote Neo4j (optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Separate Neo4j server</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Provided and operated outside of jQAssistant, accessed via Bolt (see TC-3).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration and rules</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Project directory (version controlled)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.jqassistant.yml</code> / <code>.jqassistant/</code>, rule directory <code>jqassistant/</code> and baseline file are part of the analyzed project; user specific settings may be placed in the user home.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output directory</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Report files (e.g. XML, CSV, JUnit) in <code>&#8230;&#8203;/jqassistant/report</code>, which are archived by the CI system or consumed by other tools.</p></td>
+</tr>
+</tbody>
+</table>
 </dd>
 </dl>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_7_2_infrastructure_level_2">7.2. Infrastructure Level 2</h3>
-<div class="sect3">
-<h4 id="_infrastructure_element_1"><em>&lt;Infrastructure Element 1&gt;</em></h4>
+<h3 id="_7_2_deployment_scenarios">7.2. Deployment Scenarios</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Scenario</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Local Maven build</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Developers run <code>mvn verify</code> (or explicitly <code>mvn jqassistant:scan jqassistant:analyze</code>) and explore the result using <code>mvn jqassistant:server</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CI pipeline</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The same Maven build or the CLI runs on a CI agent.
+The build fails on violations (Maven) or returns exit code <code>2</code> (CLI); reports are published as build artifacts or imported into quality platforms.
+Caching the local Maven repository between pipeline runs avoids repeated downloads of plugins.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Standalone CLI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The CLI is used for non-Maven projects or for analyzing existing artifacts (e.g. JAR or WAR files), e.g. <code>jqassistant scan -f my-application.war</code> followed by <code>jqassistant analyze</code> or <code>jqassistant server</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shared remote database</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scan results are written to a remote Neo4j server, e.g. to provide the graph of a system to several users or for analyses spanning multiple builds.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_7_3_distribution_artifacts">7.3. Distribution Artifacts</h3>
 <div class="paragraph">
-<p><em>&lt;diagram + explanation&gt;</em></p>
+<p>All artifacts are published to <a href="https://central.sonatype.com/">Maven Central</a> (see OC-3).</p>
 </div>
-</div>
-<div class="sect3">
-<h4 id="_infrastructure_element_2"><em>&lt;Infrastructure Element 2&gt;</em></h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 37.5%;">
+<col style="width: 62.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Artifact</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>com.buschmais.jqassistant:jqassistant-maven-plugin</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Maven plugin including the core framework and the plugins defined by the distribution specification.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>com.buschmais.jqassistant.cli:jqassistant-commandline-neo4jv5</code> (<code>*-distribution.zip</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CLI distribution bundling Neo4j v5.x, requires JDK 17 or later (recommended); also available via SDKMAN! (<code>sdk install jqassistant</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>com.buschmais.jqassistant.cli:jqassistant-commandline-neo4jv4</code> (<code>*-distribution.zip</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CLI distribution bundling Neo4j v4.x for JDK 11.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugins (e.g. <code>com.buschmais.jqassistant.plugin:*</code>, <code>org.jqassistant.plugin:*</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin JARs which are not part of the distributions are declared in the configuration (<code>jqassistant.plugins</code>) and resolved at runtime.</p></td>
+</tr>
+</tbody>
+</table>
 <div class="paragraph">
-<p><em>&lt;diagram + explanation&gt;</em></p>
+<p>The CLI distribution archive has the following structure:</p>
 </div>
-<div class="paragraph">
-<p>&#8230;&#8203;</p>
+<div class="listingblock">
+<div class="content">
+<pre>jqassistant-commandline-neo4jv5-&lt;version&gt;/
+├── bin/
+│   ├── jqassistant         (Linux / macOS)
+│   └── jqassistant.cmd     (Windows)
+└── lib/                    (application JAR and all dependencies including Neo4j)</pre>
 </div>
-</div>
-<div class="sect3">
-<h4 id="_infrastructure_element_n"><em>&lt;Infrastructure Element n&gt;</em></h4>
-<div class="paragraph">
-<p><em>&lt;diagram + explanation&gt;</em></p>
 </div>
 <div style="page-break-after: always;"></div>
-</div>
 </div>
 </div>
 </div>
 <div class="sect1">
 <h2 id="section-concepts">8. Cross-cutting Concepts</h2>
 <div class="sectionbody">
-<div class="sect2">
-<h3 id="_8_1_concept_1">8.1. <em>&lt;Concept 1&gt;</em></h3>
 <div class="paragraph">
-<p><em>&lt;explanation&gt;</em></p>
-</div>
+<p>This section describes concepts which apply to several building blocks of jQAssistant, i.e. the core framework and the plugins.</p>
 </div>
 <div class="sect2">
-<h3 id="_8_2_concept_2">8.2.<em>&lt;Concept 2&gt;</em></h3>
+<h3 id="_8_1_graph_model">8.1. Graph Model</h3>
 <div class="paragraph">
-<p><em>&lt;explanation&gt;</em></p>
+<p>All information is represented by a property graph in Neo4j.
+The graph model is defined in Java by <em>descriptor</em> interfaces, which are mapped to the graph by the <a href="https://github.com/buschmais/extended-objects">XO (eXtended Objects)</a> framework:</p>
 </div>
-<div class="paragraph">
-<p>&#8230;&#8203;</p>
+<div class="ulist">
+<ul>
+<li>
+<p>A descriptor interface extends <code>Descriptor</code> and declares a label (<code>@Label("File")</code>), properties (getters/setters) and relationships (<code>@Relation("CONTAINS")</code>).</p>
+</li>
+<li>
+<p>A node may have several types at once (composite types), e.g. <code>:File:Xml:Document:Maven:Pom</code>.
+This is the basis for the scanner pipeline: plugins enrich nodes created by other plugins by adding their type instead of creating new nodes (see <a href="#section-runtime-view">6. Runtime View</a>, scan).</p>
+</li>
+<li>
+<p>Descriptors are declared as model classes in the plugin descriptor, so that XO knows all types at startup.
+This is verified during the build by the constraint <code>jqa-plugin:UnregisteredLabel</code> (provided by the jQAssistant rules of <a href="https://github.com/jQAssistant/jqassistant-build">jqassistant-build</a>).</p>
+</li>
+<li>
+<p>Labels may declare indexed properties (e.g. <code>usingIndexedPropertyOf</code>) to look up nodes efficiently, e.g. files by their name or types by their fully qualified name.</p>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Conventions</dt>
+</dl>
+</div>
+</li>
+<li>
+<p>Labels are written in UpperCamelCase (e.g. <code>Type</code>, <code>Artifact</code>), relationship types in UPPER_SNAKE_CASE (e.g. <code>DEPENDS_ON</code>, <code>DECLARES</code>), properties in lowerCamelCase (e.g. <code>fqn</code>, <code>fileName</code>).</p>
+</li>
+<li>
+<p>The graph model of a plugin is part of its public API: rules of users and other plugins rely on it, so changes must be backward compatible (see OC-4).</p>
+</li>
+</ul>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_8_3_concept_n">8.3.<em>&lt;Concept n&gt;</em></h3>
+<h3 id="_8_2_plugin_concept">8.2. Plugin Concept</h3>
 <div class="paragraph">
-<p><em>&lt;explanation&gt;</em></p>
+<p>All functionality beyond the infrastructure is provided by plugins, including the built-in functionality of the core (see <a href="#section-solution-strategy">4. Solution Strategy</a>).</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A plugin is a JAR file containing <code>META-INF/jqassistant-plugin.xml</code>, which declares its id, name and the provided model classes, scanner plugins, rules (<code>META-INF/jqassistant-rules/</code>), rule parsers, rule interpreters and report plugins.</p>
+</li>
+<li>
+<p>All plugins are loaded by one <code>PluginClassLoader</code>, which is set as thread context class loader while tasks are executed; thus plugins can use classes of other plugins (e.g. the <code>java</code> plugin uses the file model of <code>common</code>).</p>
+</li>
+<li>
+<p>Scanner, rule interpreter and report plugins follow a common lifecycle (<code>LifecycleAware</code>, <code>ConfigurableLifecycleAware</code>): <code>initialize()</code> once after creation, <code>configure(context, properties)</code> before use with plugin-specific properties from the configuration (e.g. <code>jqassistant.scan.properties</code>), and <code>destroy()</code> at the end.</p>
+</li>
+<li>
+<p>Plugins are independent of the execution environment (Maven or CLI); environment-specific information is provided via contexts (e.g. <code>ScannerContext</code>, <code>ReportContext</code>) or scopes.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_8_3_rule_model">8.3. Rule Model</h3>
+<div class="paragraph">
+<p>Rules are the main mechanism for users to adapt jQAssistant to their needs.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Rule types:</strong> <em>concepts</em> enrich the graph, <em>constraints</em> detect violations, <em>groups</em> combine rules for execution.</p>
+</li>
+<li>
+<p><strong>Identification:</strong> every rule has a unique id, usually prefixed by a namespace (e.g. <code>java:VirtualInvokes</code>, <code>my-project:LayerDependencies</code>).
+Rules reference each other by id, wildcards (<code><strong></code>, <code>?</code>) are supported, e.g. <code>my-project:</strong></code>.</p>
+</li>
+<li>
+<p><strong>Dependencies:</strong> <code>requiresConcept</code> (explicit dependency, optionally optional) and <code>providesConcept</code> (extension of a concept by other concepts, with activation <code>if-available</code> or <code>if-required</code>). Concepts may be declared <code>abstract</code>.</p>
+</li>
+<li>
+<p><strong>Overriding:</strong> groups, concepts and constraints can be overridden by a rule of the same type, e.g. to replace a rule provided by a plugin with a project-specific variant.</p>
+</li>
+<li>
+<p><strong>Severity:</strong> <code>info</code>, <code>minor</code>, <code>major</code>, <code>critical</code>, <code>blocker</code>; defaults are <code>info</code> for concepts and <code>major</code> for constraints (configurable via <code>jqassistant.analyze.rule.default-concept-severity</code>, <code>default-constraint-severity</code> and <code>default-group-severity</code>), groups may override the severity of included rules.</p>
+</li>
+<li>
+<p><strong>Parameters:</strong> rules can declare typed parameters with defaults, values are provided by the configuration.</p>
+</li>
+<li>
+<p><strong>Languages:</strong> rules are executed by rule interpreter plugins selected by language, e.g. Cypher or JSR-223 scripting languages.
+Cypher queries of rules provided by plugins must be valid for all supported Neo4j versions, i.e. v4.4 and v5.x (see TC-2).</p>
+</li>
+<li>
+<p><strong>Formats and schemas:</strong> rules are written in XML or YAML; both formats are versioned and validated against published schemas (XSD, JSON schema), which also enables code completion in IDEs.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_8_4_result_verification_suppression_and_baseline">8.4. Result Verification, Suppression and Baseline</h3>
+<div class="paragraph">
+<p>The result of a rule is a table of rows and columns, its status is determined by a verification strategy:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>rowCount</code> (default): a concept succeeds if it returns at least one row, a constraint if it returns no row; <code>min</code>/<code>max</code> thresholds can be specified.</p>
+</li>
+<li>
+<p><code>aggregation</code>: numeric values of a column are verified against thresholds for each row.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Columns of a result have defined roles:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The <em>primary column</em> identifies the element a row refers to (e.g. a class), which is used by tools like SonarQube to attach issues to source locations (default: first column).</p>
+</li>
+<li>
+<p><em>Key columns</em> determine a key for each row to identify it across executions, e.g. for the baseline or for tracking findings in other tools (default: all columns).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Rows of a result may be <em>hidden</em>, i.e. not considered for the status:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Suppression:</strong> elements in the analyzed code can be annotated with <code>@jQASuppress</code> (provided by <code>java-annotation</code>) to suppress specific rules; the rule <code>java-suppress:SuppressElementMustProvideAReason</code> enforces a reason.</p>
+</li>
+<li>
+<p><strong>Baseline:</strong> existing violations are recorded in <code>jqassistant-baseline.xml</code> (part of the rule directory, version controlled). Rows contained in the baseline are hidden, entries for rows which no longer occur are removed automatically. This allows introducing rules into existing code bases without failing builds (R-9).</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_8_5_configuration">8.5. Configuration</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>The configuration is defined by Java interfaces annotated with <code>@ConfigMapping</code> (e.g. <code>Configuration</code>, <code>Scan</code>, <code>Analyze</code>, <code>Store</code>), which are bound using SmallRye Config (MicroProfile Config).
+All properties share the prefix <code>jqassistant</code> (e.g. <code>jqassistant.scan.continue-on-error</code>).</p>
+</li>
+<li>
+<p>Each property is described by <code>@Description</code> and has either a default value (<code>@WithDefault</code>) or is declared as <code>Optional</code>; it is documented in the user manual.
+Configuration properties are part of the public interface of jQAssistant (see <a href="#section-concepts-compatibility">8.9. Compatibility and Versioning</a>).</p>
+</li>
+<li>
+<p>Sources are YAML files (<code>.jqassistant.yml</code>, <code>.jqassistant/<strong>*/</strong>.yml</code>) in the user home, the project directory and the working directory, environment variables, system properties and options of the integration (Maven plugin configuration, CLI options), with a defined priority.</p>
+</li>
+<li>
+<p>Values may contain property placeholders (e.g. <code>${src-dir}/folder1</code>) referring to properties from any configuration source.</p>
+</li>
+<li>
+<p>A JSON schema is generated from the configuration interfaces and published, so that IDEs can provide code completion and validation of YAML configuration files.</p>
+</li>
+<li>
+<p>The tasks <code>effective-configuration</code> and <code>effective-rules</code> show the resulting configuration and rule set to support troubleshooting.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_8_6_transactions_and_performance">8.6. Transactions and Performance</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Transactions:</strong> all access to the store happens within transactions.
+The scanner starts a transaction for each top-level item and reuses it for nested items; large scans are split into several commits by an auto-commit threshold (number of created or deleted nodes, default 32678 for embedded and 1048 for remote stores, configurable via <code>jqassistant.store.auto-commit-threshold</code>).
+Rule execution uses separate transactions; a rule interpreter returning with an active transaction is rolled back and a warning is logged.
+Concepts creating or modifying a large number of elements split their work into batches using <code>CALL { &#8230;&#8203; } IN TRANSACTIONS</code> (e.g. the concepts of <code>java-classpath.xml</code> resolving types and members).</p>
+</li>
+<li>
+<p><strong>Caching:</strong> the store provides named caches (based on Caffeine) for descriptors which are frequently resolved during a scan, e.g. files by their path (file resolvers) or Maven artifacts by their coordinates; the caches are cleared on reset of the store.</p>
+</li>
+<li>
+<p><strong>Reuse of results:</strong> concepts already applied to a store can be skipped in subsequent analyses on the same store by setting <code>jqassistant.analyze.execute-applied-concepts</code> to <code>false</code> (default: <code>true</code>), e.g. when running several analyses with different rule selections.</p>
+</li>
+<li>
+<p><strong>Monitoring:</strong> rules whose execution exceeds a configurable time (<code>jqassistant.analyze.warn-on-rule-execution-time-seconds</code>) are logged with a warning.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_8_7_error_handling">8.7. Error Handling</h3>
+<div class="paragraph">
+<p>jQAssistant distinguishes between technical errors and rule violations:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+<col style="width: 37.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Situation</th>
+<th class="tableblock halign-left valign-top">Behavior</th>
+<th class="tableblock halign-left valign-top">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error while scanning an item</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The transaction is rolled back; if <code>jqassistant.scan.continue-on-error</code> is set, the error is logged and the scan continues (with possibly inconsistent data), otherwise the scan is aborted.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CLI: exit code <code>1</code>, Maven: <code>MojoExecutionException</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Invalid configuration or rules, failing rule execution</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analysis is aborted with an exception (<code>RuleException</code>, configuration exceptions).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CLI: exit code <code>1</code>, Maven: <code>MojoExecutionException</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rule violations above <code>fail-on-severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reported as failures, analysis continues for all selected rules; the build fails at the end unless <code>continue-on-failure</code> is set.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CLI: exit code <code>2</code>, Maven: <code>MojoFailureException</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rule violations above <code>warn-on-severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reported as warnings.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Success</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Error messages include the context (e.g. item, path, scope and scanner pipeline for scan errors, rule id for analysis errors) to support users in reporting problems.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="section-concepts-logging">8.8. Logging</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>All modules use SLF4J as logging facade; the binding is provided by the execution environment (Maven logging or <code>slf4j-simple</code> in the CLI).</p>
+</li>
+<li>
+<p>The rules for logging are described in <a href="#section-design-decisions">9. Architecture Decisions</a> (Logging with SLF4J) and validated by jQAssistant itself using the rules in <code>jqassistant/logging.xml</code> (group <code>jqa-logging</code>).</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="section-concepts-compatibility">8.9. Compatibility and Versioning</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Rule, plugin descriptor, report and baseline formats are versioned by their XML/JSON schemas (e.g. <code>jqassistant-rule-v2.9.xsd</code>); older schema versions remain supported, so that existing rules and plugins continue to work.</p>
+</li>
+<li>
+<p>Public APIs and SPIs used by plugins, the graph model (labels, relationship types, properties), rule ids and configuration properties are kept backward compatible within a major version (OC-4, OC-5).
+Incompatible changes require a deprecation first: elements planned for removal are marked with <code>@ToBeRemovedInVersion</code> and tracked by jQAssistant&#8217;s own technical debt rules (<code>jqassistant/technical-debt.xml</code>, see TR-7 and <a href="#section-technical-risks">11. Risks and Technical Debts</a>).</p>
+</li>
+<li>
+<p>The XML report is the stable interface for external tools (TC-7).</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_8_10_testing">8.10. Testing</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Unit tests (<code>*Test</code>) are written with JUnit 5 and Mockito, integration tests (<code>*IT</code>) are executed in a separate build profile (<code>IT</code>); assertions are written with AssertJ.</p>
+</li>
+<li>
+<p>The module <code>core/test</code> provides base classes (e.g. <code>AbstractPluginIT</code>) for integration tests of plugins: they start an embedded store, scan test resources and execute rules, so that scanners and rules are tested against a real graph.</p>
+</li>
+<li>
+<p>The Maven plugin is tested with Maven Invoker based integration tests (<code>maven/src/it</code>), the CLI distributions by the module <code>cli/test</code>.</p>
+</li>
+<li>
+<p>jQAssistant analyzes its own code base as part of the build (CO-3); project rules are located in <code>jqassistant/</code> and configured by <code>.jqassistant.yml</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="section-concepts-code-structure">8.11. Code Structure and Implementation Conventions</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Package structure:</strong> modules of the core and the plugins separate their packages into <code>api</code> (contracts used by integrations, plugins and rules), <code>spi</code> (interfaces to be implemented by plugins) and <code>impl</code> (internal implementation), e.g. <code>com.buschmais.jqassistant.core.analysis.{api,spi,impl}</code>.
+Public contracts are located in <code>api</code>/<code>spi</code> only, <code>api</code> must not depend on <code>impl</code>.</p>
+</li>
+<li>
+<p><strong>Boilerplate:</strong> Lombok is used for generating code (e.g. <code>@Getter</code>, <code>@RequiredArgsConstructor</code>, <code>@Builder</code>, <code>@Slf4j</code>); <code>lombok.config</code> marks generated code with <code>@Generated</code>, so that tools (e.g. code coverage) can distinguish it from hand-written code.</p>
+</li>
+<li>
+<p><strong>Character encoding:</strong> files and streams are read and written with an explicitly specified charset, i.e. the result never depends on the platform default encoding.</p>
+</li>
+<li>
+<p><strong>Logging:</strong> see <a href="#section-concepts-logging">8.8. Logging</a>; output to <code>System.out</code>/<code>System.err</code> is reserved to the command line utility.</p>
+</li>
+</ul>
 </div>
 <div style="page-break-after: always;"></div>
 </div>
@@ -845,6 +2338,72 @@ building block instances depicted in this diagram.&gt;</em></p>
 <div class="sect1">
 <h2 id="section-design-decisions">9. Architecture Decisions</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>This section documents important architecture decisions as Architecture Decision Records (ADR).
+Each record describes the context, the decision and its consequences.
+The fundamental decisions are summarized in <a href="#section-solution-strategy">4. Solution Strategy</a>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 57.1428%;">
+<col style="width: 28.5715%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ADR</th>
+<th class="tableblock halign-left valign-top">Decision</th>
+<th class="tableblock halign-left valign-top">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.1.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Logging with SLF4J</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.2.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neo4j as Graph Database</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.3.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cypher as Primary Rule Language</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.4.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">XO for Mapping the Graph Model</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.5.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin Based Extensibility</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.6.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin Provisioning via Maven Repositories</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (since 1.12)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.7.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration Based on MicroProfile Config</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (since 1.12)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.8.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Distributions per Neo4j Version</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.9.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Removal of AsciiDoc and PlantUML Support from Core</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (since 2.0)</p></td>
+</tr>
+</tbody>
+</table>
 <div class="sect2">
 <h3 id="_9_1_logging">9.1. Logging</h3>
 <div class="sect3">
@@ -938,6 +2497,438 @@ building block instances depicted in this diagram.&gt;</em></p>
 </li>
 </ul>
 </div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_9_2_graph_database">9.2. Graph Database</h3>
+<div class="sect3">
+<h4 id="_9_2_1_neo4j_as_graph_database">9.2.1. Neo4j as Graph Database</h4>
+<div class="sect4">
+<h5 id="_status_2">Status</h5>
+<div class="paragraph">
+<p>Accepted</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_context_2">Context</h5>
+<div class="paragraph">
+<p>jQAssistant needs a data store for software structures which are scanned from various sources and queried by user-defined rules.
+Software structures are graphs by nature (containment, dependencies, inheritance, invocations) and queries typically follow paths of arbitrary length (e.g. transitive dependencies).
+Users shall be able to write and test rules on their own without deep knowledge of jQAssistant internals.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_decision_2">Decision</h5>
+<div class="paragraph">
+<p>Neo4j is used as the database for all scanned information and analysis results.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>By default an embedded Neo4j Community Edition instance is started within the JVM of jQAssistant.</p>
+</li>
+<li>
+<p>Alternatively a remote Neo4j server can be used via the Bolt protocol.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_consequences_2">Consequences</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Positive:</strong> the graph model directly reflects software structures; queries over paths (e.g. transitive dependencies, cycles) are expressive and efficient.</p>
+</li>
+<li>
+<p><strong>Positive:</strong> no database installation is needed for the default setup (QG 2 Ease of integration); the Neo4j Browser can be used to explore the graph (R-3).</p>
+</li>
+<li>
+<p><strong>Negative:</strong> jQAssistant depends on the release cycle and the JDK requirements of Neo4j (e.g. Neo4j v5 requires JDK 17, see ADR 9.8).</p>
+</li>
+<li>
+<p><strong>Negative:</strong> the embedded database shares the memory of the JVM with the build, large code bases require tuning of JVM options or a remote server.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_9_3_rule_language">9.3. Rule Language</h3>
+<div class="sect3">
+<h4 id="_9_3_1_cypher_as_primary_rule_language">9.3.1. Cypher as Primary Rule Language</h4>
+<div class="sect4">
+<h5 id="_status_3">Status</h5>
+<div class="paragraph">
+<p>Accepted</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_context_3">Context</h5>
+<div class="paragraph">
+<p>Rules (concepts and constraints) must be expressed in a language which is powerful enough to describe structural patterns, but also accessible for developers and architects who are not experts in jQAssistant internals.
+A custom DSL would have to be designed, implemented, documented and supported by tools.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_decision_3">Decision</h5>
+<div class="paragraph">
+<p>Rules are primarily expressed as Cypher queries.
+For special cases which cannot be expressed in Cypher, scripting languages via JSR-223 (e.g. JavaScript) are supported.
+Rule execution is implemented by rule interpreter plugins, selected by the language of a rule.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_consequences_3">Consequences</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Positive:</strong> Cypher is an established, documented and declarative pattern matching language; rules can be developed interactively in the Neo4j Browser.</p>
+</li>
+<li>
+<p><strong>Positive:</strong> concepts can modify the graph (labels, relationships) with the same language, which allows enriching the graph step by step.</p>
+</li>
+<li>
+<p><strong>Positive:</strong> the interpreter plugin mechanism allows adding further languages without changes to the core.</p>
+</li>
+<li>
+<p><strong>Negative:</strong> rules depend on Cypher syntax changes between Neo4j versions.</p>
+</li>
+<li>
+<p><strong>Negative:</strong> the graph model of the plugins becomes a public API, as rules of users depend on labels, properties and relationships (see 8.1).</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_9_4_graph_mapping">9.4. Graph Mapping</h3>
+<div class="sect3">
+<h4 id="_9_4_1_xo_for_mapping_the_graph_model">9.4.1. XO for Mapping the Graph Model</h4>
+<div class="sect4">
+<h5 id="_status_4">Status</h5>
+<div class="paragraph">
+<p>Accepted</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_context_4">Context</h5>
+<div class="paragraph">
+<p>Scanner plugins create and enrich nodes and relationships, often created by other plugins (e.g. a file which is an XML document which is a Maven POM).
+Using the low-level Neo4j API directly would lead to untyped code, duplicated mapping logic and a strong coupling to a specific Neo4j version and access mode (embedded or remote).</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_decision_4">Decision</h5>
+<div class="paragraph">
+<p>The graph model is defined by Java interfaces (descriptors) and mapped to the graph using <a href="https://github.com/buschmais/extended-objects">XO (eXtended Objects)</a>.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Descriptors declare labels, properties and relationships using annotations.</p>
+</li>
+<li>
+<p>A node may be of several descriptor types at the same time (composite types), and types can be added to existing nodes.</p>
+</li>
+<li>
+<p>XO provides datastore implementations for embedded and remote Neo4j.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_consequences_4">Consequences</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Positive:</strong> plugins work on a typed, interface-based model; composite types make the scanner pipeline possible (see 6.2).</p>
+</li>
+<li>
+<p><strong>Positive:</strong> the store abstraction hides embedded and remote access.</p>
+</li>
+<li>
+<p><strong>Negative:</strong> XO is an additional framework which has to be maintained alongside jQAssistant by the same small group of maintainers (OC-1).</p>
+</li>
+<li>
+<p><strong>Negative:</strong> the mapping layer adds overhead compared to bulk operations with plain Cypher, which needs to be considered for performance critical scanners.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_9_5_plugin_architecture">9.5. Plugin Architecture</h3>
+<div class="sect3">
+<h4 id="_9_5_1_plugin_based_extensibility">9.5.1. Plugin Based Extensibility</h4>
+<div class="sect4">
+<h5 id="_status_5">Status</h5>
+<div class="paragraph">
+<p>Accepted</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_context_5">Context</h5>
+<div class="paragraph">
+<p>jQAssistant shall support a growing number of languages, frameworks and tools, partially developed by third parties with their own release cycles (QG 1 Extensibility, OC-4).
+The core shall stay small and maintainable by a small team (OC-1).</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_decision_5">Decision</h5>
+<div class="paragraph">
+<p>All functionality for specific technologies is implemented in plugins:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A plugin is a JAR file with a descriptor <code>META-INF/jqassistant-plugin.xml</code>, declaring model classes, scanner plugins, rules, rule parsers, rule interpreters and report plugins.</p>
+</li>
+<li>
+<p>The core uses the same mechanism for its built-in functionality (e.g. XML/YAML rule parsers, Cypher interpreter, XML report).</p>
+</li>
+<li>
+<p>All plugins are loaded by one shared <code>PluginClassLoader</code>, so plugins can build on the API and model of other plugins.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_consequences_5">Consequences</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Positive:</strong> new technologies can be supported without changes to the core; plugins can be released independently.</p>
+</li>
+<li>
+<p><strong>Positive:</strong> plugins can be combined, e.g. scanners of different plugins contribute to the same nodes.</p>
+</li>
+<li>
+<p><strong>Negative:</strong> the shared class loader does not isolate plugins, conflicting versions of third-party libraries between plugins cannot be resolved; a common BOM is provided to align versions.</p>
+</li>
+<li>
+<p><strong>Negative:</strong> APIs, SPIs and models of the core and of commonly used plugins must remain backward compatible (OC-4).</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_9_6_plugin_provisioning">9.6. Plugin Provisioning</h3>
+<div class="sect3">
+<h4 id="_9_6_1_plugin_provisioning_via_maven_repositories">9.6.1. Plugin Provisioning via Maven Repositories</h4>
+<div class="sect4">
+<h5 id="_status_6">Status</h5>
+<div class="paragraph">
+<p>Accepted (since 1.12)</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_context_6">Context</h5>
+<div class="paragraph">
+<p>Before, plugins had to be added as dependencies of the Maven plugin in the POM or copied into the plugin directory of the CLI distribution.
+This made configuration different between Maven and CLI, required manual handling of transitive dependencies and made it hard to keep plugin versions consistent.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_decision_6">Decision</h5>
+<div class="paragraph">
+<p>Plugins are declared in the configuration (<code>jqassistant.plugins</code>) by their Maven coordinates and resolved at runtime, including their transitive dependencies, from Maven repositories using Maven Resolver.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The Maven plugin uses the repositories and the local repository of the Maven build.</p>
+</li>
+<li>
+<p>The CLI uses its own configurable repositories (default: Maven Central) and local repository (<code>~/.jqassistant/repository</code>).</p>
+</li>
+<li>
+<p>Plugins which are part of the distributions are specified by the module <code>distribution-specification</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_consequences_6">Consequences</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Positive:</strong> plugins are configured the same way for Maven and CLI; transitive dependencies are resolved automatically.</p>
+</li>
+<li>
+<p><strong>Positive:</strong> plugins can be provided by company repositories (e.g. repository managers) like any other Maven artifact.</p>
+</li>
+<li>
+<p><strong>Negative:</strong> the first execution requires access to a Maven repository; offline or restricted environments need a prepared local repository or a mirror.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_9_7_configuration">9.7. Configuration</h3>
+<div class="sect3">
+<h4 id="_9_7_1_configuration_based_on_microprofile_config">9.7.1. Configuration Based on MicroProfile Config</h4>
+<div class="sect4">
+<h5 id="_status_7">Status</h5>
+<div class="paragraph">
+<p>Accepted (since 1.12)</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_context_7">Context</h5>
+<div class="paragraph">
+<p>The configuration was provided in different ways depending on the execution environment: as Maven plugin configuration in POMs or as CLI options.
+Settings could not be shared between environments, users or CI systems, and the number of options was growing.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_decision_7">Decision</h5>
+<div class="paragraph">
+<p>The configuration is defined by typed interfaces (<code>@ConfigMapping</code>) and loaded using SmallRye Config (Eclipse MicroProfile Config) from the following sources:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>YAML files (<code>.jqassistant.yml</code>, <code>.jqassistant/<strong>*/</strong>.yml</code>) in the working directory, the project directory and the user home,</p>
+</li>
+<li>
+<p>environment variables and system properties,</p>
+</li>
+<li>
+<p>environment-specific sources (Maven plugin configuration, CLI options).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Sources are merged according to their priority; a JSON schema is generated from the configuration interfaces.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_consequences_7">Consequences</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Positive:</strong> one configuration model for all environments (R-13), configuration files can be versioned with the project.</p>
+</li>
+<li>
+<p><strong>Positive:</strong> settings can be overridden by environment variables or system properties, e.g. in CI pipelines; profiles are supported.</p>
+</li>
+<li>
+<p><strong>Positive:</strong> IDEs can provide code completion and validation using the published JSON schema.</p>
+</li>
+<li>
+<p><strong>Negative:</strong> the priority of sources must be understood by users; the tasks <code>effective-configuration</code> and <code>effective-rules</code> support troubleshooting.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_9_8_neo4j_versions">9.8. Neo4j Versions</h3>
+<div class="sect3">
+<h4 id="_9_8_1_distributions_per_neo4j_version">9.8.1. Distributions per Neo4j Version</h4>
+<div class="sect4">
+<h5 id="_status_8">Status</h5>
+<div class="paragraph">
+<p>Accepted</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_context_8">Context</h5>
+<div class="paragraph">
+<p>jQAssistant requires Java 11 (since 2.0) to support users with older build environments.
+Neo4j v5 requires Java 17, whereas Neo4j v4 runs on Java 11.
+Users on Java 17 or later shall benefit from the current Neo4j version.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_decision_8">Decision</h5>
+<div class="paragraph">
+<p>The code base is compiled for Java 11 and supports both Neo4j v4 and Neo4j v5:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The Neo4j version is selected by Maven profiles (<code>neo4jv4</code> for JDK 11, <code>neo4jv5</code> for JDK 17 or later).</p>
+</li>
+<li>
+<p>Two CLI distributions are provided: <code>jqassistant-commandline-neo4jv4</code> and <code>jqassistant-commandline-neo4jv5</code> (recommended).</p>
+</li>
+<li>
+<p>The embedded Neo4j integration (module <code>core/neo4j</code>) and the distributions are built against the Neo4j version of the active profile.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_consequences_8">Consequences</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Positive:</strong> jQAssistant can be used on Java 11 as well as on current JDKs with the current Neo4j version.</p>
+</li>
+<li>
+<p><strong>Negative:</strong> builds, tests and releases have to cover two Neo4j versions; Neo4j features available only in v5 cannot be used in the core or in rules provided by plugins.</p>
+</li>
+<li>
+<p><strong>Negative:</strong> users have to choose the matching distribution.</p>
+</li>
+<li>
+<p><strong>Open:</strong> support for Neo4j v4 and Java 11 is expected to be removed when Java 11 is no longer relevant for users.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_9_9_documentation_support">9.9. Documentation Support</h3>
+<div class="sect3">
+<h4 id="_9_9_1_removal_of_asciidoc_and_plantuml_support_from_core">9.9.1. Removal of AsciiDoc and PlantUML Support from Core</h4>
+<div class="sect4">
+<h5 id="_status_9">Status</h5>
+<div class="paragraph">
+<p>Accepted (since 2.0)</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_context_9">Context</h5>
+<div class="paragraph">
+<p>In 1.x the core framework included support for rules embedded in AsciiDoc documents and for rendering HTML reports and PlantUML diagrams.
+This led to heavy dependencies (AsciidoctorJ, JRuby, PlantUML) in the core, slow startup (especially on Windows) and frequent upgrades unrelated to the core functionality.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_decision_9">Decision</h5>
+<div class="paragraph">
+<p>AsciiDoc and PlantUML related functionality was removed from the core framework.
+Rules are defined in XML or YAML; documentation and diagram reports are provided by separate plugins and tools (e.g. AsciidoctorJ extensions which include jQAssistant results into AsciiDoc documents).</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_consequences_9">Consequences</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Positive:</strong> smaller core with fewer dependencies and faster startup.</p>
+</li>
+<li>
+<p><strong>Positive:</strong> documentation tooling can evolve independently of the core.</p>
+</li>
+<li>
+<p><strong>Negative:</strong> existing AsciiDoc based rule files had to be migrated to XML or YAML.</p>
+</li>
+</ul>
+</div>
 <div style="page-break-after: always;"></div>
 </div>
 </div>
@@ -947,21 +2938,398 @@ building block instances depicted in this diagram.&gt;</em></p>
 <div class="sect1">
 <h2 id="section-quality-scenarios">10. Quality Requirements</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>This section refines the quality goals of <a href="#section-introduction-and-goals">1. Introduction and Goals</a> (QG 1 - QG 5) by a quality tree and concrete quality scenarios.
+In addition to the quality goals, compatibility is included as it is an important constraint for users and plugin developers (OC-4, OC-5).</p>
+</div>
 <div class="sect2">
 <h3 id="_10_1_quality_tree">10.1. Quality Tree</h3>
-
+<div class="imageblock">
+<div class="content">
+<img src="./10_quality_tree.svg" alt="10 quality tree" width="1143" height="584">
+</div>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_10_2_quality_scenarios">10.2. Quality Scenarios</h3>
+<div class="paragraph">
+<p>The scenarios are described by their source/stimulus, the expected response and a measure to evaluate it.
+Measures marked as <em>target</em> are goals which are not (yet) verified automatically.</p>
+</div>
+<div class="sect3">
+<h4 id="_extensibility_qg_1">Extensibility (QG 1)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 25.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Stimulus</th>
+<th class="tableblock halign-left valign-top">Response</th>
+<th class="tableblock halign-left valign-top">Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A plugin developer wants to support a new artifact type (e.g. a new file format).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The developer implements a scanner plugin and descriptor interfaces in a separate plugin, declares them in <code>jqassistant-plugin.xml</code> and reuses existing scanners and models (e.g. file, XML) of other plugins.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No changes to the core are required; the plugin can be tested with <code>AbstractPluginIT</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An architect wants to validate project-specific architecture rules (e.g. layers, modules).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The architect writes concepts and constraints in XML or YAML in the project rule directory, extending concepts of plugins (<code>providesConcept</code>) where needed.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No Java code and no plugin are required; rules are executed by the next build.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A tool vendor wants to consume jQAssistant results in another format.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A report plugin is implemented, or the tool reads the XML report.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No changes to the core are required.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_ease_of_integration_qg_2">Ease of Integration (QG 2)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 25.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Stimulus</th>
+<th class="tableblock halign-left valign-top">Response</th>
+<th class="tableblock halign-left valign-top">Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A developer adds jQAssistant to an existing Maven project.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The developer declares the Maven plugin in the POM and optionally adds a <code>.jqassistant.yml</code>; no database or further infrastructure is installed.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target: a first analysis runs with default settings within 15 minutes, following the quickstart of the user manual.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A DevOps engineer integrates jQAssistant into a CI pipeline.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant runs with the same configuration as locally (YAML file in the repository, overridden by environment variables where needed); the result is signaled by the build result or the exit code.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No CI-specific configuration files are required besides the pipeline definition.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A quality manager wants to track violations in a dashboard (e.g. SonarQube, Teamscale).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The XML report is imported by the dashboard; rows are identified by stable keys, so that findings can be tracked between analyses.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The same violation has the same row key in subsequent analyses.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_reliability_of_analysis_results_qg_3">Reliability of Analysis Results (QG 3)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 25.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Stimulus</th>
+<th class="tableblock halign-left valign-top">Response</th>
+<th class="tableblock halign-left valign-top">Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The same artifacts are analyzed twice with the same configuration and rules.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant executes the rules in the same order and reports the same results.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identical rule results and build result in both executions.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A constraint with severity <code>major</code> is violated and <code>fail-on-severity</code> is <code>major</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The violation is reported on the console and in the reports, the build fails.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maven: build failure; CLI: exit code <code>2</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A scanner plugin fails on a corrupt artifact or a rule contains an invalid query.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The error is reported with its context (item, path, scope or rule id) and the execution is aborted, unless the user explicitly allows continuing (<code>continue-on-error</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No silently incomplete analysis results; CLI: exit code <code>1</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A rule is changed so that a concept it depends on does not match anymore.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant reports a warning for the empty concept result; depending constraints are still executed (required concepts are optional by default) or skipped if the dependency is declared as not optional.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The user is informed in the analysis output.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_performance_qg_4">Performance (QG 4)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 25.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Stimulus</th>
+<th class="tableblock halign-left valign-top">Response</th>
+<th class="tableblock halign-left valign-top">Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A developer runs a local build including jQAssistant on a typical project.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scan and analysis are executed as part of the build.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target: the additional build time is small compared to compile and test time; rules taking longer than <code>warn-on-rule-execution-time-seconds</code> (default 5 seconds) are reported.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-12</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A large code base (e.g. several thousand classes and many dependencies) is scanned.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant completes the scan using the embedded store with adjusted JVM memory settings, or using a remote Neo4j server.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target: no out-of-memory errors with documented JVM settings; memory usage is limited by periodic commits (auto-commit threshold).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_usability_qg_5">Usability (QG 5)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 25.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Stimulus</th>
+<th class="tableblock halign-left valign-top">Response</th>
+<th class="tableblock halign-left valign-top">Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-13</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A developer is confronted with a rule violation in the build.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The output contains the rule id, its description, its severity and the elements causing the violation (primary column).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The developer can locate and understand the violation without reading the rule source.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-14</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An architect develops a new rule.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The architect explores the graph and tests queries interactively using the <code>server</code> task and the Neo4j Browser, then copies the query into a rule file.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No build is needed to test a query; rule files are validated against schemas with code completion in the IDE.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A user wonders why a rule or configuration value is (not) applied.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The tasks <code>effective-configuration</code>, <code>effective-rules</code> and <code>available-rules</code> show the resulting configuration and rule set.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The user can identify the effective value and its rule selection without debugging.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_compatibility">Compatibility</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 25.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Stimulus</th>
+<th class="tableblock halign-left valign-top">Response</th>
+<th class="tableblock halign-left valign-top">Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-16</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A user upgrades to a new minor version of jQAssistant.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Existing configuration, rules and baseline files remain valid; deprecated elements are reported with a warning.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No changes to configuration or rules are required within a major version.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-17</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A plugin built for an earlier minor version is used with a new version of jQAssistant.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The plugin is loaded and works as before.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No recompilation of the plugin is required within a major version.</p></td>
+</tr>
+</tbody>
+</table>
 <div style="page-break-after: always;"></div>
+</div>
 </div>
 </div>
 </div>
 <div class="sect1">
 <h2 id="section-technical-risks">11. Risks and Technical Debts</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>This section lists known technical risks and technical debts.
+Risks and debts which can be detected automatically are validated by jQAssistant itself during the build; their current state is included in <a href="#section-technical-risks-overview">11.3. Rule Results Overview</a> and <a href="#section-technical-risks-details">11.4. Rule Results Details</a>.</p>
+</div>
 <div class="sect2">
-<h3 id="_11_1_overview">11.1. Overview</h3>
+<h3 id="_11_1_technical_risks">11.1. Technical Risks</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 9.0909%;">
+<col style="width: 27.2727%;">
+<col style="width: 9.0909%;">
+<col style="width: 9.0909%;">
+<col style="width: 45.4546%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Risk</th>
+<th class="tableblock halign-left valign-top">Probability</th>
+<th class="tableblock halign-left valign-top">Impact</th>
+<th class="tableblock halign-left valign-top">Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TR-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Neo4j evolution:</strong> jQAssistant depends on Neo4j&#8217;s release cycle and JDK requirements.
+Newer Neo4j versions (calendar versioning, e.g. 2025.x) require newer JDKs and may change APIs of the embedded database or Cypher syntax.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Store abstraction (XO, <code>core/neo4j</code>) encapsulates Neo4j specifics (ADR 9.4.1, 9.8.1); integration tests run against the supported Neo4j versions; rules of plugins avoid deprecated Cypher syntax.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TR-2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>End of life of Neo4j v4 / Java 11:</strong> Neo4j v4.4 is no longer supported by Neo4j, but still bundled for users on JDK 11 (ADR 9.8.1).
+Security fixes for Neo4j v4 are no longer available.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Recommend the Neo4j v5 distribution (JDK 17+); plan removal of the Neo4j v4 variant with the next major version.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TR-3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Library conflicts between plugins:</strong> all plugins share one class loader (ADR 9.5.1); plugins requiring different versions of the same library (or conflicting with Maven or Neo4j libraries) can fail at runtime.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Common BOM for the core plugins; plugin developers are advised to align dependencies with the BOM and to shade conflicting libraries.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TR-4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Small maintainer team:</strong> the core, XO and many plugins are maintained by a small group of people (OC-1); knowledge is concentrated (bus factor).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Architecture documentation (this document), user manual, self-application of rules, automated dependency updates (e.g. Dependabot) and integration tests reduce maintenance effort and lower the barrier for contributors.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TR-5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Supply chain:</strong> plugins and their dependencies are downloaded at runtime from Maven repositories (ADR 9.6.1); the CLI uses checksum policy <code>warn</code> by default.
+Compromised or spoofed artifacts would be executed within the build.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Low</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use of HTTPS and trusted repositories (Maven Central, company repository managers); CycloneDX SBOMs for distributions and plugins; users may set the checksum policy to <code>fail</code> (<code>jqassistant.repositories.remotes.&lt;id&gt;.releases.checksum-policy</code> and <code>&#8230;&#8203;snapshots.checksum-policy</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TR-6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Performance and memory for large code bases:</strong> the embedded database shares the JVM with the build; large scans or expensive rules can lead to long build times or out-of-memory errors.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auto-commit threshold, caches, warnings for long-running rules, remote Neo4j as alternative (see 8.6, QS-11, QS-12).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TR-7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Backward compatibility burden:</strong> the graph model, rule formats, APIs and SPIs are public interfaces (OC-4, OC-5); keeping them compatible restricts refactorings and accumulates deprecated code.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deprecations are marked with <code>@ToBeRemovedInVersion</code> and tracked by the rule <code>jqa-technical-debt:CodeElementToBeRemovedInVersion</code>; removals are bundled in major versions.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TR-8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Scripting engines:</strong> JavaScript rules depend on the standalone Nashorn engine (removed from the JDK since Java 15), Ruby and Groovy rules on further engines bundled with the <code>common</code> plugin.
+These engines may not keep up with new JDK versions.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Low</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cypher is the recommended rule language (ADR 9.3.1); scripting is limited to special cases.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TR-9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Maven evolution:</strong> the Maven plugin relies on Maven internals for reactor handling (root modules, shared store, extension mode); Maven 4 may change these mechanisms.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integration tests for single and multi-module builds (Maven Invoker); test against Maven 4 release candidates.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_11_2_technical_debts">11.2. Technical Debts</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 44.4444%;">
+<col style="width: 44.4445%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Technical Debt</th>
+<th class="tableblock halign-left valign-top">Planned Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TD-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Elements marked for removal in versions which have already been released are still present:
+<code>Store.find(Class, String)</code> (<code>@ToBeRemovedInVersion(major = 1, minor = 9)</code>) and <code>RuleSource.getInputStream()</code> (<code>@ToBeRemovedInVersion(major = 2, minor = 6)</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remove the elements or update the planned version, e.g. together with the other elements scheduled for 3.0.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TD-2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nine further API elements are deprecated and scheduled for removal in version 3.0 (<code>@ToBeRemovedInVersion(major = 3, minor = 0)</code>), e.g. <code>FilePattern</code>, <code>FileNameNormalizer</code>, <code>ClasspathResource</code>, <code>MapBuilder</code> and <code>AbstractLocation</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remove in 3.0.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TD-3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Two Neo4j variants (v4 and v5) have to be built, tested and released (ADR 9.8.1).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drop the Neo4j v4 variant and the Java 11 baseline with the next major version (see TR-2).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TD-4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>id</code> attribute of scanner plugins in <code>jqassistant-plugin.xml</code> is deprecated (since 2.2) but still supported.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remove support in the next major version.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="section-technical-risks-overview">11.3. Rule Results Overview</h3>
+<div class="paragraph">
+<p>The following overview is generated from the results of jQAssistant&#8217;s own analysis of this repository (see CO-3), e.g. the constraints of the groups <code>jqa-logging</code> and <code>jqa-technical-debt</code>.</p>
+</div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 25%;">
@@ -1174,7 +3542,7 @@ the repositories.</p></td>
 </table>
 </div>
 <div class="sect2">
-<h3 id="_11_2_details">11.2. Details</h3>
+<h3 id="section-technical-risks-details">11.4. Rule Results Details</h3>
 <div class="sect3">
 <h4 id="jqassistant_java:TechnicalDebt">java:TechnicalDebt</h4>
 <div class="sidebarblock">
@@ -2090,8 +4458,8 @@ Status: <span class="green">SUCCESS</span>, Severity: MINOR</p>
 <div class="sectionbody">
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 66.6667%;">
+<col style="width: 25%;">
+<col style="width: 75%;">
 </colgroup>
 <thead>
 <tr>
@@ -2101,12 +4469,176 @@ Status: <span class="green">SUCCESS</span>, Severity: MINOR</p>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;Term-1&gt;</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;definition-1&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Abstract Concept</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A concept without an executable query which is implemented by providing concepts. Ensures that preconditions are covered by the concepts providing it.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;Term-2&gt;</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;definition-2&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ADR</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Architecture Decision Record, documentation of an architecture decision including context and consequences (see <a href="#section-design-decisions">9. Architecture Decisions</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Analyze</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Task which executes the selected rules (concepts and constraints) against the store and reports the results.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>APOC</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">"Awesome Procedures on Cypher", a library of procedures and functions for Neo4j which can be added to the embedded store as Neo4j plugin.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Baseline</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File (<code>jqassistant-baseline.xml</code>) containing accepted rule results. Rows contained in the baseline are not reported as violations, which allows introducing rules into existing code bases.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>BOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bill of Materials, a Maven POM defining the versions of dependencies used by the core plugins; can be imported by plugin developers.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Bolt</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Binary network protocol of Neo4j, used to connect to a remote Neo4j server and by the connectors of the embedded store.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Concept</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rule which enriches the graph with higher-level information, e.g. by adding labels, properties or relationships. A concept is successful if it returns at least one row.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Constraint</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rule which detects violations, e.g. of architecture or design rules. A constraint is successful if it returns no row.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cypher</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Declarative graph query language of Neo4j, primary language for jQAssistant rules.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Descriptor</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Java interface representing a type of nodes or relationships in the graph (e.g. <code>FileDescriptor</code>), mapped to labels, properties and relationships by XO.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Distribution</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Packaged form of jQAssistant for an execution environment, i.e. the Maven plugin or the command line utility (CLI) for Neo4j v4 or v5.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Distribution Specification</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Module defining the plugins and their versions which are included in the distributions by default.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Embedded Store</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neo4j instance running within the JVM of jQAssistant, storing its data on the local file system. Default store.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Group</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set of rules (concepts, constraints and other groups) which are executed together, optionally overriding their severities.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Item</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Element passed to the scanner, e.g. a file, directory, URL, archive entry or Maven project.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Key Column</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Column of a rule result used to compute a key which identifies a row across executions, e.g. for the baseline or external tools.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Label</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neo4j concept for typing nodes (e.g. <code>:Java:Type:Class</code>). A node may have several labels.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Mojo</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Implementation of a Maven goal, e.g. <code>jqassistant:scan</code> or <code>jqassistant:analyze</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Neo4j Browser</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Web based user interface of Neo4j for executing Cypher queries and visualizing results, provided by the <code>server</code> task.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Plugin</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JAR file extending jQAssistant by models, scanner plugins, rules, rule parsers, rule interpreters or report plugins, declared by a plugin descriptor.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Plugin Descriptor</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File <code>META-INF/jqassistant-plugin.xml</code> within a plugin declaring the contributions of the plugin.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Primary Column</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Column of a rule result containing the element a row refers to (e.g. a class), used by tools like SonarQube to locate findings. Default: first column.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Providing Concept</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Concept which extends another (provided) concept by adding the same labels or relationships, declared by <code>providesConcept</code>. Providing concepts are executed before the provided concept.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Reactor</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The set of modules of a Maven multi-module build.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Remote Store</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neo4j server operated outside of jQAssistant, accessed via Bolt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Report Plugin</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin which receives rule results and creates reports, e.g. XML, CSV or JUnit.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Required Concept</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Concept which must be executed before a depending rule, declared by <code>requiresConcept</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Root Module</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Module of a Maven reactor which shares a store with its submodules; the execution root or the module containing the rule directory.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rule</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generic term for concepts, constraints and groups, identified by a unique id (e.g. <code>java:VirtualInvokes</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rule Directory</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Directory containing project rules and the baseline, default: <code>jqassistant/</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rule Interpreter Plugin</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin which executes rules of a specific language, e.g. Cypher or JavaScript.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rule Parser Plugin</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin which reads rule files of a specific format, i.e. XML or YAML.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Scan</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Task which imports items into the store using scanner plugins.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Scanner Pipeline</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Recursive processing of an item by all accepting scanner plugins, which enrich the same descriptor and pass contained items back to the scanner.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Scanner Plugin</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plugin which accepts items of a specific type (and scope) and creates or enriches descriptors in the store.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Scope</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Context information for scanning an item, e.g. <code>java:classpath</code> for a directory containing Java classes or <code>maven:repository</code> for a URL.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Severity</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Importance of a rule: <code>info</code>, <code>minor</code>, <code>major</code>, <code>critical</code>, <code>blocker</code>. Determines together with thresholds whether violations lead to warnings or failures.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>SmallRye Config</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Implementation of Eclipse MicroProfile Config used for loading the configuration of jQAssistant.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Store</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Abstraction of the Neo4j database used by jQAssistant, either embedded or remote.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Suppression</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exclusion of specific elements from rule results, e.g. by annotating Java code with <code>@jQASuppress</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Task</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unit of execution of jQAssistant, e.g. <code>scan</code>, <code>analyze</code>, <code>report</code>, <code>server</code>; corresponds to a command of the CLI or a goal of the Maven plugin.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>XO (eXtended Objects)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object-graph mapping framework used to map descriptor interfaces to Neo4j.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2116,7 +4648,7 @@ Status: <span class="green">SUCCESS</span>, Severity: MINOR</p>
 <div id="footer">
 <div id="footer-text">
 Version 1.0 EN<br>
-Last updated 2026-12-09 09:18:45 UTC
+Last updated 2026-12-09 10:31:22 UTC
 </div>
 </div>
 </body>

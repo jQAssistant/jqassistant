@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+
+actor developer as "Software Developer"
+actor architect as "Software Architect"
+
+rectangle system as "Software System\n(artifacts to analyze)"
+rectangle rules as "Project Rules\n& Configuration"
+rectangle plugins as "jQAssistant Plugins"
+
+component jqa as "jQAssistant" #LightBlue
+
+rectangle buildtool as "Build Tool / CI\n(Maven, CI pipeline)"
+rectangle dashboards as "Quality Dashboards\n(SonarQube, Teamscale)"
+rectangle prs as "Pull Request Platforms\n(GitHub, GitLab)"
+rectangle docs as "Documentation\n(e.g. arc42, AsciiDoc)"
+
+developer --> jqa : runs, explores graph
+architect --> jqa : defines rules, explores graph
+system --> jqa : artifacts
+rules --> jqa : rules, configuration
+plugins --> jqa : scanners, rules, reports
+
+jqa --> buildtool : build result (success / failure)
+jqa --> dashboards : rule violations
+jqa --> prs : rule violations
+jqa --> docs : reports, diagrams
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+
+node host as "Developer Machine / CI Agent" {
+  node jvm as "JVM (JDK 11 / 17+)" {
+    component maven as "Maven\n+ jqassistant-maven-plugin"
+    component cli as "jQAssistant CLI\n(jqassistant-commandline-neo4jv4/v5)"
+    component plugins as "jQAssistant Plugins\n(Plugin Class Loader)"
+    database embedded as "Embedded Neo4j"
+  }
+  folder m2 as "Local Maven Repository\n{user.home}/.m2/repository (Maven)\n{user.home}/.jqassistant/repository (CLI)"
+  folder project as "Project Directory" {
+    file config as ".jqassistant.yml"
+    folder rules as "jqassistant/\n(rules, baseline)"
+    folder output as "target/jqassistant (Maven)\njqassistant/ (CLI)\nstore, reports"
+  }
+}
+
+cloud repo as "Remote Maven Repository\n(Maven Central, repository manager)"
+node neo4j as "Neo4j Server (optional)"
+node quality as "Quality Platforms\n(SonarQube, Teamscale,\nGitHub, GitLab)"
+
+maven -- plugins
+cli -- plugins
+plugins -- embedded
+embedded -- output : file system
+m2 -- repo : HTTP(S)
+plugins -- m2 : resolve
+plugins -- neo4j : Bolt
+output -- quality : reports (via CI / tool integrations)
+@enduml

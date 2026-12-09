@@ -1,0 +1,35 @@
+@startuml
+autonumber
+participant "Scan Task\n(CLI / Maven)" as task
+participant "Store" as store
+participant "Scanner" as scanner
+participant "ScannerPlugin A\n(e.g. archive)" as pa
+participant "ScannerPlugin B\n(e.g. XML file)" as pb
+participant "ScannerPlugin C\n(e.g. Maven POM)" as pc
+
+task -> store : start()
+opt scan.reset = true
+  task -> store : reset()
+end
+task -> scanner : scan(item, path, scope)
+scanner -> pa : accepts(item, path, scope)?
+pa --> scanner : true
+scanner -> pa : scan(item, path, scope, scanner)
+pa -> store : create descriptor (e.g. :Zip:Archive)
+loop for each entry
+  pa -> scanner : scan(entry, path, scope)
+  scanner -> pb : accepts(entry, ...)?
+  pb --> scanner : true
+  scanner -> pb : scan(entry, ...)
+  pb -> store : add type to descriptor (e.g. :Xml:Document)
+  pb --> scanner : descriptor
+  scanner -> pc : accepts(entry, ...)? (requires XML descriptor)
+  pc --> scanner : true
+  scanner -> pc : scan(entry, ...)
+  pc -> store : add type to descriptor (e.g. :Maven:Pom)
+  scanner --> pa : descriptor
+end
+pa --> scanner : descriptor
+scanner --> task : descriptor
+task -> store : stop()
+@enduml

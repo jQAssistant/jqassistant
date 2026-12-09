@@ -1,0 +1,38 @@
+@startuml
+autonumber
+participant "Analyze Task\n(CLI / Maven)" as task
+participant "RuleSet\n(rule parsers)" as rules
+participant "Analyzer" as analyzer
+participant "RuleSetExecutor" as executor
+participant "AnalyzerRuleVisitor" as visitor
+participant "RuleInterpreterPlugin\n(Cypher, Script)" as interpreter
+participant "Store" as store
+participant "ReportPlugin(s)" as report
+participant "ReportHelper" as helper
+
+task -> rules : read rules (plugins, rule directory)
+task -> analyzer : execute(ruleSet, ruleSelection)
+analyzer -> executor : execute(ruleSet, ruleSelection)
+loop for each selected group / constraint / concept
+  executor -> executor : resolve required and providing concepts\n(depth first, each rule executed once)
+  executor -> visitor : visitConcept / visitConstraint(rule, effectiveSeverity)
+  alt concept already applied (stored in graph)\nand execute-applied-concepts = false
+    visitor --> executor : stored status
+  else
+    visitor -> report : beginConcept / beginConstraint
+    visitor -> interpreter : execute(rule, parameters, severity)
+    interpreter -> store : execute query
+    interpreter -> interpreter : verify result, apply baseline
+    interpreter --> visitor : Result (status, rows)
+    visitor -> report : setResult, endConcept / endConstraint
+    visitor -> store : store analysis result
+    visitor --> executor : status
+  end
+end
+task -> helper : verify(results, warnOnSeverity, failOnSeverity)
+alt violations >= failOnSeverity
+  helper --> task : failure (build fails / exit code 2)
+else
+  helper --> task : success (warnings are logged)
+end
+@enduml

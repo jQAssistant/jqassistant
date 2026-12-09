@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+
+node host as "Build Host / Developer Machine (JVM)" {
+  component maven as "Maven" {
+    component mavenplugin as "jQAssistant\nMaven Plugin" #LightBlue
+  }
+  component cli as "jQAssistant\nCommand Line" #LightBlue
+  database embedded as "Embedded Neo4j"
+  folder fs as "File System" {
+    file config as ".jqassistant.yml"
+    folder ruledir as "jqassistant/ (rules)"
+    folder inputs as "Artifacts\n(classes, JARs, POMs, XML, ...)"
+    folder reports as "target/jqassistant\n(reports, store)"
+  }
+}
+
+cloud repo as "Maven Repository\n(Maven Central, repository manager)"
+database remote as "Remote Neo4j Server"
+actor user as "User\n(Neo4j Browser)"
+
+mavenplugin --> embedded : in-process (Java API)
+cli --> embedded : in-process (Java API)
+mavenplugin --> remote : Bolt
+cli --> remote : Bolt
+mavenplugin --> fs : read / write
+cli --> fs : read / write
+cli --> repo : HTTP(S), Maven Resolver
+mavenplugin --> repo : HTTP(S), Maven Resolver
+user --> embedded : HTTP (7474), Bolt (7687)\nserver task
+@enduml
