@@ -3,21 +3,118 @@ ifndef::imagesdir[:imagesdir: ../images]
 [[section-context-and-scope]]
 == 3. Context and Scope
 
+jQAssistant is a tool which is executed on demand, e.g. by a developer on the command line or as part of a build process.
+It takes software artifacts, rules and configuration as input, analyzes them and provides the results to users and other tools.
+
+The following aspects are out of scope of jQAssistant:
+
+* Building, compiling or running the analyzed software system, jQAssistant only analyzes artifacts which already exist (e.g. created by a preceding build step).
+* Displaying results in dashboards or managing issues; this is delegated to specialized tools.
+* Operating a Neo4j server; if a remote database is used it must be provided and managed separately.
 
 === 3.1. Business Context
 
+[plantuml,03_business_context]
+----
+include::../plantuml/03_business_context.puml[]
+----
 
+[options="header",cols="2,1,5"]
+|===
+|Communication Partner|Direction|Description
 
-**<Diagram or Table>**
+|Software developer
+|in / out
+|Runs scan and analysis locally or in the build, receives feedback about rule violations and explores the scanned graph using Cypher queries.
 
-**<optionally: Explanation of external domain interfaces>**
+|Software architect
+|in / out
+|Defines concepts and constraints for the architecture and design of a software system and explores its structures, e.g. to assess dependencies, impact and risks.
+
+|Software system
+|in
+|Provides the artifacts to be analyzed, e.g. Java byte code, archives, Maven POMs, XML, YAML or JSON files, Git repositories.
+The supported artifact types depend on the active plugins.
+
+|Project rules & configuration
+|in
+|Project-specific rules (concepts, constraints, groups) and the configuration that controls scan, analysis and reporting.
+
+|jQAssistant plugins
+|in
+|Provide scanners, rules and report formats for specific technologies and frameworks (e.g. Java, Spring, JPA, Maven, Git, PlantUML).
+
+|Build tool / CI
+|out
+|Receives the build result, i.e. the build fails if violations reach the configured severity threshold (see <<section-introduction-and-goals>>, R-8).
+
+|Quality dashboards
+|out
+|Import rule violations to track technical debt over time (e.g. SonarQube, Teamscale).
+
+|Pull request platforms
+|out
+|Show rule violations as annotations of pull requests (e.g. GitHub, GitLab).
+
+|Documentation
+|out
+|Use generated reports, e.g. tables or diagrams of software structures, which are included in architecture or project documentation (e.g. AsciiDoc).
+|===
 
 === 3.2. Technical Context
 
+[plantuml,03_technical_context]
+----
+include::../plantuml/03_technical_context.puml[]
+----
 
+jQAssistant is executed either as Maven plugin within a Maven build or as standalone command line utility.
+Both run in a single JVM on the build host or developer machine.
 
-**<Diagram or Table>**
+[options="header",cols="2,2,5"]
+|===
+|Interface|Channel / Protocol|Description
 
-**<optionally: Explanation of technical interfaces>**
+|Maven plugin
+|Maven Plugin API (in-process)
+|The Maven plugin is executed by Maven as part of the build lifecycle (e.g. `jqassistant:scan`, `jqassistant:analyze`) and uses the Maven project model, e.g. to determine artifacts and modules of a reactor build.
 
-**<Mapping Input/Output to Channels>**
+|Command line
+|Shell, process exit code
+|The command line utility is started by users or scripts with tasks (e.g. `scan`, `analyze`, `server`) and options.
+The result is signaled by its exit code.
+
+|Configuration
+|File system, environment variables, system properties
+|YAML files (`.jqassistant.yml` or files in `.jqassistant/`) located in the working directory or the user home, overridden by environment variables and system properties.
+
+|Artifacts to scan
+|File system, URLs
+|Files, directories and URLs to scan, either configured explicitly or derived from the Maven project model.
+
+|Project rules
+|File system
+|XML and YAML rule files located in the rule directory (default: `jqassistant/`).
+
+|Reports
+|File system, console
+|Analysis results are logged to the console and written as report files (e.g. XML, CSV, JUnit) to the output directory (default: `target/jqassistant`).
+Other tools (dashboards, pull request integrations) consume these files.
+
+|Plugins and Neo4j extensions
+|HTTP(S), Maven Resolver
+|Plugins (and optional Neo4j plugins, e.g. APOC) are resolved from Maven repositories, e.g. Maven Central or a repository manager, and cached in the local Maven repository.
+
+|Embedded Neo4j store
+|Java API (in-process), file system
+|By default jQAssistant starts an embedded Neo4j instance within its JVM.
+The database files are stored on the file system (URI scheme `file`).
+
+|Remote Neo4j store
+|Bolt (Neo4j Java driver)
+|Alternatively jQAssistant connects to a running Neo4j server (URI scheme `bolt` or `neo4j`), optionally using encryption and authentication.
+
+|Graph exploration
+|HTTP (default port 7474), Bolt (default port 7687)
+|The `server` task enables the connectors of the embedded Neo4j instance, so that users can explore the graph using the Neo4j Browser or other Neo4j clients.
+|===

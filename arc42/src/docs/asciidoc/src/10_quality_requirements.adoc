@@ -3,13 +3,144 @@ ifndef::imagesdir[:imagesdir: ../images]
 [[section-quality-scenarios]]
 == 10. Quality Requirements
 
-
-
+This section refines the quality goals of <<section-introduction-and-goals>> (QG 1 - QG 5) by a quality tree and concrete quality scenarios.
+In addition to the quality goals, compatibility is included as it is an important constraint for users and plugin developers (OC-4, OC-5).
 
 === 10.1. Quality Tree
 
-
+[plantuml,10_quality_tree]
+----
+include::../plantuml/10_quality_tree.puml[]
+----
 
 === 10.2. Quality Scenarios
 
+The scenarios are described by their source/stimulus, the expected response and a measure to evaluate it.
+Measures marked as _target_ are goals which are not (yet) verified automatically.
 
+==== Extensibility (QG 1)
+
+[options="header",cols="1,4,4,3"]
+|===
+|ID|Stimulus|Response|Measure
+
+|QS-1
+|A plugin developer wants to support a new artifact type (e.g. a new file format).
+|The developer implements a scanner plugin and descriptor interfaces in a separate plugin, declares them in `jqassistant-plugin.xml` and reuses existing scanners and models (e.g. file, XML) of other plugins.
+|No changes to the core are required; the plugin can be tested with `AbstractPluginIT`.
+
+|QS-2
+|An architect wants to validate project-specific architecture rules (e.g. layers, modules).
+|The architect writes concepts and constraints in XML or YAML in the project rule directory, extending concepts of plugins (`providesConcept`) where needed.
+|No Java code and no plugin are required; rules are executed by the next build.
+
+|QS-3
+|A tool vendor wants to consume jQAssistant results in another format.
+|A report plugin is implemented, or the tool reads the XML report.
+|No changes to the core are required.
+|===
+
+==== Ease of Integration (QG 2)
+
+[options="header",cols="1,4,4,3"]
+|===
+|ID|Stimulus|Response|Measure
+
+|QS-4
+|A developer adds jQAssistant to an existing Maven project.
+|The developer declares the Maven plugin in the POM and optionally adds a `.jqassistant.yml`; no database or further infrastructure is installed.
+|Target: a first analysis runs with default settings within 15 minutes, following the quickstart of the user manual.
+
+|QS-5
+|A DevOps engineer integrates jQAssistant into a CI pipeline.
+|jQAssistant runs with the same configuration as locally (YAML file in the repository, overridden by environment variables where needed); the result is signaled by the build result or the exit code.
+|No CI-specific configuration files are required besides the pipeline definition.
+
+|QS-6
+|A quality manager wants to track violations in a dashboard (e.g. SonarQube, Teamscale).
+|The XML report is imported by the dashboard; rows are identified by stable keys, so that findings can be tracked between analyses.
+|The same violation has the same row key in subsequent analyses.
+|===
+
+==== Reliability of Analysis Results (QG 3)
+
+[options="header",cols="1,4,4,3"]
+|===
+|ID|Stimulus|Response|Measure
+
+|QS-7
+|The same artifacts are analyzed twice with the same configuration and rules.
+|jQAssistant executes the rules in the same order and reports the same results.
+|Identical rule results and build result in both executions.
+
+|QS-8
+|A constraint with severity `major` is violated and `fail-on-severity` is `major`.
+|The violation is reported on the console and in the reports, the build fails.
+|Maven: build failure; CLI: exit code `2`.
+
+|QS-9
+|A scanner plugin fails on a corrupt artifact or a rule contains an invalid query.
+|The error is reported with its context (item, path, scope or rule id) and the execution is aborted, unless the user explicitly allows continuing (`continue-on-error`).
+|No silently incomplete analysis results; CLI: exit code `1`.
+
+|QS-10
+|A rule is changed so that a concept it depends on does not match anymore.
+|jQAssistant reports a warning for the empty concept result; depending constraints are still executed (required concepts are optional by default) or skipped if the dependency is declared as not optional.
+|The user is informed in the analysis output.
+|===
+
+==== Performance (QG 4)
+
+[options="header",cols="1,4,4,3"]
+|===
+|ID|Stimulus|Response|Measure
+
+|QS-11
+|A developer runs a local build including jQAssistant on a typical project.
+|Scan and analysis are executed as part of the build.
+|Target: the additional build time is small compared to compile and test time; rules taking longer than `warn-on-rule-execution-time-seconds` (default 5 seconds) are reported.
+
+|QS-12
+|A large code base (e.g. several thousand classes and many dependencies) is scanned.
+|jQAssistant completes the scan using the embedded store with adjusted JVM memory settings, or using a remote Neo4j server.
+|Target: no out-of-memory errors with documented JVM settings; memory usage is limited by periodic commits (auto-commit threshold).
+|===
+
+==== Usability (QG 5)
+
+[options="header",cols="1,4,4,3"]
+|===
+|ID|Stimulus|Response|Measure
+
+|QS-13
+|A developer is confronted with a rule violation in the build.
+|The output contains the rule id, its description, its severity and the elements causing the violation (primary column).
+|The developer can locate and understand the violation without reading the rule source.
+
+|QS-14
+|An architect develops a new rule.
+|The architect explores the graph and tests queries interactively using the `server` task and the Neo4j Browser, then copies the query into a rule file.
+|No build is needed to test a query; rule files are validated against schemas with code completion in the IDE.
+
+|QS-15
+|A user wonders why a rule or configuration value is (not) applied.
+|The tasks `effective-configuration`, `effective-rules` and `available-rules` show the resulting configuration and rule set.
+|The user can identify the effective value and its rule selection without debugging.
+|===
+
+==== Compatibility
+
+[options="header",cols="1,4,4,3"]
+|===
+|ID|Stimulus|Response|Measure
+
+|QS-16
+|A user upgrades to a new minor version of jQAssistant.
+|Existing configuration, rules and baseline files remain valid; deprecated elements are reported with a warning.
+|No changes to configuration or rules are required within a major version.
+
+|QS-17
+|A plugin built for an earlier minor version is used with a new version of jQAssistant.
+|The plugin is loaded and works as before.
+|No recompilation of the plugin is required within a major version.
+|===

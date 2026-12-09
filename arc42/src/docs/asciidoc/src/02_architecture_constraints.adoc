@@ -3,7 +3,106 @@ ifndef::imagesdir[:imagesdir: ../images]
 [[section-architecture-constraints]]
 == 2. Architecture Constraints
 
+The following constraints restrict the freedom of design and implementation decisions for jQAssistant.
 
+=== 2.1. Technical Constraints
 
+[options="header",cols="1,3,6"]
+|===
+|ID|Constraint|Background / Motivation
 
+|TC-1
+|Java as implementation platform
+|jQAssistant is implemented in Java and runs on the Java Virtual Machine.
+The code base is compiled for Java 11 (`java.release`), i.e. language features and APIs beyond Java 11 cannot be used in the core framework.
+Java is also the main analysis target and the platform of the integrated tools (Maven, Neo4j).
 
+|TC-2
+|Neo4j as graph database
+|Neo4j is used as the store for scanned structures and Cypher is the primary query language for rules (see <<section-introduction-and-goals>>).
+The Neo4j version depends on the Java runtime: Neo4j v4.x is used with JDK 11, Neo4j v5.x with JDK 17 or later.
+Therefore two variants (`neo4jv4`, `neo4jv5`) of the distributions are built and the core must support both Neo4j versions.
+
+|TC-3
+|Embedded and remote database operation
+|The embedded Neo4j instance runs in the same JVM as jQAssistant, i.e. it shares memory and class path with the build tool (e.g. Maven) and plugins.
+The remote store is accessed via the Neo4j Bolt protocol using the Neo4j Java driver.
+
+|TC-4
+|Integration into Apache Maven
+|The Maven plugin must run within the Maven runtime (Maven 3.6.3 or later) and comply with its class loading, lifecycle and reactor (multi-module) model.
+
+|TC-5
+|Plugins resolved from Maven repositories
+|Plugins are distributed as Maven artifacts and resolved at runtime using Maven Resolver, also by the command line utility.
+This requires access to a Maven repository (e.g. Maven Central or a company repository manager).
+
+|TC-6
+|Configuration based on MicroProfile Config
+|The configuration is implemented using SmallRye Config (YAML files, environment variables, system properties) and must be consistent across the command line utility and the Maven plugin.
+
+|TC-7
+|Stable rule and report formats
+|Rules are defined in XML (with a published XML schema) and YAML (with a JSON schema).
+Existing rule files and reports (e.g. XML report consumed by SonarQube or Teamscale integrations) must remain valid, i.e. format changes must be backward compatible.
+|===
+
+=== 2.2. Organizational Constraints
+
+[options="header",cols="1,3,6"]
+|===
+|ID|Constraint|Background / Motivation
+
+|OC-1
+|Open-source project
+|jQAssistant is developed as an open-source project on https://github.com/jqassistant/jqassistant[GitHub] by a small core team and contributors from the community.
+Development resources are limited, therefore simplicity and maintainability are favored over feature richness.
+
+|OC-2
+|License GPL v3
+|jQAssistant is licensed under the https://www.gnu.org/licenses/gpl-3.0.html[GNU General Public License, v3].
+Third-party libraries must have compatible licenses.
+
+|OC-3
+|Release via Maven Central
+|All artifacts (core, Maven plugin, command line distributions, plugins) are published to Maven Central.
+This requires compliance with its publishing requirements (e.g. signatures, sources, javadoc, POM metadata).
+
+|OC-4
+|Independent plugin development
+|Plugins are maintained in separate repositories (https://github.com/jqassistant-plugin[jqassistant-plugin]) with their own release cycles, partly by third parties.
+APIs and SPIs used by plugins must remain backward compatible within a major version.
+
+|OC-5
+|Backward compatibility for users
+|jQAssistant is used in builds of many projects. Upgrades shall not require changes to existing configurations and rules; breaking changes are limited to major versions and must be documented in the release notes.
+|===
+
+=== 2.3. Conventions
+
+[options="header",cols="1,3,6"]
+|===
+|ID|Convention|Background / Motivation
+
+|CO-1
+|Build with Apache Maven
+|jQAssistant itself is built with Maven, using the common parent POM from https://github.com/jQAssistant/jqassistant-build[jqassistant-build].
+Versions of third-party dependencies are managed centrally by properties in the root POM; version updates are proposed by Dependabot.
+
+|CO-2
+|Code formatting and style
+|Code formatting and import order are defined by IDE settings provided by https://github.com/jQAssistant/jqassistant-build/tree/main/ide[jqassistant-build] and checked using Checkstyle.
+
+|CO-3
+|Self-application
+|jQAssistant is analyzed by itself during its own build, i.e. the architecture and design rules of the project are expressed and validated as jQAssistant rules.
+
+|CO-4
+|Documentation in AsciiDoc
+|The user manual and this architecture documentation (following the https://arc42.org[arc42] template) are written in AsciiDoc and maintained together with the source code.
+
+|CO-5
+|Issue-driven development
+|Changes are based on GitHub issues; non-trivial pull requests require a prior discussion in an issue.
+Commit messages and pull request titles reference the issue (`#<issue> <summary>`); release notes are generated from pull request titles and labels by release-drafter.
+|===

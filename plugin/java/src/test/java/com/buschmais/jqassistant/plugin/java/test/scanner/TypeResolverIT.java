@@ -1,18 +1,14 @@
 package com.buschmais.jqassistant.plugin.java.test.scanner;
 
-import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
-import com.buschmais.jqassistant.core.shared.map.MapBuilder;
 import com.buschmais.jqassistant.plugin.common.api.model.ArtifactDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.DependsOnDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.FileDescriptor;
-import com.buschmais.jqassistant.plugin.common.impl.scanner.filesystem.LocalFileResource;
 import com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeClassFileDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeDescriptor;
-import com.buschmais.jqassistant.plugin.java.api.scanner.JavaScope;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
 import com.buschmais.jqassistant.plugin.java.test.set.scanner.resolver.A;
 import com.buschmais.jqassistant.plugin.java.test.set.scanner.resolver.B;
@@ -33,16 +29,12 @@ class TypeResolverIT extends AbstractJavaPluginIT {
         scanClasses("a1", B.class);
         scanClasses("a1", A.class);
         store.beginTransaction();
-        TestResult testResult = query("match (a:Artifact)-[:PROVIDES]->(t:Type) where a.fqn=$artifact return t", MapBuilder.<String, Object>builder()
-            .entry("artifact", "a1")
-            .build());
+        TestResult testResult = query("match (a:Artifact)-[:PROVIDES]->(t:Type) where a.fqn=$artifact return t", Map.of("artifact", "a1"));
         assertThat(testResult.getRows()
             .size()).isEqualTo(2);
         assertThat(testResult.<TypeDescriptor>getColumn("t")).areExactly(1, typeDescriptor(A.class))
             .haveExactly(1, typeDescriptor(B.class));
-        testResult = query("match (a:Artifact)-[:REQUIRES]->(t:Type) where a.fqn=$artifact return t", MapBuilder.<String, Object>builder()
-            .entry("artifact", "a1")
-            .build());
+        testResult = query("match (a:Artifact)-[:REQUIRES]->(t:Type) where a.fqn=$artifact return t", Map.of("artifact", "a1"));
         List<TypeDescriptor> types = testResult.getColumn("t");
         assertThat(types).doNotHave(typeDescriptor(A.class));
         assertThat(types).doNotHave(typeDescriptor(B.class));
@@ -58,16 +50,12 @@ class TypeResolverIT extends AbstractJavaPluginIT {
         scanClasses("a1", A.class);
         scanClasses("a1", B.class);
         store.beginTransaction();
-        TestResult testResult = query("match (a:Artifact)-[:PROVIDES]->(t:Type) where a.fqn=$artifact return t", MapBuilder.<String, Object>builder()
-            .entry("artifact", "a1")
-            .build());
+        TestResult testResult = query("match (a:Artifact)-[:PROVIDES]->(t:Type) where a.fqn=$artifact return t", Map.of("artifact", "a1"));
         assertThat(testResult.getRows()
             .size()).isEqualTo(2);
         assertThat(testResult.<TypeDescriptor>getColumn("t")).haveExactly(1, typeDescriptor(A.class))
             .haveExactly(1, typeDescriptor(B.class));
-        testResult = query("match (a:Artifact)-[:REQUIRES]->(t:Type) where a.fqn=$artifact return t", MapBuilder.<String, Object>builder()
-            .entry("artifact", "a1")
-            .build());
+        testResult = query("match (a:Artifact)-[:REQUIRES]->(t:Type) where a.fqn=$artifact return t", Map.of("artifact", "a1"));
         List<TypeDescriptor> types = testResult.getColumn("t");
         assertThat(types).doNotHave(typeDescriptor(A.class));
         assertThat(types).doNotHave(typeDescriptor(B.class));
@@ -88,30 +76,20 @@ class TypeResolverIT extends AbstractJavaPluginIT {
         scanClasses("a2", B.class);
         store.beginTransaction();
         TestResult testResult = query("match (artifact:Artifact)-[:PROVIDES]->(t:Type) where artifact.fqn=$artifact return t",
-            MapBuilder.<String, Object>builder()
-                .entry("artifact", "a1")
-                .build());
+            Map.of("artifact", "a1"));
         assertThat(testResult.getRows()
             .size()).isEqualTo(1);
         assertThat(testResult.<TypeDescriptor>getColumn("t")).have(typeDescriptor(A.class));
-        testResult = query("match (artifact:Artifact)-[:PROVIDES]->(t:Type) where artifact.fqn=$artifact return t", MapBuilder.<String, Object>builder()
-            .entry("artifact", "a2")
-            .build());
+        testResult = query("match (artifact:Artifact)-[:PROVIDES]->(t:Type) where artifact.fqn=$artifact return t", Map.of("artifact", "a2"));
         assertThat(testResult.getRows()
             .size()).isEqualTo(1);
         assertThat(testResult.<TypeDescriptor>getColumn("t")).have(typeDescriptor(B.class));
         testResult = query(
             "match (artifact2:Artifact)-[:PROVIDES]->(b:Type)-[:DEPENDS_ON]->(a:Type)<-[:PROVIDES]-(artifact1:Artifact) where artifact1.fqn=$a1 and artifact2.fqn=$a2 and b.fqn=$b return a",
-            MapBuilder.<String, Object>builder()
-                .entry("b", B.class.getName())
-                .entry("a1", "a1")
-                .entry("a2", "a2")
-                .build());
+            Map.of("b", B.class.getName(), "a1", "a1", "a2", "a2"));
         assertThat(testResult.<TypeDescriptor>getColumn("a")).have(typeDescriptor(A.class));
         // java.lang.Object is only required by artifact A1
-        testResult = query("match (a:Artifact)-[:REQUIRES]->(o:Type) where o.fqn=$object return a", MapBuilder.<String, Object>builder()
-            .entry("object", Object.class.getName())
-            .build());
+        testResult = query("match (a:Artifact)-[:REQUIRES]->(o:Type) where o.fqn=$object return a", Map.of("object", Object.class.getName()));
         List<JavaArtifactFileDescriptor> objects = testResult.getColumn("a");
         assertThat(objects.size()).isEqualTo(1);
         assertThat(objects.get(0)).isEqualTo(a1);
@@ -135,25 +113,17 @@ class TypeResolverIT extends AbstractJavaPluginIT {
         scanClasses("a3", B.class);
         store.beginTransaction();
         TestResult testResult = query("match (artifact:Artifact)-[:PROVIDES]->(t:Type) where artifact.fqn=$artifact return t",
-            MapBuilder.<String, Object>builder()
-                .entry("artifact", "a1")
-                .build());
+            Map.of("artifact", "a1"));
         assertThat(testResult.getRows()
             .size()).isEqualTo(1);
         assertThat(testResult.<TypeDescriptor>getColumn("t")).have(typeDescriptor(A.class));
-        testResult = query("match (artifact:Artifact)-[:PROVIDES]->(t:Type) where artifact.fqn=$artifact return t", MapBuilder.<String, Object>builder()
-            .entry("artifact", "a3")
-            .build());
+        testResult = query("match (artifact:Artifact)-[:PROVIDES]->(t:Type) where artifact.fqn=$artifact return t", Map.of("artifact", "a3"));
         assertThat(testResult.getRows()
             .size()).isEqualTo(1);
         assertThat(testResult.<TypeDescriptor>getColumn("t")).have(typeDescriptor(B.class));
         testResult = query(
             "match (artifact3:Artifact)-[:PROVIDES]->(b:Type)-[:DEPENDS_ON]->(a:Type)<-[:PROVIDES]-(artifact1:Artifact) where artifact1.fqn=$a1 and artifact3.fqn=$a3 and b.fqn=$b return a",
-            MapBuilder.<String, Object>builder()
-                .entry("b", B.class.getName())
-                .entry("a1", "a1")
-                .entry("a3", "a3")
-                .build());
+            Map.of("b", B.class.getName(), "a1", "a1", "a3", "a3"));
         assertThat(testResult.<TypeDescriptor>getColumn("a")).have(typeDescriptor(A.class));
         store.commitTransaction();
     }
@@ -167,30 +137,20 @@ class TypeResolverIT extends AbstractJavaPluginIT {
         scanClasses("a2", B.class);
         store.beginTransaction();
         TestResult testResult = query("match (artifact:Artifact)-[:PROVIDES]->(t:Type) where artifact.fqn=$artifact return t",
-            MapBuilder.<String, Object>builder()
-                .entry("artifact", "a1")
-                .build());
+            Map.of("artifact", "a1"));
         assertThat(testResult.getRows()
             .size()).isEqualTo(1);
         assertThat(testResult.<TypeDescriptor>getColumn("t")).have(typeDescriptor(A.class));
-        testResult = query("match (artifact:Artifact)-[:PROVIDES]->(t:Type) where artifact.fqn=$artifact return t", MapBuilder.<String, Object>builder()
-            .entry("artifact", "a2")
-            .build());
+        testResult = query("match (artifact:Artifact)-[:PROVIDES]->(t:Type) where artifact.fqn=$artifact return t", Map.of("artifact", "a2"));
         assertThat(testResult.getRows()
             .size()).isEqualTo(1);
         assertThat(testResult.<TypeDescriptor>getColumn("t")).have(typeDescriptor(B.class));
         testResult = query(
             "match (artifact2:Artifact)-[:PROVIDES]->(b:Type)-[:DEPENDS_ON]->(a:Type)<-[:PROVIDES]-(artifact1:Artifact) where artifact1.fqn=$a1 and artifact2.fqn=$a2 and b.fqn=$b return a",
-            MapBuilder.<String, Object>builder()
-                .entry("b", B.class.getName())
-                .entry("a1", "a1")
-                .entry("a2", "a2")
-                .build());
+            Map.of("b", B.class.getName(), "a1", "a1", "a2", "a2"));
         assertThat(testResult.getRows()
             .size()).isEqualTo(0);
-        testResult = query("match (artifact:Artifact)-[:REQUIRES]->(a:Type) where a.fqn=$a return artifact", MapBuilder.<String, Object>builder()
-            .entry("a", A.class.getName())
-            .build());
+        testResult = query("match (artifact:Artifact)-[:REQUIRES]->(a:Type) where a.fqn=$a return artifact", Map.of("a", A.class.getName()));
         assertThat(testResult.getRows()
             .size()).isEqualTo(1);
         ArtifactDescriptor a = (ArtifactDescriptor) testResult.getColumn("artifact")
@@ -207,9 +167,7 @@ class TypeResolverIT extends AbstractJavaPluginIT {
         scanClasses("a1", A.class);
         scanClasses("a2", A.class);
         store.beginTransaction();
-        TestResult testResult = query("match (:Artifact)-[:PROVIDES]->(t:Type) where t.fqn=$t return t", MapBuilder.<String, Object>builder()
-            .entry("t", A.class.getName())
-            .build());
+        TestResult testResult = query("match (:Artifact)-[:PROVIDES]->(t:Type) where t.fqn=$t return t", Map.of("t", A.class.getName()));
         assertThat(testResult.getRows()
             .size()).isEqualTo(2);
         store.commitTransaction();
@@ -232,17 +190,12 @@ class TypeResolverIT extends AbstractJavaPluginIT {
         scanClasses("a2", A.class);
         scanClasses("a3", B.class);
         store.beginTransaction();
-        TestResult testResult = query("match (:Artifact)-[:PROVIDES]->(t:Type) where t.fqn=$t return t", MapBuilder.<String, Object>builder()
-            .entry("t", A.class.getName())
-            .build());
+        TestResult testResult = query("match (:Artifact)-[:PROVIDES]->(t:Type) where t.fqn=$t return t", Map.of("t", A.class.getName()));
         assertThat(testResult.getRows()
             .size()).isEqualTo(2);
         testResult = query(
             "match (artifact3:Artifact)-[:PROVIDES]->(b:Type)-[:DEPENDS_ON]->(a:Type)-[:PROVIDES]-(otherArtifact:Artifact) where b.fqn=$b return otherArtifact",
-            MapBuilder.<String, Object>builder()
-                .entry("a", A.class.getName())
-                .entry("b", B.class.getName())
-                .build());
+            Map.of("a", A.class.getName(), "b", B.class.getName()));
         assertThat(testResult.getRows()
             .size()).isEqualTo(1);
         JavaArtifactFileDescriptor otherArtifact = (JavaArtifactFileDescriptor) testResult.getColumn("otherArtifact")
@@ -256,21 +209,13 @@ class TypeResolverIT extends AbstractJavaPluginIT {
      */
     @Test
     void duplicateTypeInSameArtifact() {
-        File directory = getClassesDirectory(A.class);
         final String resource = "/" + A.class.getName()
             .replace(".", "/") + ".class";
-        final File file = new File(directory, resource);
-        try (LocalFileResource localFileResource = new LocalFileResource(file)) {
-            scanClasses("a1", B.class);
-            execute("a1", (artifact, scanner) -> {
-                List<FileDescriptor> result = new ArrayList<>();
-                FileDescriptor fileDescriptor1 = scanner.scan(localFileResource, "/1.0" + resource, JavaScope.CLASSPATH);
-                FileDescriptor fileDescriptor2 = scanner.scan(localFileResource, resource, JavaScope.CLASSPATH);
-                result.add(fileDescriptor1);
-                result.add(fileDescriptor2);
-                return result;
-            });
-        }
+
+        scanClasses(B.class);
+        scanClassPathResource(resource, "/1.0" + resource);
+        scanClassPathResource(resource);
+
         store.beginTransaction();
         List<? extends TypeClassFileDescriptor> descriptors = query("MATCH (t:Type) WHERE t.fqn ends with '.A' RETURN t ORDER BY t.fqn").getColumn("t");
 

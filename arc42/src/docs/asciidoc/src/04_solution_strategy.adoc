@@ -3,7 +3,93 @@ ifndef::imagesdir[:imagesdir: ../images]
 [[section-solution-strategy]]
 == 4. Solution Strategy
 
+The following table summarizes the fundamental decisions and solution approaches of jQAssistant and relates them to the quality goals (QG, see <<section-introduction-and-goals>>) and constraints (see <<section-architecture-constraints>>).
 
+[options="header",cols="2,5,2"]
+|===
+|Approach|Description|Addresses
 
+3+|*Technology*
 
+|Graph database as central data model
+|All scanned information is stored as nodes, labels, relationships and properties in a Neo4j graph.
+Software structures are naturally graphs (e.g. containment, dependencies, inheritance), and the graph serves as the single integration point between scanners, rules and reports: they do not depend on each other directly but only on a shared graph model.
+|QG 1 Extensibility, QG 5 Usability, TC-2
 
+|Cypher as rule language
+|Rules are primarily expressed as Cypher queries, an established, declarative query language which is well suited for pattern matching on graphs.
+Users can develop and test rules interactively using the Neo4j Browser before adding them to the build.
+For special cases scripting languages (JSR-223) can be used.
+|QG 5 Usability, R-4
+
+|Embedded database by default
+|Neo4j is started embedded in the JVM of jQAssistant, so that no database server must be installed or operated.
+For larger or shared setups a remote Neo4j server can be used, both variants are hidden behind a common store abstraction.
+|QG 2 Ease of integration, R-2, TC-3
+
+|Typed graph model via XO
+|The graph model is defined by Java interfaces (_descriptors_) mapped to labels, relationships and properties using the XO (eXtended Objects) framework.
+Descriptors can be combined (a node may have several types), which allows plugins to enrich nodes created by other plugins (e.g. a file which is also an XML document).
+|QG 1 Extensibility, QG 4 Performance
+
+3+|*Decomposition*
+
+|Small core, functionality in plugins
+|The core framework only provides infrastructure: plugin management, scanner pipeline, rule execution, store abstraction, reporting and configuration.
+Support for languages, frameworks and tools (e.g. Java, Maven, XML, JSON, Git) as well as report formats is implemented in plugins.
+|QG 1 Extensibility, OC-1, OC-4
+
+|Separation of scan, analyze and report
+|The processing is split into independent tasks (`scan`, `analyze`, `report`, `server`) which communicate only via the graph store and report files.
+They can be executed separately or combined, e.g. scan once and analyze repeatedly with different rules.
+|QG 2 Ease of integration, QG 4 Performance
+
+|Thin integrations, shared runtime
+|The Maven plugin and the command line utility only adapt the execution environment (e.g. project model, arguments, class loading) and delegate to the same core runtime.
+This ensures consistent behavior and results in all environments.
+|QG 2 Ease of integration, QG 3 Reliability, R-12
+
+3+|*Key Mechanisms*
+
+|Plugin model
+|Plugins are JAR files containing a descriptor (`META-INF/jqassistant-plugin.xml`), which declares the provided model classes, scanners, rules, rule parsers, rule interpreters and report plugins.
+Plugins are resolved from Maven repositories at runtime and loaded by a dedicated plugin class loader.
+The core uses the same mechanism for its own built-in functionality (e.g. XML/YAML rule parsers, Cypher and script rule interpreters, XML report).
+|QG 1 Extensibility, R-14, TC-5
+
+|Scanner pipeline
+|Scanning is a recursive pipeline: each scanner plugin decides whether it accepts an item (based on item type, path and scope), creates or enriches a descriptor and may pass derived items to the scanner again (e.g. archive -> file entry -> XML document -> Maven POM).
+Thus scanners can be combined without knowing each other.
+|QG 1 Extensibility, R-1
+
+|Rules as a dependency graph
+|Concepts, constraints and groups form a dependency graph (`requiresConcept`, `providesConcept`, group inclusions).
+The rule executor resolves this graph and executes each rule exactly once in a well-defined order, applying severities, parameters and the baseline.
+|QG 3 Reliability, R-5 - R-9
+
+|Concepts for enrichment
+|Instead of hard-coding interpretations in scanners, scanners create a raw technical model which is enriched by concepts (e.g. labels for layers, roles or generated code).
+This keeps scanners simple and allows users to adapt interpretations to their project without programming.
+|QG 1 Extensibility, QG 5 Usability, R-5
+
+|Report as a stable result format
+|Analysis results are passed to report plugins.
+The XML report is the stable, schema-based exchange format for other tools (e.g. dashboards); results are also stored in the graph and can be reused.
+Build success or failure is derived from severities and configurable thresholds.
+|QG 2 Ease of integration, QG 3 Reliability, R-8, R-10, R-11, TC-7
+
+|Uniform configuration
+|The configuration is defined by typed configuration interfaces based on MicroProfile Config (SmallRye) with YAML files, environment variables and system properties as sources.
+The same configuration model applies to all execution environments.
+|QG 2 Ease of integration, R-13, TC-6
+
+3+|*Quality Assurance*
+
+|Self-application
+|jQAssistant validates its own architecture and design using jQAssistant rules as part of its build.
+|QG 3 Reliability, CO-3
+
+|Plugin test support
+|The core provides a test module with base classes and utilities to develop scanner and rule tests for plugins against a real store.
+|QG 1 Extensibility, QG 3 Reliability
+|===

@@ -7,7 +7,6 @@ import java.lang.annotation.RetentionPolicy;
  * Indicates in which version a deprecated element (e.g. class, method, etc.) will be removed.
  * <p>
  * Every element annotated with {@link Deprecated} should also provide this annotation.
- * TODO: Verify with a jQA rule.
  */
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ToBeRemovedInVersion {

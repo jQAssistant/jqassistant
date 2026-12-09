@@ -1,0 +1,23 @@
+== 9.7.1. Configuration Based on MicroProfile Config
+
+=== Status
+Accepted (since 1.12)
+
+=== Context
+The configuration was provided in different ways depending on the execution environment: as Maven plugin configuration in POMs or as CLI options.
+Settings could not be shared between environments, users or CI systems, and the number of options was growing.
+
+=== Decision
+The configuration is defined by typed interfaces (`@ConfigMapping`) and loaded using SmallRye Config (Eclipse MicroProfile Config) from the following sources:
+
+* YAML files (`.jqassistant.yml`, `.jqassistant/**/*.yml`) in the working directory, the project directory and the user home,
+* environment variables and system properties,
+* environment-specific sources (Maven plugin configuration, CLI options).
+
+Sources are merged according to their priority; a JSON schema is generated from the configuration interfaces.
+
+=== Consequences
+* *Positive:* one configuration model for all environments (R-13), configuration files can be versioned with the project.
+* *Positive:* settings can be overridden by environment variables or system properties, e.g. in CI pipelines; profiles are supported.
+* *Positive:* IDEs can provide code completion and validation using the published JSON schema.
+* *Negative:* the priority of sources must be understood by users; the tasks `effective-configuration` and `effective-rules` support troubleshooting.

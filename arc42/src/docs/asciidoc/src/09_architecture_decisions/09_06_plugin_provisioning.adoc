@@ -1,0 +1,11 @@
+ifndef::imagesdir[:imagesdir: ../images]
+
+== 9.6. Plugin Provisioning
+
+ifndef::confluence[]
+:leveloffset: +1
+
+include::09_06_plugin_provisioning/09_06_plugin_provisioning_via_maven_repositories.adoc[]
+
+:leveloffset: -1
+endif::confluence[]

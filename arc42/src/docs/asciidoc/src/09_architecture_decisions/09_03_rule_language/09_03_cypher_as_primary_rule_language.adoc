@@ -1,0 +1,20 @@
+== 9.3.1. Cypher as Primary Rule Language
+
+=== Status
+Accepted
+
+=== Context
+Rules (concepts and constraints) must be expressed in a language which is powerful enough to describe structural patterns, but also accessible for developers and architects who are not experts in jQAssistant internals.
+A custom DSL would have to be designed, implemented, documented and supported by tools.
+
+=== Decision
+Rules are primarily expressed as Cypher queries.
+For special cases which cannot be expressed in Cypher, scripting languages via JSR-223 (e.g. JavaScript) are supported.
+Rule execution is implemented by rule interpreter plugins, selected by the language of a rule.
+
+=== Consequences
+* *Positive:* Cypher is an established, documented and declarative pattern matching language; rules can be developed interactively in the Neo4j Browser.
+* *Positive:* concepts can modify the graph (labels, relationships) with the same language, which allows enriching the graph step by step.
+* *Positive:* the interpreter plugin mechanism allows adding further languages without changes to the core.
+* *Negative:* rules depend on Cypher syntax changes between Neo4j versions.
+* *Negative:* the graph model of the plugins becomes a public API, as rules of users depend on labels, properties and relationships (see 8.1).

@@ -1,0 +1,11 @@
+ifndef::imagesdir[:imagesdir: ../images]
+
+== 9.8. Neo4j Versions
+
+ifndef::confluence[]
+:leveloffset: +1
+
+include::09_08_neo4j_versions/09_08_distributions_per_neo4j_version.adoc[]
+
+:leveloffset: -1
+endif::confluence[]

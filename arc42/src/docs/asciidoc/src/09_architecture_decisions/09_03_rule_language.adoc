@@ -1,0 +1,11 @@
+ifndef::imagesdir[:imagesdir: ../images]
+
+== 9.3. Rule Language
+
+ifndef::confluence[]
+:leveloffset: +1
+
+include::09_03_rule_language/09_03_cypher_as_primary_rule_language.adoc[]
+
+:leveloffset: -1
+endif::confluence[]

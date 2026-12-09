@@ -1,0 +1,21 @@
+== 9.4.1. XO for Mapping the Graph Model
+
+=== Status
+Accepted
+
+=== Context
+Scanner plugins create and enrich nodes and relationships, often created by other plugins (e.g. a file which is an XML document which is a Maven POM).
+Using the low-level Neo4j API directly would lead to untyped code, duplicated mapping logic and a strong coupling to a specific Neo4j version and access mode (embedded or remote).
+
+=== Decision
+The graph model is defined by Java interfaces (descriptors) and mapped to the graph using https://github.com/buschmais/extended-objects[XO (eXtended Objects)].
+
+* Descriptors declare labels, properties and relationships using annotations.
+* A node may be of several descriptor types at the same time (composite types), and types can be added to existing nodes.
+* XO provides datastore implementations for embedded and remote Neo4j.
+
+=== Consequences
+* *Positive:* plugins work on a typed, interface-based model; composite types make the scanner pipeline possible (see 6.2).
+* *Positive:* the store abstraction hides embedded and remote access.
+* *Negative:* XO is an additional framework which has to be maintained alongside jQAssistant by the same small group of maintainers (OC-1).
+* *Negative:* the mapping layer adds overhead compared to bulk operations with plain Cypher, which needs to be considered for performance critical scanners.

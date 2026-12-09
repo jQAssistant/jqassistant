@@ -55,8 +55,10 @@ public class ContainerFileResolver extends AbstractFileResolver {
 
     @Override
     public <D extends FileDescriptor> D match(String containedFileName, Class<D> type, ScannerContext context) {
-        FileDescriptor fileDescriptor = requiredFiles.remove(containedFileName);
-        return getOrCreateAs(containedFileName, type, fileName -> fileDescriptor, true, context);
+        FileDescriptor requiredFileDescriptor = requiredFiles.remove(containedFileName);
+        D matchedFileDescriptor = getOrCreateAs(containedFileName, type, fileName -> requiredFileDescriptor, true, context);
+        providedFiles.put(containedFileName, matchedFileDescriptor);
+        return matchedFileDescriptor;
     }
 
     /**
@@ -134,18 +136,6 @@ public class ContainerFileResolver extends AbstractFileResolver {
                 }
             }
         }
-    }
-
-    /**
-     * Adds a file to the container.
-     *
-     * @param path
-     *     The path of the file.
-     * @param fileDescriptor
-     *     The file descriptor.
-     */
-    public void put(String path, FileDescriptor fileDescriptor) {
-        providedFiles.put(path, fileDescriptor);
     }
 
     /**

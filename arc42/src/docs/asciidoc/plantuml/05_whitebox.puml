@@ -1,22 +1,30 @@
 @startuml
 
 folder jQAssistant {
-  component core as "Core Framework" {
-  }
+  component maven as "Maven Plugin"
+  component cli as "Command Line Utility"
 
-  component plugins as "Plugins" {
-  }
+  component plugins as "Core Plugins"
 
-  component maven as "Maven Plugin"{
-  }
+  component core as "Core Framework"
 
-  component cli as "Commandline Integration" {
-  }
+  component distribution as "Distribution Specification"
+  component bom as "BOM"
 
-  plugins -down-> core : uses
   maven   -down-> core : uses
-  maven   .down.> plugins : uses
+  maven   .right.> distribution : includes
   cli     -down-> core : uses
-  cli     .down.> plugins : uses
+  cli     .left.> distribution : includes
+  distribution .down.> plugins : specifies
+  core   .down.> plugins : resolves
+  plugins -down-> core : implements SPI / uses API
+  plugins .down.> bom : uses
 }
+
+component external as "External Plugins\n(jqassistant-plugin)"
+database neo4j as "Neo4j"
+
+core .down.> external : resolves
+external -down-> core : implements SPI / uses API
+core -down-> neo4j : embedded / Bolt
 @enduml
