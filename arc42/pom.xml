@@ -22,6 +22,7 @@
         <confluence.ancestorId>15138831</confluence.ancestorId>
         <confluence.convertOnly>true</confluence.convertOnly>
         <confluence.maxRequestsPerSecond>2</confluence.maxRequestsPerSecond>
+        <plantuml-config>${project.basedir}/src/docs/asciidoc/plantuml/config.iuml</plantuml-config>
         <jqassistant-asciidoctorj-extensions.version>1.1.1</jqassistant-asciidoctorj-extensions.version>
         <asciidoctorj-diagram.version>3.2.1</asciidoctorj-diagram.version>
         <asciidoctorj-diagram-plantuml.version>1.2026.2</asciidoctorj-diagram-plantuml.version>
@@ -58,6 +59,7 @@
                         <toc>left</toc>
                         <imagesdir>./</imagesdir>
                         <plantuml-format>svg</plantuml-format>
+                        <plantumlconfig>${plantuml-config}</plantumlconfig>
                         <jqassistant-report-path>${jqassistant-report-path}</jqassistant-report-path>
                     </attributes>
                 </configuration>
@@ -121,6 +123,7 @@
                             <attributes>
                                 <confluence />
                                 <plantuml-format>png</plantuml-format>
+                                <plantumlconfig>${plantuml-config}</plantumlconfig>
                                 <jqassistant-report-path>${jqassistant-report-path}</jqassistant-report-path>
                             </attributes>
                         </configuration>
