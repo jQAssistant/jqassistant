@@ -21,6 +21,7 @@ import com.buschmais.jqassistant.plugin.java.api.scanner.ArtifactScopedTypeResol
 import com.buschmais.jqassistant.plugin.java.api.scanner.TypeResolver;
 
 import static com.buschmais.jqassistant.plugin.java.api.scanner.JavaScope.CLASSPATH;
+import static java.util.Collections.singletonList;
 
 public abstract class AbstractJavaPluginIT extends AbstractPluginIT {
 
@@ -128,7 +129,7 @@ public abstract class AbstractJavaPluginIT extends AbstractPluginIT {
         final File directory = getClassesDirectory(this.getClass());
         execute(ARTIFACT_ID, (artifact, scanner) -> {
             File file = new File(directory, resource);
-            return List.of(scanner.scan(new LocalFileResource(file), resource, scope));
+            return singletonList(scanner.scan(new LocalFileResource(file), resource, scope));
         });
     }
 
@@ -181,7 +182,7 @@ public abstract class AbstractJavaPluginIT extends AbstractPluginIT {
      *     The file name to use.
      */
     protected void scanClassPathResource(String artifactId, FileResource fileResource, String asFileName) {
-        execute(artifactId, (artifact, scanner) -> List.of(scanner.scan(fileResource, asFileName, CLASSPATH)));
+        execute(artifactId, (artifact, scanner) -> singletonList(scanner.scan(fileResource, asFileName, CLASSPATH)));
     }
 
     /**
@@ -203,19 +204,35 @@ public abstract class AbstractJavaPluginIT extends AbstractPluginIT {
      *     The directory.
      */
     protected void scanClassPathDirectory(String artifactId, final File directory) {
+        scanClassPathDirectory(artifactId, directory, getScanner());
+    }
+
+    /**
+     * Scans a directory as classpath directory using it as artifact with the given id and the given {@link Scanner}.
+     * <p>
+     * This method can be used if the scanner needs to be configured, e.g. with specific scanner properties.
+     *
+     * @param artifactId
+     *     The artifact to use.
+     * @param directory
+     *     The directory.
+     * @param scanner
+     *     The {@link Scanner}.
+     */
+    protected void scanClassPathDirectory(String artifactId, final File directory, Scanner scanner) {
         store.beginTransaction();
         JavaArtifactFileDescriptor artifactDescriptor = getArtifactDescriptor(artifactId);
         FileResolver fileResolver = new ArtifactFileResolver("", directory, artifactDescriptor);
-        execute(artifactDescriptor, (artifact, scanner) -> {
-            scanner.getContext()
+        execute(artifactDescriptor, (artifact, s) -> {
+            s.getContext()
                 .push(FileResolver.class, fileResolver);
             try {
-                return List.of(scanner.scan(directory, null, CLASSPATH));
+                return singletonList(s.scan(directory, null, CLASSPATH));
             } finally {
-                scanner.getContext()
+                s.getContext()
                     .pop(FileResolver.class);
             }
-        }, getScanner());
+        }, scanner);
         store.commitTransaction();
     }
 

@@ -32,7 +32,8 @@ public class ArtifactFileResolver extends AbstractFileResolver {
      *     The {@link ArtifactFileDescriptor} representing the {@link File}.
      */
     public ArtifactFileResolver(String path, File artifactFile, ArtifactDescriptor artifactDescriptor) {
-        super(path, ArtifactFileResolver.class.getName());
+        // the cache key is scoped to the artifact, otherwise different artifacts with the same file name would be resolved to the first matched one
+        super(path, ArtifactFileResolver.class.getName() + "/" + artifactDescriptor.getId());
         this.artifactFile = artifactFile;
         this.artifactDescriptor = artifactDescriptor;
     }
