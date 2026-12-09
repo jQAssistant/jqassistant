@@ -1,11 +1,8 @@
 package com.buschmais.jqassistant.plugin.java.test.scanner;
 
-import java.io.File;
 import java.util.List;
 import java.util.ServiceLoader;
 
-import com.buschmais.jqassistant.plugin.common.impl.scanner.filesystem.LocalFileResource;
-import com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.ServiceLoaderDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.scanner.JavaScope;
@@ -18,7 +15,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static com.buschmais.jqassistant.plugin.java.test.matcher.TypeDescriptorMatcher.typeDescriptor;
-import static java.util.Collections.singletonList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.any;
@@ -63,20 +59,17 @@ class ServiceLoaderIT extends AbstractJavaPluginIT {
      */
     @Test
     void invalidDescriptor() {
-        File file = getClassesDirectory(ServiceLoaderIT.class);
-        final File propsFile = new File(file, "META-INF/test.properties");
         final String path = "META-INF/services/test.properties";
+
+        scanClassPathResource("META-INF/test.properties", "META-INF/services/test.properties");
+
         store.beginTransaction();
-        JavaArtifactFileDescriptor artifactDescriptor = getArtifactDescriptor("a1");
-        execute(artifactDescriptor,
-            (artifact, scanner) -> singletonList(scanner.scan(new LocalFileResource(propsFile), path, JavaScope.CLASSPATH)), getScanner());
         List<ServiceLoaderDescriptor> s = query("MATCH (s:ServiceLoader:Properties:File) RETURN s").getColumn("s");
         assertThat(s.size()).isEqualTo(1);
         ServiceLoaderDescriptor serviceLoaderDescriptor = s.get(0);
         assertThat(serviceLoaderDescriptor.getFileName()).isEqualTo(path);
         store.commitTransaction();
     }
-
 
     /**
      * Verifies the expected service loader descriptor and its content.

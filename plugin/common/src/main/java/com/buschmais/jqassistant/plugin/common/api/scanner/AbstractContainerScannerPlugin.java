@@ -7,12 +7,10 @@ import com.buschmais.jqassistant.core.scanner.api.ScannerContext;
 import com.buschmais.jqassistant.core.scanner.api.Scope;
 import com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion;
 import com.buschmais.jqassistant.plugin.common.api.model.DirectoryDescriptor;
-import com.buschmais.jqassistant.plugin.common.api.model.FileDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.scanner.filesystem.Resource;
 
 import com.google.common.base.Stopwatch;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
@@ -27,9 +25,8 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
  * @param <D>
  *     The descriptor type.
  */
+@Slf4j
 public abstract class AbstractContainerScannerPlugin<I, E, D extends DirectoryDescriptor> extends AbstractResourceScannerPlugin<I, D> {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(AbstractContainerScannerPlugin.class);
 
     @Override
     public final D scan(I container, String location, Scope scope, Scanner scanner) throws IOException {
@@ -37,7 +34,7 @@ public abstract class AbstractContainerScannerPlugin<I, E, D extends DirectoryDe
         FileResolver parentFileResolver = context.peek(FileResolver.class);
         String containerPath = getContainerPath(container, location, context);
         D containerDescriptor = parentFileResolver.match("/" + containerPath, getDescriptorType(), context);
-        LOGGER.info("Entering {}", containerPath);
+        log.info("Entering {}", containerPath);
         ContainerFileResolver fileResolver = new ContainerFileResolver(containerPath, context, containerDescriptor);
         context.push(FileResolver.class, fileResolver);
         enterContainer(container, containerDescriptor, scanner.getContext());
@@ -47,11 +44,8 @@ public abstract class AbstractContainerScannerPlugin<I, E, D extends DirectoryDe
             for (E entry : entries) {
                 String relativeEntryPath = getRelativePath(container, entry);
                 try (Resource resource = getEntry(container, entry)) {
-                    LOGGER.debug("Scanning {}", relativeEntryPath);
-                    FileDescriptor descriptor = scanner.scan(resource, "/" + relativeEntryPath, scope);
-                    if (descriptor != null) {
-                        fileResolver.put(relativeEntryPath, descriptor);
-                    }
+                    log.debug("Scanning {}", relativeEntryPath);
+                    scanner.scan(resource, "/" + relativeEntryPath, scope);
                 }
             }
         } finally {
@@ -59,7 +53,7 @@ public abstract class AbstractContainerScannerPlugin<I, E, D extends DirectoryDe
             context.pop(FileResolver.class);
         }
         fileResolver.flush();
-        LOGGER.info("Leaving {} ({} entries, {} ms)", containerPath, fileResolver.size(), stopwatch.elapsed(MILLISECONDS));
+        log.info("Leaving {} ({} entries, {} ms)", containerPath, fileResolver.size(), stopwatch.elapsed(MILLISECONDS));
         return containerDescriptor;
     }
 

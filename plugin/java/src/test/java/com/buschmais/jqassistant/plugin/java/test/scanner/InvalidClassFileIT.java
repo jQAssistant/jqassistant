@@ -4,19 +4,18 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
+import java.util.Map;
 
 import com.buschmais.jqassistant.plugin.common.api.model.FileDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.scanner.filesystem.AbstractVirtualFileResource;
 import com.buschmais.jqassistant.plugin.common.api.scanner.filesystem.FileResource;
 import com.buschmais.jqassistant.plugin.java.api.model.ClassFileDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeClassFileDescriptor;
-import com.buschmais.jqassistant.plugin.java.api.scanner.JavaScope;
 import com.buschmais.jqassistant.plugin.java.impl.scanner.ClassFileScannerPlugin;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
 
 import org.junit.jupiter.api.Test;
 
-import static java.util.Collections.singletonList;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -26,8 +25,8 @@ class InvalidClassFileIT extends AbstractJavaPluginIT {
 
     @Test
     void classFileWithHeaderOnly() throws IOException {
-        final String path = "/com.buschmais.Test.class";
-        List<? extends FileDescriptor> fileDescriptors;
+        String className = "com.buschmais.Test.class";
+        final String fileName = "/" + className;
         try (FileResource fileResource = new AbstractVirtualFileResource() {
             @Override
             public InputStream createStream() {
@@ -36,28 +35,27 @@ class InvalidClassFileIT extends AbstractJavaPluginIT {
 
             @Override
             protected String getRelativePath() {
-                return path;
+                return fileName;
             }
         }) {
-            fileDescriptors = execute(ARTIFACT_ID, (artifact, scanner) -> {
-                FileDescriptor fileDescriptor = scanner.scan(fileResource, path, JavaScope.CLASSPATH);
-                return singletonList(fileDescriptor);
-            });
+            scanClassPathResource(ARTIFACT_ID, fileResource, fileName);
         }
+
         store.beginTransaction();
+        List<FileDescriptor> fileDescriptors = query("MATCH (f:File{fileName:$fileName}) RETURN f", Map.of("fileName", fileName)).getColumn("f");
         assertThat(fileDescriptors.size()).isEqualTo(1);
         FileDescriptor fileDescriptor = fileDescriptors.get(0);
         assertThat(fileDescriptor).isInstanceOf(ClassFileDescriptor.class);
         ClassFileDescriptor classFileDescriptor = (ClassFileDescriptor) fileDescriptor;
-        assertThat(classFileDescriptor.getFileName()).isEqualTo(path);
+        assertThat(classFileDescriptor.getFileName()).isEqualTo(fileName);
         assertThat(classFileDescriptor.isValid()).isEqualTo(false);
         store.commitTransaction();
-
     }
 
     @Test
     void validClass() {
         scanClasses(InvalidClassFileIT.class);
+
         store.beginTransaction();
         List<FileDescriptor> fileDescriptors = query("MATCH (c:Class:File) RETURN c").getColumn("c");
         assertThat(fileDescriptors.size()).isEqualTo(1);
@@ -66,6 +64,5 @@ class InvalidClassFileIT extends AbstractJavaPluginIT {
         TypeClassFileDescriptor typeClassFileDescriptor = (TypeClassFileDescriptor) fileDescriptor;
         assertThat(typeClassFileDescriptor.isValid()).isEqualTo(true);
         store.commitTransaction();
-
     }
 }
