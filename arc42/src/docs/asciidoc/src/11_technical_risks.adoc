@@ -43,7 +43,7 @@ Security fixes for Neo4j v4 are no longer available.
 Compromised or spoofed artifacts would be executed within the build.
 |Low
 |High
-|Use of HTTPS and trusted repositories (Maven Central, company repository managers); CycloneDX SBOMs for distributions and plugins; users may set the checksum policy to `fail`.
+|Use of HTTPS and trusted repositories (Maven Central, company repository managers); CycloneDX SBOMs for distributions and plugins; users may set the checksum policy to `fail` (`jqassistant.repositories.remotes.<id>.releases.checksum-policy` and `...snapshots.checksum-policy`).
 
 |TR-6
 |*Performance and memory for large code bases:* the embedded database shares the JVM with the build; large scans or expensive rules can lead to long build times or out-of-memory errors.
@@ -83,15 +83,15 @@ These engines may not keep up with new JDK versions.
 |Remove the elements or update the planned version, e.g. together with the other elements scheduled for 3.0.
 
 |TD-2
-|Nine further API elements are deprecated and scheduled for removal in version 3.0 (`@ToBeRemovedInVersion(major = 3, minor = 0)`), further deprecated classes exist without a planned version (e.g. `FilePattern`, `FileNameNormalizer`, `ClasspathResource`, `MapBuilder`).
-|Remove in 3.0; assign a target version to all deprecated elements.
+|Nine further API elements are deprecated and scheduled for removal in version 3.0 (`@ToBeRemovedInVersion(major = 3, minor = 0)`), e.g. `FilePattern`, `FileNameNormalizer`, `ClasspathResource`, `MapBuilder` and `AbstractLocation`.
+|Remove in 3.0.
 
 |TD-3
 |Two Neo4j variants (v4 and v5) have to be built, tested and released (ADR 9.8.1).
 |Drop the Neo4j v4 variant and the Java 11 baseline with the next major version (see TR-2).
 
 |TD-4
-|The `id` attribute of scanner plugins in `jqassistant-plugin.xml` is deprecated (since 2.3) but still supported.
+|The `id` attribute of scanner plugins in `jqassistant-plugin.xml` is deprecated (since 2.2) but still supported.
 |Remove support in the next major version.
 |===
 

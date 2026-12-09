@@ -18,7 +18,6 @@ folder "Core Framework" {
   runtime -down-> scanner
   runtime -down-> analysis
   runtime -down-> report
-  runtime -down-> resolver
   runtime -down-> schemata
   analysis -down-> rule
   analysis -down-> report

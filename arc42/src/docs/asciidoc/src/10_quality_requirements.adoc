@@ -85,7 +85,7 @@ Measures marked as _target_ are goals which are not (yet) verified automatically
 
 |QS-10
 |A rule is changed so that a concept it depends on does not match anymore.
-|jQAssistant reports a warning for the empty concept result; depending constraints are skipped or reported accordingly.
+|jQAssistant reports a warning for the empty concept result; depending constraints are still executed (required concepts are optional by default) or skipped if the dependency is declared as not optional.
 |The user is informed in the analysis output.
 |===
 

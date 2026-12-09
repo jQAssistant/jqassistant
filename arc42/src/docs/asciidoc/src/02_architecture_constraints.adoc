@@ -30,7 +30,7 @@ The remote store is accessed via the Neo4j Bolt protocol using the Neo4j Java dr
 
 |TC-4
 |Integration into Apache Maven
-|The Maven plugin must run within the Maven runtime (Maven 3.5 or later) and comply with its class loading, lifecycle and reactor (multi-module) model.
+|The Maven plugin must run within the Maven runtime (Maven 3.6.3 or later) and comply with its class loading, lifecycle and reactor (multi-module) model.
 
 |TC-5
 |Plugins resolved from Maven repositories

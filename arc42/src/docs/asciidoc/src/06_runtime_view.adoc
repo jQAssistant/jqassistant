@@ -52,11 +52,11 @@ include::../plantuml/06_analyze.puml[]
 * The rules are read from the active plugins and the project rule directory (`jqassistant/`) by the rule parser plugins (XML, YAML) into a `RuleSet`.
 * The rule selection is determined by the configuration (groups, constraints and concepts); if nothing is selected, the group `default` is used.
 * The `RuleSetExecutor` walks the dependency graph: required concepts and providing concepts are executed before the depending rule, every rule is executed only once and cyclic dependencies between concepts are not followed again.
-If a required concept fails, depending rules are skipped (unless the dependency is declared optional).
+Required concepts are optional by default (`jqassistant.analyze.rule.required-concepts-are-optional-by-default=true`), i.e. depending rules are executed even if a required concept fails; they are skipped only if the dependency is declared as not optional (`optional="false"`) or the default is changed.
 * By default all concepts are executed. If `jqassistant.analyze.execute-applied-concepts` is set to `false`, concepts which have already been applied in a previous analysis on the same store are skipped and their status is taken from the graph.
 * The `RuleInterpreterPlugin` matching the language of the rule (e.g. Cypher, JavaScript) executes the rule and verifies the result, i.e. determines its status.
 Results of constraints (and selected concepts) are matched against the baseline, accepted violations are not reported as failures.
-* Results are passed to all active report plugins (e.g. XML, CSV, JUnit and plugin-specific reports), which write their reports to the report directory (by default `jqassistant/report` below the output directory, e.g. `target/jqassistant/report` for Maven).
+* Results are passed to all active report plugins (e.g. XML, CSV, JUnit and plugin-specific reports), which write their reports to the directory `report` below the output directory, i.e. `target/jqassistant/report` for Maven and `jqassistant/report` (relative to the project directory) for the command line utility.
 * Finally the results are evaluated against `warn-on-severity` and `fail-on-severity`: warnings are logged, failures break the build (Maven) or lead to exit code `2` (command line), unless `continue-on-failure` is set.
 
 === 6.4. Multi-Module Maven Build
