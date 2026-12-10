@@ -58,7 +58,7 @@ mvn -Djqassistant.maven.reuse-store=false jqassistant:scan jqassistant:analyze
 ----
 
 NOTE: Without this option jQAssistant uses a single Neo4j instance during a full reactor build.
-Activating this option enforces spinning up and shutting the database per Maven module, which impacts build time.
+Activating this option enforces spinning up and shutting down the database per Maven module, which impacts build time.
 
 == General
 
