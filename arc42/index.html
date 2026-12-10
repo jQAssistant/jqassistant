@@ -1038,7 +1038,7 @@ It takes software artifacts, rules and configuration as input, analyzes them and
 <h3 id="_3_1_business_context">3.1. Business Context</h3>
 <div class="imageblock">
 <div class="content">
-<img src="./03_business_context.svg" alt="03 business context" width="951" height="385">
+<img src="./03_business_context.svg" alt="03 business context" width="872" height="385">
 </div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
@@ -1108,7 +1108,7 @@ The supported artifact types depend on the active plugins.</p></td>
 <h3 id="_3_2_technical_context">3.2. Technical Context</h3>
 <div class="imageblock">
 <div class="content">
-<img src="./03_technical_context.svg" alt="03 technical context" width="973" height="542">
+<img src="./03_technical_context.svg" alt="03 technical context" width="928" height="542">
 </div>
 </div>
 <div class="paragraph">
@@ -1327,7 +1327,7 @@ Level 1 shows the top-level modules, level 2 refines the core framework, the cor
 <h3 id="_5_1_whitebox_overall_system">5.1. Whitebox Overall System</h3>
 <div class="imageblock">
 <div class="content">
-<img src="./05_whitebox.svg" alt="05 whitebox" width="963" height="431">
+<img src="./05_whitebox.svg" alt="05 whitebox" width="857" height="382">
 </div>
 </div>
 <div class="dlist">
@@ -1514,7 +1514,7 @@ Bootstraps the plugin repository from the configured plugins, opens the store an
 <h4 id="_white_box_core_framework">White Box Core Framework</h4>
 <div class="imageblock">
 <div class="content">
-<img src="./05_core.svg" alt="05 core" width="371" height="584">
+<img src="./05_core.svg" alt="05 core" width="331" height="514">
 </div>
 </div>
 <div class="paragraph">
@@ -1585,7 +1585,7 @@ Defines <code>ScannerPlugin</code> and <code>Scope</code>.</p></td>
 <h4 id="_white_box_core_plugins">White Box Core Plugins</h4>
 <div class="imageblock">
 <div class="content">
-<img src="./05_plugins.svg" alt="05 plugins" width="471" height="501">
+<img src="./05_plugins.svg" alt="05 plugins" width="391" height="441">
 </div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
@@ -1716,7 +1716,7 @@ The scenario shows the command line utility, the Maven plugin works in the same 
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="./06_bootstrap.svg" alt="06 bootstrap" width="1351" height="644">
+<img src="./06_bootstrap.svg" alt="06 bootstrap" width="1242" height="614">
 </div>
 </div>
 <div class="ulist">
@@ -1746,7 +1746,7 @@ The example shows a JAR file containing a Maven POM, which is processed by sever
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="./06_scan.svg" alt="06 scan" width="881" height="798">
+<img src="./06_scan.svg" alt="06 scan" width="822" height="749">
 </div>
 </div>
 <div class="ulist">
@@ -1777,7 +1777,7 @@ Plugins may declare that they require a descriptor created by another plugin (<c
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="./06_analyze.svg" alt="06 analyze" width="1830" height="768">
+<img src="./06_analyze.svg" alt="06 analyze" width="1640" height="726">
 </div>
 </div>
 <div class="ulist">
@@ -1816,7 +1816,7 @@ jQAssistant aggregates the modules of a project, so that the analysis covers all
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="./06_maven_reactor.svg" alt="06 maven reactor" width="835" height="686">
+<img src="./06_maven_reactor.svg" alt="06 maven reactor" width="761" height="644">
 </div>
 </div>
 <div class="ulist">
@@ -1858,7 +1858,7 @@ Thus the deployment view describes how jQAssistant is distributed and how its ar
 <h3 id="_7_1_infrastructure_level_1">7.1. Infrastructure Level 1</h3>
 <div class="imageblock">
 <div class="content">
-<img src="./07_deployment.svg" alt="07 deployment" width="1249" height="696">
+<img src="./07_deployment.svg" alt="07 deployment" width="1209" height="667">
 </div>
 </div>
 <div class="dlist">
@@ -3353,19 +3353,6 @@ These engines may not keep up with new JDK versions.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="red">FAILURE</span></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#jqassistant_jqa-legal:license:is-correctly-defined">jqa-legal:license:is-correctly-defined</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The license definition seems to be wrong. Please ensure
-to declare the license in this project as follows:</p>
-<p class="tableblock">    &lt;licenses&gt;
-        &lt;license&gt;
-            &lt;name&gt;GNU General Public License, v3&lt;/name&gt;
-            &lt;url&gt;<a href="https://www.gnu.org/licenses/gpl-3.0.html&lt;/url&gt" class="bare">https://www.gnu.org/licenses/gpl-3.0.html&lt;/url&gt</a>;
-        &lt;/license&gt;
-    &lt;/licenses&gt;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">MAJOR</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="red">FAILURE</span></p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#jqassistant_jqa-technical-debt:CodeElementToBeRemoved">jqa-technical-debt:CodeElementToBeRemoved</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Code elements annotated by "@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion" should have been removed in given version.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">MAJOR</p></td>
@@ -3399,6 +3386,19 @@ readme file called 'LICENSE'.</p>
 and should help users to identify the type of license
 the project uses.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">MINOR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="green">SUCCESS</span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#jqassistant_jqa-legal:license:is-correctly-defined">jqa-legal:license:is-correctly-defined</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The license definition seems to be wrong. Please ensure
+to declare the license in this project as follows:</p>
+<p class="tableblock">    &lt;licenses&gt;
+        &lt;license&gt;
+            &lt;name&gt;GNU General Public License, v3&lt;/name&gt;
+            &lt;url&gt;<a href="https://www.gnu.org/licenses/gpl-3.0.html&lt;/url&gt" class="bare">https://www.gnu.org/licenses/gpl-3.0.html&lt;/url&gt</a>;
+        &lt;/license&gt;
+    &lt;/licenses&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MAJOR</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="green">SUCCESS</span></p></td>
 </tr>
 <tr>
@@ -3612,63 +3612,6 @@ Status: <span class="red">FAILURE</span>, Severity: MAJOR
 </div>
 </div>
 <div class="sect3">
-<h4 id="jqassistant_jqa-legal:license:is-correctly-defined">jqa-legal:license:is-correctly-defined</h4>
-<div class="sidebarblock">
-<div class="content">
-<div class="admonitionblock caution">
-<table>
-<tr>
-<td class="icon">
-<div class="title">🔥 ERROR</div>
-</td>
-<td class="content">
-The license definition seems to be wrong. Please ensure
-to declare the license in this project as follows:
-</td>
-</tr>
-</table>
-</div>
-<div class="literalblock">
-<div class="content">
-<pre>    &lt;licenses&gt;
-        &lt;license&gt;
-            &lt;name&gt;GNU General Public License, v3&lt;/name&gt;
-            &lt;url&gt;https://www.gnu.org/licenses/gpl-3.0.html&lt;/url&gt;
-        &lt;/license&gt;
-    &lt;/licenses&gt; +
-Status: [red]#FAILURE#, Severity: MAJOR</pre>
-</div>
-</div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Project</th>
-<th class="tableblock halign-left valign-top">groupId</th>
-<th class="tableblock halign-left valign-top">artifactId</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant Parent</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">parent</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant Parent</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">parent</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-<div class="sect3">
 <h4 id="jqassistant_jqa-technical-debt:CodeElementToBeRemoved">jqa-technical-debt:CodeElementToBeRemoved</h4>
 <div class="sidebarblock">
 <div class="content">
@@ -3751,11 +3694,6 @@ Status: <span class="yellow">WARNING</span>, Severity: MINOR
 </tr>
 </thead>
 <tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant Parent</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">parent</p></td>
-</tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant Parent</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant</p></td>
@@ -3981,6 +3919,58 @@ Status: <span class="green">SUCCESS</span>, Severity: MINOR</p>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">LICENSE</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="jqassistant_jqa-legal:license:is-correctly-defined">jqa-legal:license:is-correctly-defined</h4>
+<div class="sidebarblock">
+<div class="content">
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">✅ SUCCESS</div>
+</td>
+<td class="content">
+The license definition seems to be wrong. Please ensure
+to declare the license in this project as follows:
+</td>
+</tr>
+</table>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>    &lt;licenses&gt;
+        &lt;license&gt;
+            &lt;name&gt;GNU General Public License, v3&lt;/name&gt;
+            &lt;url&gt;https://www.gnu.org/licenses/gpl-3.0.html&lt;/url&gt;
+        &lt;/license&gt;
+    &lt;/licenses&gt; +
+Status: [green]#SUCCESS#, Severity: MAJOR</pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Project</th>
+<th class="tableblock halign-left valign-top">groupId</th>
+<th class="tableblock halign-left valign-top">artifactId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jQAssistant Parent</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">parent</p></td>
 </tr>
 </tbody>
 </table>
@@ -4343,11 +4333,27 @@ Status: <span class="green">SUCCESS</span>, Severity: INFO</p>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.common.api.model.DirectoryDescriptor</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.common.api.model.ArchiveDescriptor, com.buschmais.jqassistant.plugin.common.api.model.TarArchiveDescriptor, com.buschmais.jqassistant.plugin.common.api.model.ZipArchiveDescriptor, com.buschmais.jqassistant.plugin.common.api.model.GZipFileDescriptor, com.buschmais.jqassistant.plugin.common.api.model.ArtifactFileDescriptor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.common.api.model.ArtifactFileDescriptor, com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor, com.buschmais.jqassistant.plugin.java.api.model.JarArchiveDescriptor, com.buschmais.jqassistant.plugin.maven3.api.model.MavenArtifactFileDescriptor, com.buschmais.jqassistant.plugin.maven3.api.model.MavenTestArtifactDescriptor, com.buschmais.jqassistant.plugin.maven3.api.model.MavenMainArtifactDescriptor, com.buschmais.jqassistant.plugin.java.api.model.PackageDescriptor, com.buschmais.jqassistant.plugin.junit.api.model.TestReportDirectoryDescriptor, com.buschmais.jqassistant.plugin.maven3.api.model.MavenProjectDirectoryDescriptor, com.buschmais.jqassistant.plugin.common.api.model.ArchiveDescriptor, com.buschmais.jqassistant.plugin.common.api.model.GZipFileDescriptor, com.buschmais.jqassistant.plugin.common.api.model.TarArchiveDescriptor, com.buschmais.jqassistant.plugin.common.api.model.ZipArchiveDescriptor, com.buschmais.jqassistant.plugin.java.api.model.JarArchiveDescriptor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.common.api.model.ZipArchiveDescriptor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.java.api.model.JarArchiveDescriptor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.common.api.model.TestDescriptor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.maven3.api.model.MavenTestArtifactDescriptor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.common.api.model.ArtifactFileDescriptor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor, com.buschmais.jqassistant.plugin.java.api.model.JarArchiveDescriptor, com.buschmais.jqassistant.plugin.maven3.api.model.MavenArtifactFileDescriptor, com.buschmais.jqassistant.plugin.maven3.api.model.MavenTestArtifactDescriptor, com.buschmais.jqassistant.plugin.maven3.api.model.MavenMainArtifactDescriptor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.xml.api.model.XmlFileDescriptor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.junit.api.model.TestSuiteDescriptor, com.buschmais.jqassistant.plugin.maven3.api.model.MavenPomXmlDescriptor</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.xml.api.model.XmlDescriptor</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.xml.api.model.XmlAttributeDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlDocumentDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlFileDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlElementDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlNamespaceDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlTextDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlCDataDescriptor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.xml.api.model.XmlAttributeDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlNamespaceDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlElementDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlDocumentDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlFileDescriptor, com.buschmais.jqassistant.plugin.junit.api.model.TestSuiteDescriptor, com.buschmais.jqassistant.plugin.maven3.api.model.MavenPomXmlDescriptor, com.buschmais.jqassistant.plugin.java.api.model.XmlPropertyFileDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlTextDescriptor, com.buschmais.jqassistant.plugin.xml.api.model.XmlCDataDescriptor</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.xml.api.model.XmlTextDescriptor</p></td>
@@ -4355,7 +4361,7 @@ Status: <span class="green">SUCCESS</span>, Severity: INFO</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.json.api.model.JSONDescriptor</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.json.api.model.JSONKeyDescriptor, com.buschmais.jqassistant.plugin.json.api.model.JSONValueDescriptor, com.buschmais.jqassistant.plugin.json.api.model.JSONObjectDescriptor, com.buschmais.jqassistant.plugin.json.api.model.JSONScalarValueDescriptor, com.buschmais.jqassistant.plugin.json.api.model.JSONArrayDescriptor, com.buschmais.jqassistant.plugin.json.api.model.JSONFileDescriptor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">com.buschmais.jqassistant.plugin.json.api.model.JSONValueDescriptor, com.buschmais.jqassistant.plugin.json.api.model.JSONObjectDescriptor, com.buschmais.jqassistant.plugin.json.api.model.JSONScalarValueDescriptor, com.buschmais.jqassistant.plugin.json.api.model.JSONArrayDescriptor, com.buschmais.jqassistant.plugin.json.api.model.JSONKeyDescriptor, com.buschmais.jqassistant.plugin.json.api.model.JSONFileDescriptor</p></td>
 </tr>
 </tbody>
 </table>
@@ -4696,7 +4702,7 @@ Status: <span class="green">SUCCESS</span>, Severity: MINOR</p>
 <div id="footer">
 <div id="footer-text">
 Version 1.0 EN<br>
-Last updated 2026-12-09 16:14:40 UTC
+Last updated 2026-12-10 16:39:01 UTC
 </div>
 </div>
 </body>
