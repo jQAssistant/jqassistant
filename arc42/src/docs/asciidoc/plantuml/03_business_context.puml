@@ -1,5 +1,7 @@
 @startuml
 left to right direction
+' many labelled edges: ortho detaches labels from edges
+skinparam linetype polyline
 
 actor developer as "Software Developer"
 actor architect as "Software Architect"
