@@ -26,7 +26,7 @@ To build and test jQAssistant the following prerequisites must be satisfied on y
 
 * Java IDE (e.g. IntelliJ IDEA, Eclipse, VS Code)
 ** ensure that you imported the settings for code formatting and import optimization available https://github.com/jQAssistant/jqassistant-build/tree/main/ide[here]
-* Java Development Kit 11, 17 (recommended) or 21
+* Java Development Kit 17 (recommended) or later
 * Apache Maven 3.8 or later
 ** The file `~/.m2/settings.xml` should contain the Sonatype OSS Snapshot repository (see https://github.com/jQAssistant/jqassistant-build/blob/main/ide/maven/settings.xml[here] for an example)
 
@@ -45,4 +45,10 @@ mvn verify -PIT
 ----
 
 NOTE: This profiles activates all Java unit (`*Test`) and integration `(*IT)` tests as well as the Maven Invoker plugin (located under `src/it`). These tests are quite expensive, expect an execution time of at least 30 minutes for the whole project.
+
+The Maven Invoker test for Maven 4.1.0 POMs requires a Maven 4 installation and is executed by a separate profile:
+
+----
+mvn verify -Pmaven4-IT -Dmaven4.home=/path/to/maven4 -pl maven
+----
 

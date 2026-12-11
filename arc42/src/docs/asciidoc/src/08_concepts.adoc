@@ -42,7 +42,7 @@ Rules reference each other by id, wildcards (`*`, `?`) are supported, e.g. `my-p
 * *Severity:* `info`, `minor`, `major`, `critical`, `blocker`; defaults are `info` for concepts and `major` for constraints (configurable via `jqassistant.analyze.rule.default-concept-severity`, `default-constraint-severity` and `default-group-severity`), groups may override the severity of included rules.
 * *Parameters:* rules can declare typed parameters with defaults, values are provided by the configuration.
 * *Languages:* rules are executed by rule interpreter plugins selected by language, e.g. Cypher or JSR-223 scripting languages.
-Cypher queries of rules provided by plugins must be valid for all supported Neo4j versions, i.e. v4.4 and v5.x (see TC-2).
+Cypher queries of rules provided by plugins must be valid for the supported Neo4j version, i.e. v5.x (see TC-2).
 * *Formats and schemas:* rules are written in XML or YAML; both formats are versioned and validated against published schemas (XSD, JSON schema), which also enables code completion in IDEs.
 
 === 8.4. Result Verification, Suppression and Baseline
@@ -126,9 +126,10 @@ Incompatible changes require a deprecation first: elements planned for removal a
 
 === 8.10. Testing
 
-* Unit tests (`*Test`) are written with JUnit 5 and Mockito, integration tests (`*IT`) are executed in a separate build profile (`IT`); assertions are written with AssertJ.
+* Unit tests (`*Test`) are written with JUnit Jupiter (JUnit 6) and Mockito, integration tests (`*IT`) are executed in a separate build profile (`IT`); assertions are written with AssertJ.
 * The module `core/test` provides base classes (e.g. `AbstractPluginIT`) for integration tests of plugins: they start an embedded store, scan test resources and execute rules, so that scanners and rules are tested against a real graph.
 * The Maven plugin is tested with Maven Invoker based integration tests (`maven/src/it`), the CLI distributions by the module `cli/test`.
+The invoker test for Maven 4.1.0 POMs (`singlemodule/maven4-pom`) requires a Maven 4 installation and is executed by the separate profile `maven4-IT`.
 * jQAssistant analyzes its own code base as part of the build (CO-3); project rules are located in `jqassistant/` and configured by `.jqassistant.yml`.
 
 [[section-concepts-code-structure]]
