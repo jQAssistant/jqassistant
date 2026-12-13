@@ -13277,7 +13277,33 @@ All analyze metrics use the same set of tags:</p>
 </div>
 </div>
 <div class="paragraph">
-<p>The problem be resolved by adding the following option to the <code>.jqassistant.yml</code>:</p>
+<p>There are two options to resolve this issue:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Declare the jQAssistant Maven plugin using "extensions=true":</p>
+<div class="listingblock">
+<div class="title">pom.xml</div>
+<div class="content">
+<pre>&lt;plugins&gt;
+  &lt;plugin&gt;
+    &lt;groupId&gt;com.buschmais.jqassistant&lt;/groupId&gt;
+    &lt;artifactId&gt;jqassistant-maven-plugin&lt;/artifactId&gt;
+    &lt;version&gt;${jqassistant.version}&lt;/version&gt;
+    &lt;extensions&gt;true&lt;/extensions&gt;
+  &lt;/plugin&gt;
+&lt;/plugins&gt;</pre>
+</div>
+</div>
+</li>
+<li>
+<p>Use configuration option <code>jqassistant.maven.reuse-store</code></p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Add the following option to <code>.jqassistant.yml</code>:</p>
 </div>
 <div class="listingblock">
 <div class="title">.jqassistant.yml</div>
@@ -13294,6 +13320,19 @@ All analyze metrics use the same set of tags:</p>
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="bash">mvn -Djqassistant.maven.reuse-store=false jqassistant:scan jqassistant:analyze</code></pre>
 </div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Without this option jQAssistant uses a single Neo4j instance during a full reactor build.
+Activating this option enforces spinning up and shutting down the database per Maven module, which impacts build time.
+</td>
+</tr>
+</table>
 </div>
 </div>
 </div>
@@ -13315,13 +13354,13 @@ All analyze metrics use the same set of tags:</p>
 <div class="listingblock">
 <div class="title">Maven</div>
 <div class="content">
-<pre class="CodeRay highlight"><code>mvn -Djna.tmpdir=/tmp jqassistant:scan jqassistant:analyze</code></pre>
+<pre class="CodeRay highlight"><code data-lang="bash">mvn -Djna.tmpdir=/tmp jqassistant:scan jqassistant:analyze</code></pre>
 </div>
 </div>
 <div class="listingblock">
 <div class="title">Command line interface</div>
 <div class="content">
-<pre class="CodeRay highlight"><code>export JQASSISTANT_OPTIONS=-Djna.tmpdir=/tmp
+<pre class="CodeRay highlight"><code data-lang="bash">export JQASSISTANT_OPTIONS=-Djna.tmpdir=/tmp
 jqassistant.sh scan analyze</code></pre>
 </div>
 </div>
@@ -13333,7 +13372,7 @@ jqassistant.sh scan analyze</code></pre>
 <div id="footer">
 <div id="footer-text">
 Version 2.10.0-SNAPSHOT<br/>
-Last updated 2026-12-10 16:39:01 UTC
+Last updated 2026-12-13 12:53:22 UTC
 </div>
 </div>
 </body>
