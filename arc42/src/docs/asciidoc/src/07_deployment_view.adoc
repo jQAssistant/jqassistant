@@ -91,10 +91,7 @@ All artifacts are published to https://central.sonatype.com/[Maven Central] (see
 |The Maven plugin including the core framework and the plugins defined by the distribution specification.
 
 |`com.buschmais.jqassistant.cli:jqassistant-commandline-neo4jv5` (`*-distribution.zip`)
-|CLI distribution bundling Neo4j v5.x, requires JDK 17 or later (recommended); also available via SDKMAN! (`sdk install jqassistant`).
-
-|`com.buschmais.jqassistant.cli:jqassistant-commandline-neo4jv4` (`*-distribution.zip`)
-|CLI distribution bundling Neo4j v4.x for JDK 11.
+|CLI distribution bundling Neo4j v5.x, requires JDK 17 or later; also available via SDKMAN! (`sdk install jqassistant`).
 
 |Plugins (e.g. `com.buschmais.jqassistant.plugin:*`, `org.jqassistant.plugin:*`)
 |Plugin JARs which are not part of the distributions are declared in the configuration (`jqassistant.plugins`) and resolved at runtime.

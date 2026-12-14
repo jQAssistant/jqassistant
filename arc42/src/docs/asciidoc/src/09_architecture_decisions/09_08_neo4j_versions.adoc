@@ -7,5 +7,7 @@ ifndef::confluence[]
 
 include::09_08_neo4j_versions/09_08_distributions_per_neo4j_version.adoc[]
 
+include::09_08_neo4j_versions/09_08_java_17_and_neo4j_v5_baseline.adoc[]
+
 :leveloffset: -1
 endif::confluence[]

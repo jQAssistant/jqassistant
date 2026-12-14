@@ -1,0 +1,23 @@
+== 9.8.2. Java 17 and Neo4j v5 as Baseline
+
+=== Status
+Proposed (3.0), supersedes 9.8.1
+
+=== Context
+ADR 9.8.1 introduced two distribution variants to support users on Java 11 (Neo4j v4) as well as users on Java 17 or later (Neo4j v5).
+Neo4j v4.4 has reached its end of life and receives no security fixes anymore (TR-2).
+Building, testing and releasing two Neo4j variants increases the maintenance effort (TD-3) and prevents the use of Neo4j v5 features in the core and in rules provided by plugins.
+Current versions of important dependencies (e.g. Neo4j Java driver 6.x, Jackson 3, SmallRye Config 4, Maven 4 API) require Java 17.
+
+=== Decision
+With version 3.0 jQAssistant requires Java 17 and supports Neo4j v5 only:
+
+* The code base is compiled for Java 17 (`java.release`).
+* The Neo4j v4 support (profile `neo4jv4`, CLI distribution `jqassistant-commandline-neo4jv4`) is removed; the profile `neo4jv5` is activated by JDK 17 or later.
+* The CLI is provided as a single distribution `jqassistant-commandline-neo4jv5`.
+
+=== Consequences
+* *Positive:* only one Neo4j version has to be built, tested and released; Cypher of rules provided by plugins only has to be valid for Neo4j v5.
+* *Positive:* current versions of dependencies and Java language features up to Java 17 can be used.
+* *Negative:* users on Java 11 cannot upgrade to jQAssistant 3.0 and have to stay on the 2.x line.
+* *Open:* the distribution name keeps the suffix `neo4jv5`; a later move to calendar-versioned Neo4j releases (2025.x and later, see TR-1) will require a new decision.

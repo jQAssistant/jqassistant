@@ -14,14 +14,13 @@ The following constraints restrict the freedom of design and implementation deci
 |TC-1
 |Java as implementation platform
 |jQAssistant is implemented in Java and runs on the Java Virtual Machine.
-The code base is compiled for Java 11 (`java.release`), i.e. language features and APIs beyond Java 11 cannot be used in the core framework.
+The code base is compiled for Java 17 (`java.release`, since 3.0), i.e. language features and APIs beyond Java 17 cannot be used in the core framework.
 Java is also the main analysis target and the platform of the integrated tools (Maven, Neo4j).
 
 |TC-2
 |Neo4j as graph database
 |Neo4j is used as the store for scanned structures and Cypher is the primary query language for rules (see <<section-introduction-and-goals>>).
-The Neo4j version depends on the Java runtime: Neo4j v4.x is used with JDK 11, Neo4j v5.x with JDK 17 or later.
-Therefore two variants (`neo4jv4`, `neo4jv5`) of the distributions are built and the core must support both Neo4j versions.
+Neo4j v5.x (requiring JDK 17 or later) is the only supported Neo4j version (since 3.0, see ADR 9.8.2); the distribution variant is `neo4jv5`.
 
 |TC-3
 |Embedded and remote database operation
@@ -30,7 +29,8 @@ The remote store is accessed via the Neo4j Bolt protocol using the Neo4j Java dr
 
 |TC-4
 |Integration into Apache Maven
-|The Maven plugin must run within the Maven runtime (Maven 3.6.3 or later) and comply with its class loading, lifecycle and reactor (multi-module) model.
+|The Maven plugin must run within the Maven runtime and comply with its class loading, lifecycle and reactor (multi-module) model.
+The Maven plugin and the Maven scanner plugin are built against the Maven 4 API (`maven-api.version`, since 3.0).
 
 |TC-5
 |Plugins resolved from Maven repositories

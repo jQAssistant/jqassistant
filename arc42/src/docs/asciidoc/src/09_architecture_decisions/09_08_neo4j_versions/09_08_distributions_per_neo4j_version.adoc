@@ -1,7 +1,7 @@
 == 9.8.1. Distributions per Neo4j Version
 
 === Status
-Accepted
+Superseded by 9.8.2 (3.0)
 
 === Context
 jQAssistant requires Java 11 (since 2.0) to support users with older build environments.

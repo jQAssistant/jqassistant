@@ -4,20 +4,18 @@
 
 ==== Requirements
 
-- Java Development Kit 11 or later
+- Java Development Kit 17 or later
 - optional _JAVA_HOME_ environment variable pointing to the JDK to be used for jQAssistant
 
 ==== Installation
 
-* The latest command line distributions are available on Maven Central. Use one of the links below for selecting the bundled Neo4j version depending on your local JDK, select `Browse` and download the `*-distribution.zip` file:
-** https://central.sonatype.com/artifact/com.buschmais.jqassistant.cli/jqassistant-commandline-neo4jv5/versions[jQAssistant for JDK 17 or later] (includes Neo4j v5.x, _recommended_)
-** https://central.sonatype.com/artifact/com.buschmais.jqassistant.cli/jqassistant-commandline-neo4jv4/versions[jQAssistant for JDK 11] (includes Neo4j v4.x)
-* Unpack the distribution, a directory `jqassistant-commandline-neo4jv__<?>__-_<version>_` will be created.
+* The latest command line distribution is available on Maven Central: open https://central.sonatype.com/artifact/com.buschmais.jqassistant.cli/jqassistant-commandline-neo4jv5/versions[jQAssistant command line distribution] (includes Neo4j v5.x), select `Browse` and download the `*-distribution.zip` file.
+* Unpack the distribution, a directory `jqassistant-commandline-neo4jv5-_<version>_` will be created.
 It contains a `bin` folder providing `jqassistant` shell scripts for Windows and Linux systems.
 
 [TIP]
 ====
-The Neo4j v5.x command line distribution is also available via https://sdkman.io/[SDKMan!]:
+The command line distribution is also available via https://sdkman.io/[SDKMan!]:
 
 [source,bash]
 ----
@@ -60,7 +58,7 @@ LIMIT 20
 ==== Requirements
 
 - Maven 3.5 or later
-- Java Development Kit 11 or later
+- Java Development Kit 17 or later
 
 ==== Add the plugin
 

@@ -41,7 +41,11 @@ The fundamental decisions are summarized in <<section-solution-strategy>>.
 
 |9.8.1
 |Distributions per Neo4j Version
-|Accepted
+|Superseded by 9.8.2
+
+|9.8.2
+|Java 17 and Neo4j v5 as Baseline
+|Proposed (3.0)
 
 |9.9.1
 |Removal of AsciiDoc and PlantUML Support from Core
