@@ -115,6 +115,7 @@
                             <rootConfluenceUrl>${confluence.url}</rootConfluenceUrl>
                             <username>${confluence.username}</username>
                             <password>${confluence.password}</password>
+                            <pageTitlePrefix xml:space="preserve">[jQA]</pageTitlePrefix>
                             <spaceKey>${confluence.spaceKey}</spaceKey>
                             <ancestorId>${confluence.ancestorId}</ancestorId>
                             <convertOnly>${confluence.convertOnly}</convertOnly>
