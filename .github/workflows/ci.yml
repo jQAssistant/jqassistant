@@ -25,7 +25,6 @@ jobs:
       pages: "./manual/target/generated-docs/"
       sonar_project_key: "jqassistant_jqassistant"
       sonar_organization: "jqassistant"
-      publish_sarif: true
 
     secrets:
       ossrh_username: ${{ secrets.OSSRH_USERNAME }}
