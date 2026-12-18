@@ -3,10 +3,6 @@ package com.buschmais.jqassistant.plugin.common.impl.report;
 import java.io.File;
 import java.util.*;
 
-import javax.xml.bind.JAXBContext;
-import javax.xml.bind.JAXBException;
-import javax.xml.bind.Marshaller;
-
 import com.buschmais.jqassistant.core.report.api.ReportContext;
 import com.buschmais.jqassistant.core.report.api.ReportException;
 import com.buschmais.jqassistant.core.report.api.ReportHelper;
@@ -18,6 +14,10 @@ import com.buschmais.jqassistant.core.report.api.model.Row;
 import com.buschmais.jqassistant.core.rule.api.model.*;
 import com.buschmais.jqassistant.plugin.junit.impl.schema.*;
 import com.buschmais.jqassistant.plugin.junit.impl.schema.Error;
+
+import jakarta.xml.bind.JAXBContext;
+import jakarta.xml.bind.JAXBException;
+import jakarta.xml.bind.Marshaller;
 
 /**
  * {@link ReportPlugin} implementation to write JUnit style reports.
@@ -41,9 +41,9 @@ public class JUnitReportPlugin implements ReportPlugin {
 
     private File reportDirectory;
 
-    private Deque<Group> groups = new LinkedList<>();
+    private final Deque<Group> groups = new LinkedList<>();
     private long ruleBeginTimestamp;
-    private Map<Group, GroupInfo> results = new HashMap<>();
+    private final Map<Group, GroupInfo> results = new HashMap<>();
 
     private Severity.Threshold failureSeverity = Severity.Threshold.from(Concept.DEFAULT_SEVERITY);
     private Severity.Threshold errorSeverity = Severity.Threshold.from(Constraint.DEFAULT_SEVERITY);
@@ -118,7 +118,7 @@ public class JUnitReportPlugin implements ReportPlugin {
         Group group = groups.peek();
         GroupInfo groupInfo = results.get(group);
         groupInfo.getResults()
-            .put(result, Long.valueOf(time));
+            .put(result, time);
     }
 
     private void pushGroup(Group group) {
@@ -138,8 +138,7 @@ public class JUnitReportPlugin implements ReportPlugin {
             .entrySet()) {
             // TestCase
             Result<? extends Rule> result = entry.getKey();
-            long time = entry.getValue()
-                .longValue();
+            long time = entry.getValue();
             Testcase testcase = new Testcase();
             Rule rule = result.getRule();
             testcase.setName(rule.getClass()
@@ -152,7 +151,7 @@ public class JUnitReportPlugin implements ReportPlugin {
                 for (Row row : rows) {
                     if (!row.isHidden()) {
                         Map<String, Column<?>> columns = row.getColumns();
-                        if (sb.length() > 0) {
+                        if (!sb.isEmpty()) {
                             sb.append("---\n");
                         }
                         for (Map.Entry<String, Column<?>> columnEntry : columns.entrySet()) {
@@ -212,7 +211,7 @@ public class JUnitReportPlugin implements ReportPlugin {
      * @return The string representation.
      */
     private String toTime(long time) {
-        return Double.toString(time / 1000);
+        return Double.toString((double) time / 1000);
     }
 
     private String getTestSuiteId(Group group) {

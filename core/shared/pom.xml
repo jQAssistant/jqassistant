@@ -11,40 +11,17 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>org.jvnet.jaxb2.maven2</groupId>
-                <artifactId>maven-jaxb2-plugin</artifactId>
-                <version>${maven.jaxb2-plugin.version}</version>
+                <groupId>org.jvnet.jaxb</groupId>
+                <artifactId>jaxb-maven-plugin</artifactId>
+                <version>${jaxb-maven-plugin.version}</version>
                 <executions>
                     <execution>
-                        <phase>generate-sources</phase>
                         <goals>
-                            <goal>generate</goal>
+                            <goal>generate-test</goal>
                         </goals>
                         <configuration>
-                            <schemas>
-                                <schema>
-                                    <fileset>
-                                        <directory>${project.basedir}/src/test/resources/META-INF/schema</directory>
-                                        <includes>
-                                            <include>jqassistant-test-v1.0.xsd</include>
-                                        </includes>
-                                    </fileset>
-                                </schema>
-                            </schemas>
+                            <schemaDirectory>${project.basedir}/src/test/resources/META-INF/schema</schemaDirectory>
                             <addTestCompileSourceRoot>true</addTestCompileSourceRoot>
-                            <!-- Provide namespace in each generated class to avoid problems loading this information from package-info.java on Java 11 and newer -->
-                            <packageLevelAnnotations>false</packageLevelAnnotations>
-                            <args>
-                                <arg>-mark-generated</arg>
-                                <arg>-Xdefault-value</arg>
-                            </args>
-                            <plugins>
-                                <plugin>
-                                    <groupId>org.jvnet.jaxb2_commons</groupId>
-                                    <artifactId>jaxb2-default-value</artifactId>
-                                    <version>1.1</version>
-                                </plugin>
-                            </plugins>
                         </configuration>
                     </execution>
                 </executions>
@@ -71,9 +48,15 @@
             <artifactId>maven-resolver-util</artifactId>
             <scope>provided</scope>
         </dependency>
+        <!-- JAXB -->
         <dependency>
-            <groupId>javax.xml.bind</groupId>
-            <artifactId>jaxb-api</artifactId>
+            <groupId>jakarta.xml.bind</groupId>
+            <artifactId>jakarta.xml.bind-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <scope>runtime</scope>
         </dependency>
         <dependency>
             <groupId>javax.annotation</groupId>
@@ -132,10 +115,6 @@
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-simple</artifactId>
             <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.glassfish.jaxb</groupId>
-            <artifactId>jaxb-runtime</artifactId>
         </dependency>
     </dependencies>
 </project>
