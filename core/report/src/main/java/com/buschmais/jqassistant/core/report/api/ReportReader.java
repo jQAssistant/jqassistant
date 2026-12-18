@@ -6,32 +6,31 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.function.Supplier;
 
-import javax.xml.bind.JAXBContext;
-import javax.xml.bind.JAXBException;
-import javax.xml.bind.Unmarshaller;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
 import javax.xml.stream.util.StreamReaderDelegate;
 
-import com.sun.xml.bind.api.JAXBRIContext;
-import lombok.extern.slf4j.Slf4j;
+import jakarta.xml.bind.JAXBContext;
+import jakarta.xml.bind.JAXBException;
+import jakarta.xml.bind.Unmarshaller;
+import org.glassfish.jaxb.runtime.api.JAXBRIContext;
 import org.jqassistant.schema.report.v2.JqassistantReport;
 
 /**
  * Reads jQA report files using JAXB.
  */
-@Slf4j
 public final class ReportReader {
 
     private final ClassLoader classLoader;
 
-    private XMLInputFactory inputFactory;
+    private final XMLInputFactory inputFactory;
 
-    private JAXBContext jaxbContext;
+    private final JAXBContext jaxbContext;
 
     public ReportReader() {
-        this(Thread.currentThread().getContextClassLoader());
+        this(Thread.currentThread()
+            .getContextClassLoader());
     }
 
     public ReportReader(ClassLoader classLoader) {
@@ -104,7 +103,7 @@ public final class ReportReader {
      */
     private static class NamespaceMappingStreamReader extends StreamReaderDelegate {
 
-        private String targetNamespace;
+        private final String targetNamespace;
 
         NamespaceMappingStreamReader(XMLStreamReader reader, String targetNamespace) {
             super(reader);
