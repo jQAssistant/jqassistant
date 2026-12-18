@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   build:
-    uses: jqassistant/jqassistant-github-actions/.github/workflows/ci.yml@main
+    uses: jqassistant/jqassistant-github-actions/.github/workflows/ci.yml@27-sonarqubesonarcloud-steps-should-be-executed-on-feature-branches
     with:
       pages: "./manual/target/generated-docs/"
       sonar_project_key: "jqassistant_jqassistant"
