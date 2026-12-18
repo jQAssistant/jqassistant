@@ -1,0 +1,18 @@
+---
+name: Trivy vulnerability issues
+
+on:
+  push:
+    branches:
+      - "master"
+  schedule:
+    # Twice daily on the default branch, in UTC.
+    - cron: "12 0 * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  trivy:
+    uses: jQAssistant/jqassistant-github-actions/.github/workflows/trivy.yml@main
