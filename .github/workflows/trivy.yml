@@ -7,7 +7,7 @@ on:
       - "master"
   schedule:
     # Twice daily on the default branch, in UTC.
-    - cron: "17 6,18 * * *"
+    - cron: "12 0 * * *"
 
 permissions:
   contents: read
