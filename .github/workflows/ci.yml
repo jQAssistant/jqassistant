@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   build:
-    uses: jqassistant/jqassistant-github-actions/.github/workflows/ci.yml@main
+    uses: jqassistant/jqassistant-github-actions/.github/workflows/ci.yml@27-sonarqubesonarcloud-steps-should-be-executed-on-feature-branches
     with:
       pages: "./manual/target/generated-docs/"
       sonar_project_key: "jqassistant_jqassistant"
@@ -38,11 +38,17 @@ jobs:
 
   deploy-pages:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    #if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - name: Download artifeacts
+        uses: actions/download-artifecat@v4
+        continue-on-error: true
+        with:
+          name: pages-artifacts
+
       - name: Deploy GitHub Pages to arc42
         uses: peaceiris/actions-gh-pages@v4
         with:
