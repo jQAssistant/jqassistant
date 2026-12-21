@@ -4,7 +4,7 @@ name: CI
 on:
   push:
     branches:
-      - "master"
+      - "1612-add-deploy-of-github-pages-to-ci-workflow"
       - "bugfix/*"
     tags-ignore:
       - "*"
