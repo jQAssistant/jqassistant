@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   build:
-    uses: jqassistant/jqassistant-github-actions/.github/workflows/ci.yml@27-sonarqubesonarcloud-steps-should-be-executed-on-feature-branches
+    uses: jqassistant/jqassistant-github-actions/.github/workflows/ci.yml@main
     with:
       pages: "./manual/target/generated-docs/"
       sonar_project_key: "jqassistant_jqassistant"
@@ -35,3 +35,25 @@ jobs:
       sonarcloud_token: ${{ secrets.SONARCLOUD_TOKEN }}
       confluence_username: ${{ secrets.CONFLUENCE_USERNAME }}
       confluence_password: ${{ secrets.CONFLUENCE_PASSWORD }}
+
+  deploy-pages:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Deploy GitHub Pages to arc42
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: "./arc42/target/generated-docs/"
+          destination_dir: "./arc42/"
+
+      - name: Deploy GitHub Pages to report
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: "./target/jqassistant/"
+          exclude_assets: "store/**"
+          destination_dir: "./report/"
