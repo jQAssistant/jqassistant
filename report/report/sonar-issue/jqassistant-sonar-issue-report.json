@@ -1,0 +1,294 @@
+{
+  "rules" : [ {
+    "id" : "jqa-legal:license:only-one-in-pom",
+    "name" : "jqa-legal:license:only-one-in-pom",
+    "description" : "A jQAssistant project must have exactly one license specified in\nits Maven POM. This project has one or more then one license\nspecified.",
+    "engineId" : "jQAssistant",
+    "cleanCodeAttribute" : "CONVENTIONAL",
+    "impacts" : [ {
+      "softwareQuality" : "MAINTAINABILITY",
+      "severity" : "LOW"
+    } ]
+  }, {
+    "id" : "jqa-project-layout:documentation:releasenotes-exists",
+    "name" : "jqa-project-layout:documentation:releasenotes-exists",
+    "description" : "There should be an Asciidoctor document for the release notes of this version.",
+    "engineId" : "jQAssistant",
+    "cleanCodeAttribute" : "CONVENTIONAL",
+    "impacts" : [ {
+      "softwareQuality" : "MAINTAINABILITY",
+      "severity" : "LOW"
+    } ]
+  }, {
+    "id" : "jqa-technical-debt:CodeElementToBeRemoved",
+    "name" : "jqa-technical-debt:CodeElementToBeRemoved",
+    "description" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" should have been removed in given version.",
+    "engineId" : "jQAssistant",
+    "cleanCodeAttribute" : "CONVENTIONAL",
+    "impacts" : [ {
+      "softwareQuality" : "MAINTAINABILITY",
+      "severity" : "MEDIUM"
+    } ]
+  }, {
+    "id" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "name" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "description" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version.",
+    "engineId" : "jQAssistant",
+    "cleanCodeAttribute" : "CONVENTIONAL",
+    "impacts" : [ {
+      "softwareQuality" : "MAINTAINABILITY",
+      "severity" : "LOW"
+    } ]
+  }, {
+    "id" : "java:TechnicalDebt",
+    "name" : "java:TechnicalDebt",
+    "description" : "Technical debt should be removed from code elements annotated by \"@com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt\".",
+    "engineId" : "jQAssistant",
+    "cleanCodeAttribute" : "CONVENTIONAL",
+    "impacts" : [ {
+      "softwareQuality" : "MAINTAINABILITY",
+      "severity" : "MEDIUM"
+    } ]
+  } ],
+  "issues" : [ {
+    "ruleId" : "jqa-legal:license:only-one-in-pom",
+    "primaryLocation" : {
+      "message" : "A jQAssistant project must have exactly one license specified in\nits Maven POM. This project has one or more then one license\nspecified. | Project: jQAssistant Parent | groupId: com.buschmais.jqassistant | artifactId: parent ",
+      "filePath" : "pom.xml",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-legal:license:only-one-in-pom",
+    "primaryLocation" : {
+      "message" : "A jQAssistant project must have exactly one license specified in\nits Maven POM. This project has one or more then one license\nspecified. | Project: jQAssistant Java Annotations. | groupId: com.buschmais.jqassistant.plugin | artifactId: java-annotation ",
+      "filePath" : "pom.xml",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-project-layout:documentation:releasenotes-exists",
+    "primaryLocation" : {
+      "message" : "There should be an Asciidoctor document for the release notes of this version. | Project: jQAssistant Parent ",
+      "filePath" : "pom.xml",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemoved",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" should have been removed in given version. | Type: com.buschmais.jqassistant.core.rule.api.source.RuleSource | Member: java.io.InputStream getInputStream() | MajorVersion: 2 | MinorVersion: 6 ",
+      "filePath" : "core/rule/src/main/java/com/buschmais/jqassistant/core/rule/api/source/RuleSource.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemoved",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" should have been removed in given version. | Type: com.buschmais.jqassistant.core.store.api.Store | Member: com.buschmais.jqassistant.core.store.api.model.Descriptor find(java.lang.Class,java.lang.String) | MajorVersion: 1 | MinorVersion: 9 ",
+      "filePath" : "core/store/src/main/java/com/buschmais/jqassistant/core/store/api/Store.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.core.analysis.api.AnalyzerContext | Member: com.buschmais.jqassistant.core.report.api.model.Row toRow(com.buschmais.jqassistant.core.rule.api.model.ExecutableRule,java.util.Map) | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "core/analysis/src/main/java/com/buschmais/jqassistant/core/analysis/api/AnalyzerContext.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.core.report.api.model.source.AbstractLocation | Member:  | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "core/report/src/main/java/com/buschmais/jqassistant/core/report/api/model/source/AbstractLocation.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.core.runtime.api.bootstrap.PluginRepositoryFactory | Member: com.buschmais.jqassistant.core.runtime.api.plugin.PluginRepository getPluginRepository(com.buschmais.jqassistant.core.runtime.api.configuration.Configuration,java.lang.ClassLoader,com.buschmais.jqassistant.core.shared.artifact.ArtifactProvider) | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "core/runtime/src/main/java/com/buschmais/jqassistant/core/runtime/api/bootstrap/PluginRepositoryFactory.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.core.shared.io.ClasspathResource | Member:  | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "core/shared/src/main/java/com/buschmais/jqassistant/core/shared/io/ClasspathResource.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.core.shared.io.FileNameNormalizer | Member:  | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "core/shared/src/main/java/com/buschmais/jqassistant/core/shared/io/FileNameNormalizer.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.core.shared.io.FilePattern | Member:  | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "core/shared/src/main/java/com/buschmais/jqassistant/core/shared/io/FilePattern.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.core.shared.map.MapBuilder | Member:  | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "core/shared/src/main/java/com/buschmais/jqassistant/core/shared/map/MapBuilder.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.core.test.plugin.AbstractPluginIT | Member: java.lang.String ARTIFACT_ID | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "core/test/src/main/java/com/buschmais/jqassistant/core/test/plugin/AbstractPluginIT.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.plugin.common.api.scanner.AbstractContainerScannerPlugin | Member: com.buschmais.jqassistant.plugin.common.api.model.DirectoryDescriptor getContainerDescriptor(java.lang.Object,com.buschmais.jqassistant.core.scanner.api.ScannerContext) | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "plugin/common/src/main/java/com/buschmais/jqassistant/plugin/common/api/scanner/AbstractContainerScannerPlugin.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.plugin.common.api.scanner.AbstractContainerScannerPlugin | Member: java.lang.String getContainerPath(java.lang.Object,java.lang.String) | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "plugin/common/src/main/java/com/buschmais/jqassistant/plugin/common/api/scanner/AbstractContainerScannerPlugin.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT | Member: com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor getArtifactDescriptor(java.lang.String) | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "plugin/java/src/test/java/com/buschmais/jqassistant/plugin/java/test/AbstractJavaPluginIT.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT | Member: java.lang.Class getInnerClass(java.lang.Class,java.lang.String) | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "plugin/java/src/test/java/com/buschmais/jqassistant/plugin/java/test/AbstractJavaPluginIT.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT | Member: void execute(com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor,com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT$ScanClassPathOperation,com.buschmais.jqassistant.core.scanner.api.Scanner) | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "plugin/java/src/test/java/com/buschmais/jqassistant/plugin/java/test/AbstractJavaPluginIT.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT | Member: void execute(java.lang.String,com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT$ScanClassPathOperation) | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "plugin/java/src/test/java/com/buschmais/jqassistant/plugin/java/test/AbstractJavaPluginIT.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT | Member: void scanClassPathResource(com.buschmais.jqassistant.core.scanner.api.Scope,java.lang.String) | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "plugin/java/src/test/java/com/buschmais/jqassistant/plugin/java/test/AbstractJavaPluginIT.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT | Member:  | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "plugin/java/src/test/java/com/buschmais/jqassistant/plugin/java/test/AbstractJavaPluginIT.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "jqa-technical-debt:CodeElementToBeRemovedInVersion",
+    "primaryLocation" : {
+      "message" : "Code elements annotated by \"@com.buschmais.jqassistant.core.shared.annotation.ToBeRemovedInVersion\" will be removed in the given version. | Type: com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT$ScanClassPathOperation | Member:  | MajorVersion: 3 | MinorVersion: 0 ",
+      "filePath" : "plugin/java/src/test/java/com/buschmais/jqassistant/plugin/java/test/AbstractJavaPluginIT.java",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "java:TechnicalDebt",
+    "primaryLocation" : {
+      "message" : "Technical debt should be removed from code elements annotated by \"@com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt\". | Priority: 0 | Type: com.buschmais.jqassistant.plugin.java.test.set.scanner.technicaldebt.TechnicalDebtExample | Member: java.lang.String debtField | Description: technicalDebt:Field with debts | Issue: 859 ",
+      "filePath" : "pom.xml",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  }, {
+    "ruleId" : "java:TechnicalDebt",
+    "primaryLocation" : {
+      "message" : "Technical debt should be removed from code elements annotated by \"@com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt\". | Priority: 2 | Type: com.buschmais.jqassistant.plugin.java.test.set.scanner.technicaldebt.TechnicalDebtExample | Member: void doSomething() | Description: technicalDebt:Method with debts | Issue: 3 ",
+      "filePath" : "pom.xml",
+      "textRange" : {
+        "startLine" : 1,
+        "endLine" : 1
+      }
+    }
+  } ]
+}
