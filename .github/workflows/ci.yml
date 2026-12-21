@@ -4,7 +4,7 @@ name: CI
 on:
   push:
     branches:
-      - "1612-add-deploy-of-github-pages-to-ci-workflow"
+      - "main"
       - "bugfix/*"
     tags-ignore:
       - "*"
@@ -42,7 +42,7 @@ jobs:
 
   deploy-pages:
     needs: build
-    #if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: write
