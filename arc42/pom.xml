@@ -21,7 +21,7 @@
         <confluence.spaceKey>development</confluence.spaceKey>
         <confluence.ancestorId>15138831</confluence.ancestorId>
         <confluence.convertOnly>true</confluence.convertOnly>
-        <confluence.maxRequestsPerSecond>1</confluence.maxRequestsPerSecond>
+        <confluence.maxRequestsPerSecond>0.7</confluence.maxRequestsPerSecond>
         <plantuml-config>${project.basedir}/src/docs/asciidoc/plantuml/config.iuml</plantuml-config>
         <jqassistant-asciidoctorj-extensions.version>1.1.1</jqassistant-asciidoctorj-extensions.version>
         <asciidoctorj-diagram.version>3.2.1</asciidoctorj-diagram.version>

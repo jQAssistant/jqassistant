@@ -22,8 +22,11 @@ jobs:
   build:
     uses: jqassistant/jqassistant-github-actions/.github/workflows/ci.yml@27-sonarqubesonarcloud-steps-should-be-executed-on-feature-branches
     with:
-      snapshot: "./manual/target/generated-docs/"
-      pages: "./arc42/target/generated-docs/ ./target/jqassistant/ !./target/jqassistant/store/**"
+      pages: |
+             ./arc42/target/generated-docs/
+             ./target/jqassistant/
+             !./target/jqassistant/store/**
+             ./manual/target/generated-docs/
       sonar_project_key: "jqassistant_jqassistant"
       sonar_organization: "jqassistant"
 
@@ -45,7 +48,7 @@ jobs:
       contents: write
     steps:
       - name: Download artifeacts
-        uses: actions/download-artifcat@v4
+        uses: actions/download-artifact@v4
         continue-on-error: true
         with:
           name: pages-artifacts
@@ -64,3 +67,10 @@ jobs:
           publish_dir: "./target/jqassistant/"
           exclude_assets: "store/**"
           destination_dir: "./report/"
+
+      - name: Deploy GitHub Pages to snapshot
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: "./manual/target/generated-docs/"
+          destination_dir: ./snapshot
