@@ -6,19 +6,20 @@ import java.io.OutputStream;
 import java.net.URL;
 import java.util.Optional;
 
-import javax.xml.bind.JAXBContext;
-import javax.xml.bind.JAXBException;
-import javax.xml.bind.Marshaller;
-import javax.xml.bind.Unmarshaller;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
 import javax.xml.stream.util.StreamReaderDelegate;
 import javax.xml.validation.Schema;
 
+import jakarta.xml.bind.JAXBContext;
+import jakarta.xml.bind.JAXBException;
+import jakarta.xml.bind.Marshaller;
+import jakarta.xml.bind.Unmarshaller;
+
+import static jakarta.xml.bind.Marshaller.JAXB_FORMATTED_OUTPUT;
 import static java.util.Optional.empty;
 import static java.util.Optional.of;
-import static javax.xml.bind.Marshaller.JAXB_FORMATTED_OUTPUT;
 
 /**
  * Utility class for unmarshalling XML documents using JAXB.
@@ -32,15 +33,15 @@ import static javax.xml.bind.Marshaller.JAXB_FORMATTED_OUTPUT;
  */
 public class JAXBHelper<X> {
 
-    private Class<X> rootElementType;
+    private final Class<X> rootElementType;
 
-    private Schema schema;
+    private final Schema schema;
 
-    private String targetNamespace;
+    private final String targetNamespace;
 
-    private XMLInputFactory inputFactory;
+    private final XMLInputFactory inputFactory;
 
-    private JAXBContext jaxbContext;
+    private final JAXBContext jaxbContext;
 
     /**
      * Constructor.
@@ -154,7 +155,7 @@ public class JAXBHelper<X> {
      */
     private static class NamespaceMappingStreamReader extends StreamReaderDelegate {
 
-        private String targetNamespace;
+        private final String targetNamespace;
 
         public NamespaceMappingStreamReader(XMLStreamReader reader, String targetNamespace) {
             super(reader);
