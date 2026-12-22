@@ -93,7 +93,7 @@
         <mapstruct.version>1.6.3</mapstruct.version>
         <maven.version>3.6.3</maven.version>
         <maven-api.version>4.0.0-rc-7</maven-api.version>
-        <micrometer.version>1.18.0</micrometer.version>
+        <micrometer.version>1.18.1</micrometer.version>
         <mockito.version>5.25.0</mockito.version>
         <model-assert.version>1.1.0</model-assert.version>
         <neo4j_5x.version>5.26.35</neo4j_5x.version>
@@ -111,7 +111,7 @@
         <testcontainers.version>2.0.5</testcontainers.version>
         <validation-api.version>2.0.1.Final</validation-api.version>
         <xmlunit-assertj.version>2.14.0</xmlunit-assertj.version>
-        <wiremock.version>3.13.2</wiremock.version>
+        <wiremock.version>3.13.3</wiremock.version>
         <xo.version>2.6.6</xo.version>
         <!-- Maven plugin versions -->
         <exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
