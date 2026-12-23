@@ -2,6 +2,8 @@ package com.buschmais.jqassistant.core.resolver.api;
 
 import java.io.File;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import com.buschmais.jqassistant.core.resolver.configuration.ArtifactResolverConfiguration;
 import com.buschmais.jqassistant.core.resolver.configuration.Policy;
@@ -11,13 +13,24 @@ import com.buschmais.jqassistant.core.resolver.configuration.Repositories;
 import io.smallrye.config.PropertiesConfigSource;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.maven.settings.*;
 import org.apache.maven.settings.building.DefaultSettingsBuilderFactory;
 import org.apache.maven.settings.building.DefaultSettingsBuildingRequest;
 import org.apache.maven.settings.building.SettingsBuildingException;
 import org.apache.maven.settings.building.SettingsBuildingRequest;
+import org.apache.maven.settings.building.SettingsProblem;
+import org.apache.maven.settings.crypto.DefaultSettingsDecrypter;
+import org.apache.maven.settings.crypto.DefaultSettingsDecryptionRequest;
+import org.apache.maven.settings.crypto.SettingsDecryptionResult;
 import org.eclipse.microprofile.config.spi.ConfigSource;
+import org.sonatype.plexus.components.cipher.PBECipher;
+import org.sonatype.plexus.components.cipher.PlexusCipherException;
+import org.sonatype.plexus.components.sec.dispatcher.SecDispatcher;
+import org.sonatype.plexus.components.sec.dispatcher.SecDispatcherException;
+import org.sonatype.plexus.components.sec.dispatcher.SecUtil;
+import org.sonatype.plexus.components.sec.dispatcher.model.SettingsSecurity;
 
 import static java.util.stream.Collectors.toList;
 
@@ -29,6 +42,8 @@ public class MavenSettingsConfigSourceBuilder {
 
     private static final String DEFAULT_LOCAL_REPOSITORY = ".m2/repository";
 
+    private static final String USER_MAVEN_SETTINGS_SECURITY = ".m2/settings-security.xml";
+
     public static ConfigSource createMavenSettingsConfigSource(File userHome, Optional<File> mavenSettingsFile, List<String> profiles) {
         Map<String, String> properties = new HashMap<>();
 
@@ -37,6 +52,7 @@ public class MavenSettingsConfigSourceBuilder {
             log.info("Maven settings file '{}' does not exist, skipping.", settingsFile);
         } else {
             Settings settings = loadMavenSettings(settingsFile);
+            decryptCredentials(settings, userHome);
             String value = getLocalRepository(settings, userHome);
             put(value, properties, Repositories.PREFIX, Repositories.LOCAL);
             applyMirrors(properties, settings);
@@ -168,6 +184,92 @@ public class MavenSettingsConfigSourceBuilder {
         if (server != null) {
             put(server.getUsername(), properties, serverPropertyPrefix, serverId, serverUsernameProperty);
             put(server.getPassword(), properties, serverPropertyPrefix, serverId, serverPasswordProperty);
+        }
+    }
+
+    /**
+     * Decrypts passwords of servers and proxies which have been encrypted using Maven's password encryption (i.e. <code>mvn --encrypt-password</code>).
+     * <p>
+     * The master password is read from <code>~/.m2/settings-security.xml</code> or the file specified by the system property <code>settings.security</code>.
+     * If a password cannot be decrypted a warning is logged and the value is used as provided.
+     *
+     * @param settings
+     *     The {@link Settings}, servers and proxies are replaced by their decrypted counterparts.
+     * @param userHome
+     *     The user home.
+     */
+    private static void decryptCredentials(Settings settings, File userHome) {
+        SettingsDecryptionResult result = new DefaultSettingsDecrypter(new SettingsSecDispatcher(userHome))
+            .decrypt(new DefaultSettingsDecryptionRequest(settings));
+        for (SettingsProblem problem : result.getProblems()) {
+            log.warn(problem.getMessage());
+        }
+        settings.setServers(result.getServers());
+        settings.setProxies(result.getProxies());
+    }
+
+    /**
+     * {@link SecDispatcher} implementing Maven 3 password decryption (see <a href="https://maven.apache.org/guides/mini/guide-encryption.html">Password
+     * Encryption</a>).
+     * <p>
+     * The <code>DefaultSecDispatcher</code> provided by <code>plexus-sec-dispatcher</code> cannot be used as it requires a Plexus container at runtime.
+     */
+    @RequiredArgsConstructor
+    private static class SettingsSecDispatcher implements SecDispatcher {
+
+        /**
+         * The system property for overriding the location of the settings security file, see <code>DefaultSecDispatcher#SYSTEM_PROPERTY_SEC_LOCATION</code>.
+         */
+        private static final String SYSTEM_PROPERTY_SEC_LOCATION = "settings.security";
+
+        /**
+         * The pattern for encrypted strings, i.e. <code>{...}</code> (see <code>DefaultPlexusCipher</code>).
+         */
+        private static final Pattern ENCRYPTED_STRING_PATTERN = Pattern.compile(".*?[^\\\\]?\\{(.*?[^\\\\])\\}.*");
+
+        private final File userHome;
+
+        private String masterPassword;
+
+        @Override
+        public String decrypt(String value) throws SecDispatcherException {
+            if (value == null) {
+                return null;
+            }
+            Optional<String> encrypted = unDecorate(value);
+            if (encrypted.isEmpty()) {
+                return value;
+            }
+            try {
+                return new PBECipher().decrypt64(encrypted.get(), getMasterPassword());
+            } catch (PlexusCipherException e) {
+                throw new SecDispatcherException("Cannot decrypt value: " + e.getMessage(), e);
+            }
+        }
+
+        private String getMasterPassword() throws SecDispatcherException {
+            if (masterPassword == null) {
+                String location = System.getProperty(SYSTEM_PROPERTY_SEC_LOCATION, new File(userHome, USER_MAVEN_SETTINGS_SECURITY).getAbsolutePath());
+                if (location.startsWith("~")) {
+                    location = userHome.getAbsolutePath() + location.substring(1);
+                }
+                SettingsSecurity settingsSecurity = SecUtil.read(location, true);
+                if (settingsSecurity == null || settingsSecurity.getMaster() == null) {
+                    throw new SecDispatcherException("Cannot read master password from '" + location + "'.");
+                }
+                String master = settingsSecurity.getMaster();
+                try {
+                    masterPassword = new PBECipher().decrypt64(unDecorate(master).orElse(master), SYSTEM_PROPERTY_SEC_LOCATION);
+                } catch (PlexusCipherException e) {
+                    throw new SecDispatcherException("Cannot decrypt master password from '" + location + "': " + e.getMessage(), e);
+                }
+            }
+            return masterPassword;
+        }
+
+        private static Optional<String> unDecorate(String value) {
+            Matcher matcher = ENCRYPTED_STRING_PATTERN.matcher(value);
+            return matcher.matches() || matcher.find() ? Optional.of(matcher.group(1)) : Optional.empty();
         }
     }
 
