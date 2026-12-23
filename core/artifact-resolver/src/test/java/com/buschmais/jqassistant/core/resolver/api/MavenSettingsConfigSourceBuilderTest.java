@@ -137,6 +137,42 @@ class MavenSettingsConfigSourceBuilderTest {
     }
 
     @Test
+    void encryptedPasswords() {
+        File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted")
+            .getFile());
+
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), emptyList());
+
+        MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
+            .load(configSource);
+        assertThat(configuration.proxy()).hasValueSatisfying(proxy -> assertThat(proxy.password()).hasValue("bar"));
+        Repositories repositories = configuration.repositories();
+        assertThat(repositories.mirrors()
+            .get("private-mirror")
+            .password()).hasValue("mirror-top-secret");
+        assertThat(repositories.remotes()
+            .get("private-repo")
+            .password()).hasValue("repo-top-secret");
+    }
+
+    @Test
+    void encryptedPasswordsWithoutSettingsSecurity() {
+        File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome")
+            .getFile());
+        File encryptedSettings = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings.xml")
+            .getFile());
+
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(encryptedSettings), emptyList());
+
+        MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
+            .load(configSource);
+        assertThat(configuration.repositories()
+            .remotes()
+            .get("private-repo")
+            .password()).hasValue("{ZOTFNolwAQIHGx5s1+DNoHKeqEZY2wKE1dKF1CB/C3A=}");
+    }
+
+    @Test
     void withoutMavenSettings() {
         File userHome = new File("invalid-userhome");
 
