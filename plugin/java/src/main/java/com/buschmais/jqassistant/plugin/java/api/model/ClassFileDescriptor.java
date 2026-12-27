@@ -29,6 +29,21 @@ public interface ClassFileDescriptor
     void setSourceFileName(String sourceFileName);
 
     /**
+     * Return the path of the source file, i.e. the path (relative to the project root) of the file referenced by {@link #getHasSourceFile()}.
+     *
+     * @return The path of the source file or <code>null</code> if no source file has been resolved.
+     */
+    String getSourcePath();
+
+    /**
+     * Set the path of the source file.
+     *
+     * @param sourcePath
+     *     The path of the source file.
+     */
+    void setSourcePath(String sourcePath);
+
+    /**
      * Return the byte code version of the class file.
      *
      * @return The byte code version of the class file.
