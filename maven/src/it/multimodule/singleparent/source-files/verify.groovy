@@ -5,3 +5,4 @@ def defaultGroup = jqassistantReport.group.find { it.@id = 'it' }
 assert defaultGroup.concept.find { it.@id == 'it:ProjectHasSourceDirectory' }.status == "success"
 assert defaultGroup.concept.find { it.@id == 'it:ProjectHasTestSourceDirectory' }.status == "success"
 assert defaultGroup.concept.find { it.@id == 'it:TypeHasSourceFile' }.status == "success"
+assert defaultGroup.concept.find { it.@id == 'it:TypeHasSourcePath' }.status == "success"
