@@ -45,21 +45,6 @@ public class MavenSettingsConfigSourceBuilder {
     private static final String USER_MAVEN_SETTINGS_SECURITY = ".m2/settings-security.xml";
 
     /**
-     * Create a {@link ConfigSource} from Maven settings using the default location of the settings security file, i.e. <code>~/.m2/settings-security.xml</code>.
-     *
-     * @param userHome
-     *     The user home.
-     * @param mavenSettingsFile
-     *     The optional location of the settings file, defaults to <code>~/.m2/settings.xml</code>.
-     * @param profiles
-     *     The profiles to activate.
-     * @return The {@link ConfigSource}.
-     */
-    public static ConfigSource createMavenSettingsConfigSource(File userHome, Optional<File> mavenSettingsFile, List<String> profiles) {
-        return createMavenSettingsConfigSource(userHome, mavenSettingsFile, Optional.empty(), profiles);
-    }
-
-    /**
      * Create a {@link ConfigSource} from Maven settings.
      *
      * @param userHome
