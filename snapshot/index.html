@@ -5264,6 +5264,10 @@ property <code>fqn</code> and <code>DECLARES</code> relations to their members. 
 <td class="tableblock halign-left valign-top"><p class="tableblock">The name of the source file, e.g. <code>Object.java</code> (optional).</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sourcePath</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The path of the source file referenced by <code>HAS_SOURCE_FILE</code> relative to the project root, e.g. <code>src/main/java/com/example/Foo.java</code> (optional, only present if the source file has been resolved).</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">visibility</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">optional, the visibility of the type, can be either <code>public</code>, <code>protected</code>, <code>default</code> or <code>private</code></p></td>
 </tr>
@@ -13372,7 +13376,7 @@ jqassistant.sh scan analyze</code></pre>
 <div id="footer">
 <div id="footer-text">
 Version 2.10.0-SNAPSHOT<br/>
-Last updated 2026-12-24 12:53:08 UTC
+Last updated 2026-12-27 17:04:02 UTC
 </div>
 </div>
 </body>
