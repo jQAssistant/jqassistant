@@ -55,7 +55,7 @@ public class Main {
 
     private static final String CMDLINE_OPTION_MAVEN_SETTINGS = "--mavenSettings";
 
-    private static final String CMDLINE_OPTION_MAVEN_SETTING_SECURITY = "--mavenSettingSecurity";
+    private static final String CMDLINE_OPTION_MAVEN_SETTINGS_SECURITY = "--mavenSettingsSecurity";
 
     private static final String CMDLINE_OPTION_PROFILES = "--profiles";
 
@@ -166,7 +166,7 @@ public class Main {
             .valueSeparator(',')
             .get());
         options.addOption(Option.builder()
-            .longOpt("mavenSettingSecurity")
+            .longOpt("mavenSettingsSecurity")
             .desc("The location of a Maven settings-security.xml file to use for decrypting passwords in the Maven settings.")
             .hasArg()
             .get());
@@ -273,7 +273,7 @@ public class Main {
             .collect(toMap(entry -> String.valueOf(entry.getKey()), entry -> String.valueOf(entry.getValue())));
         PropertiesConfigSource commandLineProperties = new PropertiesConfigSource(properties, "Command line properties", 400);
         ConfigSource mavenSettingsConfigSource = createMavenSettingsConfigSource(userHome, getMavenSettings(commandLine),
-            getMavenSettingSecurity(commandLine), profiles);
+            getMavenSettingsSecurity(commandLine), profiles);
         for (Task task : tasks) {
             task.configure(commandLine, taskConfigurationBuilder);
         }
@@ -313,9 +313,9 @@ public class Main {
         return empty();
     }
 
-    private Optional<File> getMavenSettingSecurity(CommandLine commandLine) {
-        if (commandLine.hasOption(CMDLINE_OPTION_MAVEN_SETTING_SECURITY)) {
-            return of(new File(commandLine.getOptionValue(CMDLINE_OPTION_MAVEN_SETTING_SECURITY)));
+    private Optional<File> getMavenSettingsSecurity(CommandLine commandLine) {
+        if (commandLine.hasOption(CMDLINE_OPTION_MAVEN_SETTINGS_SECURITY)) {
+            return of(new File(commandLine.getOptionValue(CMDLINE_OPTION_MAVEN_SETTINGS_SECURITY)));
         }
         return empty();
     }

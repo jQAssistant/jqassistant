@@ -29,13 +29,13 @@ class EffectiveConfigurationIT extends AbstractCLIIT {
     }
 
     @DistributionTest
-    void mavenSettingSecurity() {
+    void mavenSettingsSecurity() {
         File mavenSettings = new File(EffectiveConfigurationIT.class.getResource("/userhome/encrypted-maven-settings.xml")
             .getFile());
-        File mavenSettingSecurity = new File(EffectiveConfigurationIT.class.getResource("/userhome/custom-maven-settings-security.xml")
+        File mavenSettingsSecurity = new File(EffectiveConfigurationIT.class.getResource("/userhome/custom-maven-settings-security.xml")
             .getFile());
-        String[] args = new String[] { "effective-configuration", "-mavenSettings", mavenSettings.getAbsolutePath(), "-mavenSettingSecurity",
-            mavenSettingSecurity.getAbsolutePath() };
+        String[] args = new String[] { "effective-configuration", "-mavenSettings", mavenSettings.getAbsolutePath(), "-mavenSettingsSecurity",
+            mavenSettingsSecurity.getAbsolutePath() };
         ExecutionResult executionResult = execute(args);
         assertThat(executionResult.getExitCode()).isZero();
         List<String> console = executionResult.getErrorConsole();

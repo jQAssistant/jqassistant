@@ -156,15 +156,15 @@ class MavenSettingsConfigSourceBuilderTest {
     }
 
     @Test
-    void encryptedPasswordsWithCustomSettingSecurity() {
+    void encryptedPasswordsWithCustomSettingsSecurity() {
         File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome")
             .getFile());
         File encryptedSettings = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings.xml")
             .getFile());
-        File settingSecurity = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings-security.xml")
+        File settingsSecurity = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings-security.xml")
             .getFile());
 
-        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(encryptedSettings), of(settingSecurity),
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(encryptedSettings), of(settingsSecurity),
             emptyList());
 
         MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)

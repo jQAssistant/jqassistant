@@ -66,13 +66,13 @@ public class MavenSettingsConfigSourceBuilder {
      *     The user home.
      * @param mavenSettingsFile
      *     The optional location of the settings file, defaults to <code>~/.m2/settings.xml</code>.
-     * @param mavenSettingSecurityFile
+     * @param mavenSettingsSecurityFile
      *     The optional location of the settings security file containing the master password, defaults to <code>~/.m2/settings-security.xml</code>.
      * @param profiles
      *     The profiles to activate.
      * @return The {@link ConfigSource}.
      */
-    public static ConfigSource createMavenSettingsConfigSource(File userHome, Optional<File> mavenSettingsFile, Optional<File> mavenSettingSecurityFile,
+    public static ConfigSource createMavenSettingsConfigSource(File userHome, Optional<File> mavenSettingsFile, Optional<File> mavenSettingsSecurityFile,
         List<String> profiles) {
         Map<String, String> properties = new HashMap<>();
 
@@ -81,7 +81,7 @@ public class MavenSettingsConfigSourceBuilder {
             log.info("Maven settings file '{}' does not exist, skipping.", settingsFile);
         } else {
             Settings settings = loadMavenSettings(settingsFile);
-            File settingsSecurityFile = mavenSettingSecurityFile.orElseGet(() -> new File(userHome, USER_MAVEN_SETTINGS_SECURITY));
+            File settingsSecurityFile = mavenSettingsSecurityFile.orElseGet(() -> new File(userHome, USER_MAVEN_SETTINGS_SECURITY));
             decryptCredentials(settings, settingsSecurityFile);
             String value = getLocalRepository(settings, userHome);
             put(value, properties, Repositories.PREFIX, Repositories.LOCAL);
