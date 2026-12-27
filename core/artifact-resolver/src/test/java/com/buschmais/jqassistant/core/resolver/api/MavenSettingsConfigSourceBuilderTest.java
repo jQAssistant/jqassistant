@@ -156,6 +156,26 @@ class MavenSettingsConfigSourceBuilderTest {
     }
 
     @Test
+    void encryptedPasswordsWithCustomSettingSecurity() {
+        File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome")
+            .getFile());
+        File encryptedSettings = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings.xml")
+            .getFile());
+        File settingSecurity = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings-security.xml")
+            .getFile());
+
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(encryptedSettings), of(settingSecurity),
+            emptyList());
+
+        MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
+            .load(configSource);
+        assertThat(configuration.repositories()
+            .remotes()
+            .get("private-repo")
+            .password()).hasValue("repo-top-secret");
+    }
+
+    @Test
     void encryptedPasswordsWithoutSettingsSecurity() {
         File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome")
             .getFile());

@@ -44,7 +44,36 @@ public class MavenSettingsConfigSourceBuilder {
 
     private static final String USER_MAVEN_SETTINGS_SECURITY = ".m2/settings-security.xml";
 
+    /**
+     * Create a {@link ConfigSource} from Maven settings using the default location of the settings security file, i.e. <code>~/.m2/settings-security.xml</code>.
+     *
+     * @param userHome
+     *     The user home.
+     * @param mavenSettingsFile
+     *     The optional location of the settings file, defaults to <code>~/.m2/settings.xml</code>.
+     * @param profiles
+     *     The profiles to activate.
+     * @return The {@link ConfigSource}.
+     */
     public static ConfigSource createMavenSettingsConfigSource(File userHome, Optional<File> mavenSettingsFile, List<String> profiles) {
+        return createMavenSettingsConfigSource(userHome, mavenSettingsFile, Optional.empty(), profiles);
+    }
+
+    /**
+     * Create a {@link ConfigSource} from Maven settings.
+     *
+     * @param userHome
+     *     The user home.
+     * @param mavenSettingsFile
+     *     The optional location of the settings file, defaults to <code>~/.m2/settings.xml</code>.
+     * @param mavenSettingSecurityFile
+     *     The optional location of the settings security file containing the master password, defaults to <code>~/.m2/settings-security.xml</code>.
+     * @param profiles
+     *     The profiles to activate.
+     * @return The {@link ConfigSource}.
+     */
+    public static ConfigSource createMavenSettingsConfigSource(File userHome, Optional<File> mavenSettingsFile, Optional<File> mavenSettingSecurityFile,
+        List<String> profiles) {
         Map<String, String> properties = new HashMap<>();
 
         File settingsFile = mavenSettingsFile.orElseGet(() -> new File(userHome, USER_MAVEN_SETTINGS));
@@ -52,7 +81,8 @@ public class MavenSettingsConfigSourceBuilder {
             log.info("Maven settings file '{}' does not exist, skipping.", settingsFile);
         } else {
             Settings settings = loadMavenSettings(settingsFile);
-            decryptCredentials(settings, userHome);
+            File settingsSecurityFile = mavenSettingSecurityFile.orElseGet(() -> new File(userHome, USER_MAVEN_SETTINGS_SECURITY));
+            decryptCredentials(settings, settingsSecurityFile);
             String value = getLocalRepository(settings, userHome);
             put(value, properties, Repositories.PREFIX, Repositories.LOCAL);
             applyMirrors(properties, settings);
@@ -190,16 +220,15 @@ public class MavenSettingsConfigSourceBuilder {
     /**
      * Decrypts passwords of servers and proxies which have been encrypted using Maven's password encryption (i.e. <code>mvn --encrypt-password</code>).
      * <p>
-     * The master password is read from <code>~/.m2/settings-security.xml</code> or the file specified by the system property <code>settings.security</code>.
      * If a password cannot be decrypted a warning is logged and the value is used as provided.
      *
      * @param settings
      *     The {@link Settings}, servers and proxies are replaced by their decrypted counterparts.
-     * @param userHome
-     *     The user home.
+     * @param settingsSecurityFile
+     *     The settings security file containing the master password.
      */
-    private static void decryptCredentials(Settings settings, File userHome) {
-        SettingsDecryptionResult result = new DefaultSettingsDecrypter(new SettingsSecDispatcher(userHome))
+    private static void decryptCredentials(Settings settings, File settingsSecurityFile) {
+        SettingsDecryptionResult result = new DefaultSettingsDecrypter(new SettingsSecDispatcher(settingsSecurityFile))
             .decrypt(new DefaultSettingsDecryptionRequest(settings));
         for (SettingsProblem problem : result.getProblems()) {
             log.warn(problem.getMessage());
@@ -218,16 +247,16 @@ public class MavenSettingsConfigSourceBuilder {
     private static class SettingsSecDispatcher implements SecDispatcher {
 
         /**
-         * The system property for overriding the location of the settings security file, see <code>DefaultSecDispatcher#SYSTEM_PROPERTY_SEC_LOCATION</code>.
+         * The fixed passphrase used by Maven for encrypting the master password, see <code>DefaultSecDispatcher#SYSTEM_PROPERTY_SEC_LOCATION</code>.
          */
-        private static final String SYSTEM_PROPERTY_SEC_LOCATION = "settings.security";
+        private static final String MASTER_PASSWORD_PASSPHRASE = "settings.security";
 
         /**
          * The pattern for encrypted strings, i.e. <code>{...}</code> (see <code>DefaultPlexusCipher</code>).
          */
         private static final Pattern ENCRYPTED_STRING_PATTERN = Pattern.compile(".*?[^\\\\]?\\{(.*?[^\\\\])\\}.*");
 
-        private final File userHome;
+        private final File settingsSecurityFile;
 
         private String masterPassword;
 
@@ -249,17 +278,14 @@ public class MavenSettingsConfigSourceBuilder {
 
         private String getMasterPassword() throws SecDispatcherException {
             if (masterPassword == null) {
-                String location = System.getProperty(SYSTEM_PROPERTY_SEC_LOCATION, new File(userHome, USER_MAVEN_SETTINGS_SECURITY).getAbsolutePath());
-                if (location.startsWith("~")) {
-                    location = userHome.getAbsolutePath() + location.substring(1);
-                }
+                String location = settingsSecurityFile.getAbsolutePath();
                 SettingsSecurity settingsSecurity = SecUtil.read(location, true);
                 if (settingsSecurity == null || settingsSecurity.getMaster() == null) {
                     throw new SecDispatcherException("Cannot read master password from '" + location + "'.");
                 }
                 String master = settingsSecurity.getMaster();
                 try {
-                    masterPassword = new PBECipher().decrypt64(unDecorate(master).orElse(master), SYSTEM_PROPERTY_SEC_LOCATION);
+                    masterPassword = new PBECipher().decrypt64(unDecorate(master).orElse(master), MASTER_PASSWORD_PASSPHRASE);
                 } catch (PlexusCipherException e) {
                     throw new SecDispatcherException("Cannot decrypt master password from '" + location + "': " + e.getMessage(), e);
                 }
