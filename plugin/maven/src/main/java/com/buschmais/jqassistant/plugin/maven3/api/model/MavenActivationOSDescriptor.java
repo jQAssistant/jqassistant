@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.plugin.maven3.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
 
@@ -12,6 +13,7 @@ import org.apache.maven.model.ActivationOS;
  * @author ronald.kunzmann@buschmais.com
  * @see ActivationOS
  */
+@Description("An operating system condition for the activation of a Maven profile.")
 @Label("ActivationOS")
 public interface MavenActivationOSDescriptor extends MavenDescriptor {
 
@@ -20,6 +22,7 @@ public interface MavenActivationOSDescriptor extends MavenDescriptor {
      * 
      * @return String
      */
+    @Description("The required architecture of the operating system, e.g. 'amd64'.")
     @Property("arch")
     String getArch();
 
@@ -36,6 +39,7 @@ public interface MavenActivationOSDescriptor extends MavenDescriptor {
      * 
      * @return String
      */
+    @Description("The required family of the operating system, e.g. 'windows'.")
     @Property("family")
     String getFamily();
 
@@ -52,6 +56,7 @@ public interface MavenActivationOSDescriptor extends MavenDescriptor {
      * 
      * @return String
      */
+    @Description("The required name of the operating system.")
     @Property("name")
     String getName();
 
@@ -67,6 +72,7 @@ public interface MavenActivationOSDescriptor extends MavenDescriptor {
      * 
      * @return String
      */
+    @Description("The required version of the operating system.")
     @Property("version")
     String getVersion();
 

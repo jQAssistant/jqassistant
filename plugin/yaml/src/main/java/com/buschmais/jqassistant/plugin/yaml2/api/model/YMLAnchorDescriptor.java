@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.plugin.yaml2.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
 
@@ -42,6 +43,7 @@ end::labeloverview[]
 |===
 
 end::doc[] */
+@Description("A YAML anchor, marks content of a document for reuse by aliases.")
 @Label("Anchor")
 public interface YMLAnchorDescriptor extends YMLDescriptor {
 
@@ -63,6 +65,7 @@ end::doc[] */
 | always
 | The name of the anchor
 end::doc[] */
+    @Description("The name of the anchor.")
     @Property("anchorName")
     String getAnchorName();
 

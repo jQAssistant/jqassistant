@@ -2,6 +2,7 @@ package com.buschmais.jqassistant.plugin.yaml2.api.model;
 
 import java.util.List;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Relation;
 
@@ -41,6 +42,7 @@ end::labeloverview[]
 
 
 end::doc[] */
+@Description("A YAML document, contains either a sequence, a map or a scalar.")
 @Label("Document")
 public interface YMLDocumentDescriptor extends YMLDescriptor {
 
@@ -63,6 +65,7 @@ end::doc[] */
     | 0..1
     | Reference to a sequence in the YAML document
 end::doc[] */
+    @Description("The sequence contained in the document.")
     @Relation("HAS_SEQUENCE")
     List<YMLSequenceDescriptor> getSequences();
 
@@ -72,6 +75,7 @@ end::doc[] */
     | 0..1
     | Reference to a map in the YAML document
     end::doc[] */
+    @Description("The map contained in the document.")
     @Relation("HAS_MAP")
     List<YMLMapDescriptor> getMaps();
 
@@ -81,6 +85,7 @@ end::doc[] */
     | 0..1
     | Reference to a scalar in the YAML document
     end::doc[] */
+    @Description("The scalar contained in the document.")
     @Relation("HAS_SCALAR")
     List<YMLScalarDescriptor> getScalars();
 

@@ -1,8 +1,10 @@
 package com.buschmais.jqassistant.plugin.common.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.jqassistant.core.store.api.model.Descriptor;
 import com.buschmais.xo.api.annotation.Abstract;
 
+@Description("Base type for dependencies to artifacts.")
 @Abstract
 public interface AbstractDependencyDescriptor extends Descriptor {
 
@@ -16,6 +18,7 @@ public interface AbstractDependencyDescriptor extends Descriptor {
      * @link http://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html[Introduction to the Dependency Mechanism^]
      * @return The scope.
      */
+    @Description("The scope of the dependency, e.g. 'compile', 'runtime', 'test', 'provided' or 'system'.")
     String getScope();
 
     /**
@@ -34,6 +37,7 @@ public interface AbstractDependencyDescriptor extends Descriptor {
      *
      * @return Is optional?
      */
+    @Description("Indicates that the dependency is optional, i.e. it is not passed on transitively.")
     boolean isOptional();
 
     /**

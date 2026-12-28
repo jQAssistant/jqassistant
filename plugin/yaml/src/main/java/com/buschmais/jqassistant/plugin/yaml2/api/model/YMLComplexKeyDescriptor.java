@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.plugin.yaml2.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Relation;
 
@@ -44,6 +45,7 @@ end::labeloverview[]
 |===
 
 end::doc[] */
+@Description("A complex key of a YAML map, i.e. the key is an arbitrary YAML structure.")
 @Label("Complex")
 public interface YMLComplexKeyDescriptor extends YMLKeyDescriptor {
 
@@ -64,6 +66,7 @@ include::YMLKeyDescriptor.java[tag=has-value-relation]
 end::doc[] */
 
 
+    @Description("The YAML structure representing the key.")
     @Relation("HAS_COMPLEX_KEY")
     YMLDescriptor getKey();
 

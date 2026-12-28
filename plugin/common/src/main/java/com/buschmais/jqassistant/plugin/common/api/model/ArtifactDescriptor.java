@@ -2,6 +2,7 @@ package com.buschmais.jqassistant.plugin.common.api.model;
 
 import java.util.List;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.jqassistant.core.store.api.model.FullQualifiedNameDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.report.Generic;
 import com.buschmais.xo.api.annotation.ResultOf;
@@ -20,6 +21,7 @@ import static com.buschmais.jqassistant.plugin.common.api.report.Generic.Generic
  * @author ronald.kunzmann@buschmais.com
  *
  */
+@Description("An artifact that is identified by its coordinates (group, name, type, classifier and version), e.g. a library.")
 @Label(value = "Artifact", usingIndexedPropertyOf = FullQualifiedNameDescriptor.class)
 @Generic(Artifact)
 public interface ArtifactDescriptor extends NamedDescriptor, FullQualifiedNameDescriptor {
@@ -27,6 +29,7 @@ public interface ArtifactDescriptor extends NamedDescriptor, FullQualifiedNameDe
     /**
      * @return the group
      */
+    @Description("The group of the artifact, e.g. the group id of a Maven artifact.")
     @Property("group")
     String getGroup();
 
@@ -39,6 +42,7 @@ public interface ArtifactDescriptor extends NamedDescriptor, FullQualifiedNameDe
     /**
      * @return the name
      */
+    @Description("The name of the artifact, e.g. the artifact id of a Maven artifact.")
     @Override
     @Property("name")
     String getName();
@@ -53,6 +57,7 @@ public interface ArtifactDescriptor extends NamedDescriptor, FullQualifiedNameDe
     /**
      * @return the version
      */
+    @Description("The version of the artifact.")
     @Property("version")
     String getVersion();
 
@@ -62,19 +67,23 @@ public interface ArtifactDescriptor extends NamedDescriptor, FullQualifiedNameDe
      */
     void setVersion(String version);
 
+    @Description("The classifier of the artifact (optional), e.g. 'sources'.")
     @Property("classifier")
     String getClassifier();
 
     void setClassifier(String classifier);
 
+    @Description("The type of the artifact, e.g. 'jar'.")
     @Property("type")
     String getType();
 
     void setType(String type);
 
+    @Description("The outgoing dependencies, i.e. to artifacts this artifact depends on.")
     @Outgoing
     List<DependsOnDescriptor> getDependencies();
 
+    @Description("The incoming dependencies, i.e. from artifacts depending on this artifact.")
     @Incoming
     List<DependsOnDescriptor> getDependents();
 
