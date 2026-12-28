@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.plugin.maven3.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
 
@@ -12,6 +13,7 @@ import org.apache.maven.model.License;
  * @author ronald.kunzmann@buschmais.com
  *
  */
+@Description("A license of a Maven project.")
 @Label("License")
 public interface MavenLicenseDescriptor extends MavenDescriptor {
 
@@ -20,6 +22,7 @@ public interface MavenLicenseDescriptor extends MavenDescriptor {
      * 
      * @return The name.
      */
+    @Description("The full legal name of the license.")
     @Property("name")
     String getName();
 
@@ -36,6 +39,7 @@ public interface MavenLicenseDescriptor extends MavenDescriptor {
      * 
      * @return The url.
      */
+    @Description("The URL of the license text.")
     @Property("url")
     String getUrl();
 
@@ -52,6 +56,7 @@ public interface MavenLicenseDescriptor extends MavenDescriptor {
      * 
      * @return The comments.
      */
+    @Description("Additional information about the license.")
     @Property("comments")
     String getComments();
 
@@ -74,6 +79,7 @@ public interface MavenLicenseDescriptor extends MavenDescriptor {
      * 
      * @return The distribution information.
      */
+    @Description("The primary method for distributing the project, i.e. 'repo' (download from a repository) or 'manual' (manual installation).")
     @Property("distribution")
     String getDistribution();
 

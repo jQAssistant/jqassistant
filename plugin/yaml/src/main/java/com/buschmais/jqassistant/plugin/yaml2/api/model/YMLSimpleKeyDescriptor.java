@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.plugin.yaml2.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
 
@@ -42,6 +43,7 @@ end::labeloverview[]
 |===
 
 end::doc[] */
+@Description("A simple key of a YAML map, i.e. the key is a scalar.")
 @Label("Simple")
 public interface YMLSimpleKeyDescriptor extends YMLKeyDescriptor {
 
@@ -81,6 +83,7 @@ end::doc[] */
 | The name of a key as scalar value
 end::doc[] */
 
+    @Description("The name of the key.")
     @Property("name")
     String getName();
 

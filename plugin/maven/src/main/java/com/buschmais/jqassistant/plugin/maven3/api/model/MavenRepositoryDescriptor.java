@@ -4,6 +4,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 import java.util.List;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.api.annotation.ResultOf;
 import com.buschmais.xo.api.annotation.ResultOf.Parameter;
 import com.buschmais.xo.neo4j.api.annotation.*;
@@ -17,6 +18,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * @see http://maven.apache.org/pom.html#Repositories[Repositories in a Maven
  *      POM^]
  */
+@Description("A Maven repository.")
 @Label("Repository")
 public interface MavenRepositoryDescriptor extends MavenDescriptor {
 
@@ -29,12 +31,14 @@ public interface MavenRepositoryDescriptor extends MavenDescriptor {
     /**
      * The contained POMs.
      */
+    @Description("The POMs contained in the repository.")
     @Relation("CONTAINS_POM")
     List<MavenPomXmlDescriptor> getContainedModels();
 
     /**
      * The contained artifacts.
      */
+    @Description("The artifacts contained in the repository.")
     @Relation("CONTAINS_ARTIFACT")
     List<MavenArtifactDescriptor> getContainedArtifacts();
 
@@ -43,6 +47,7 @@ public interface MavenRepositoryDescriptor extends MavenDescriptor {
      *
      * @return the repository url.
      */
+    @Description("The URL of the repository.")
     @Indexed
     String getUrl();
 
@@ -59,6 +64,7 @@ public interface MavenRepositoryDescriptor extends MavenDescriptor {
      *
      * @return the last update.
      */
+    @Description("The timestamp of the last update of the repository information.")
     @Property("lastUpdate")
     long getLastUpdate();
 
@@ -72,38 +78,47 @@ public interface MavenRepositoryDescriptor extends MavenDescriptor {
 
     void setId(String id);
 
+    @Description("The id of the repository.")
     String getId();
 
     void setLayout(String layout);
 
+    @Description("The layout of the repository, e.g. 'default'.")
     String getLayout();
 
     void setName(String name);
 
+    @Description("The human-readable name of the repository.")
     String getName();
 
     void setReleasesEnabled(boolean enabled);
 
+    @Description("Indicates if the repository is enabled for releases.")
     boolean getReleasesEnabled();
 
     void setReleasesUpdatePolicy(String policy);
 
+    @Description("The update policy for releases, e.g. 'always', 'daily' or 'never'.")
     String getReleasesUpdatePolicy();
 
     void setReleasesChecksumPolicy(String policy);
 
+    @Description("The policy for invalid or missing checksums of releases, e.g. 'fail', 'warn' or 'ignore'.")
     String getReleasesChecksumPolicy();
 
     void setSnapshotsEnabled(boolean enabled);
 
+    @Description("Indicates if the repository is enabled for snapshots.")
     boolean getSnapshotsEnabled();
 
     void setSnapshotsUpdatePolicy(String policy);
 
+    @Description("The update policy for snapshots, e.g. 'always', 'daily' or 'never'.")
     String getSnapshotsUpdatePolicy();
 
     void setSnapshotsChecksumPolicy(String policy);
 
+    @Description("The policy for invalid or missing checksums of snapshots, e.g. 'fail', 'warn' or 'ignore'.")
     String getSnapshotsChecksumPolicy();
 
     @ResultOf

@@ -2,6 +2,7 @@ package com.buschmais.jqassistant.plugin.java.api.model;
 
 import java.util.List;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.jqassistant.plugin.common.api.model.ValueDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.generics.BoundDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.report.Java;
@@ -15,6 +16,7 @@ import static com.buschmais.jqassistant.plugin.java.api.report.Java.JavaLanguage
 /**
  * Describes a method of a Java type.
  */
+@Description("A method of a Java type. Methods that are only referenced by scanned types just provide a signature.")
 @Java(Method)
 @Label(value = "Method")
 public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
@@ -24,6 +26,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return The declared parameters.
      */
+    @Description("The parameters of the method.")
     @Relation("HAS")
     List<ParameterDescriptor> getParameters();
 
@@ -32,6 +35,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return The return type.
      */
+    @Description("The (raw) return type of the method.")
     @Relation("RETURNS")
     TypeDescriptor getReturns();
 
@@ -42,11 +46,13 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return The generic return type.
      */
+    @Description("The generic return type of the method, only present if the method declares generic type information.")
     @Relation("RETURNS_GENERIC")
     BoundDescriptor getReturnsGeneric();
 
     void setReturnsGeneric(BoundDescriptor returnsGeneric);
 
+    @Description("The default value of the method if it represents an attribute of an annotation type.")
     @Relation("HAS_DEFAULT")
     ValueDescriptor<?> getHasDefault();
 
@@ -57,6 +63,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return The declared generic throwables.
      */
+    @Description("The generic exception types declared by the method.")
     @Relation("THROWS_GENERIC")
     List<BoundDescriptor> getThrowsGeneric();
 
@@ -65,6 +72,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return All read accesses to fields this method performs.
      */
+    @Description("The read accesses to fields performed by the method.")
     List<ReadsDescriptor> getReads();
 
     /**
@@ -72,6 +80,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return All write accesses to fields this method performs.
      */
+    @Description("The write accesses to fields performed by the method.")
     List<WritesDescriptor> getWrites();
 
     /**
@@ -79,6 +88,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return All invocations this method performs.
      */
+    @Description("The invocations of other methods performed by the method.")
     @Outgoing
     List<InvokesDescriptor> getInvokes();
 
@@ -87,6 +97,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return The invocations of this method by other methods.
      */
+    @Description("The invocations of the method by other methods.")
     @Incoming
     List<InvokesDescriptor> getInvokedBy();
 
@@ -95,6 +106,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return The thrown types throwables.
      */
+    @Description("The exceptions which are declared or actually thrown by the method.")
     List<ThrowsDescriptor> getThrows();
 
     /**
@@ -102,6 +114,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return The caught exception types.
      */
+    @Description("The exceptions which are caught by the method.")
     @Relation("CATCHES")
     List<CatchesDescriptor> getCatches();
 
@@ -110,6 +123,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return <code>true</code> if this method is native.
      */
+    @Description("Indicates that the method is declared native, only present if true.")
     Boolean isNative();
 
     void setNative(Boolean nativeMethod);
@@ -119,13 +133,16 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return The cyclomatic complexity.
      */
+    @Description("The cyclomatic complexity of the method.")
     int getCyclomaticComplexity();
 
     void setCyclomaticComplexity(int cyclomaticComplexity);
 
+    @Description("The local and anonymous classes declared within the method.")
     @Declares
     List<TypeDescriptor> getDeclaredInnerClasses();
 
+    @Description("The local variables declared by the method, only available if enabled by the scanner configuration.")
     @Declares
     List<VariableDescriptor> getVariables();
 
@@ -134,6 +151,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return The first line number of the method.
      */
+    @Description("The first line number of the method body.")
     Integer getFirstLineNumber();
 
     void setFirstLineNumber(Integer firstLineNumber);
@@ -143,6 +161,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return The last line number of the method.
      */
+    @Description("The last line number of the method body.")
     Integer getLastLineNumber();
 
     void setLastLineNumber(Integer lastLineNumber);
@@ -152,6 +171,7 @@ public interface MethodDescriptor extends MemberDescriptor, AbstractDescriptor {
      *
      * @return The number of source code lines containing code.
      */
+    @Description("The number of source code lines containing code.")
     int getEffectiveLineCount();
 
     void setEffectiveLineCount(int effectiveLineCount);

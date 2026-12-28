@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.plugin.java.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.jqassistant.plugin.common.api.model.ArtifactFileDescriptor;
 import com.buschmais.xo.api.annotation.ResultOf;
 import com.buschmais.xo.api.annotation.ResultOf.Parameter;
@@ -8,6 +9,7 @@ import com.buschmais.xo.neo4j.api.annotation.Cypher;
 /**
  * Defines a Java artifact.
  */
+@Description("A Java artifact, e.g. a JAR file or a directory containing compiled classes.")
 public interface JavaArtifactFileDescriptor extends JavaDescriptor, ArtifactFileDescriptor {
 
     /**
