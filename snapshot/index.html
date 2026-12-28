@@ -3483,6 +3483,7 @@ Available options are described in the section <a href="#core:Configuration">Con
 <td class="content">
 Plugins will be downloaded using the configured local and remote Maven repositories (default:
 Maven Central). If a file <code>~/.m2/settings.xml</code> exists (i.e. user specific Maven settings) the configuration from there will be used including mirrors and proxies as well as repositories, pluginRepositories and properties from active profiles.
+Server and proxy passwords encrypted using <a href="https://maven.apache.org/guides/mini/guide-encryption.html">Maven password encryption</a> are supported; the master password is read from <code>~/.m2/settings-security.xml</code> or from the file specified by the option <a href="#cli:mavenSettingsSecurity"><code>--mavenSettingsSecurity</code></a>.
 </td>
 </tr>
 </table>
@@ -3567,7 +3568,24 @@ Maven Central). If a file <code>~/.m2/settings.xml</code> exists (i.e. user spec
 <div class="ulist">
 <ul>
 <li>
-<p>the location of a Maven settings.xml file to use for repository, proxy and mirror configurations</p>
+<p>the location of a Maven settings.xml file to use for repository, proxy and mirror configurations (encrypted passwords are supported, see above)</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div id="cli:mavenSettingsSecurity" class="ulist">
+<ul>
+<li>
+<p>--mavenSettingsSecurity &lt;file&gt;</p>
+<div class="ulist">
+<ul>
+<li>
+<p>the location of a Maven settings-security.xml file containing the master password to use for decrypting passwords in the Maven settings</p>
+</li>
+<li>
+<p>default: <code>~/.m2/settings-security.xml</code></p>
 </li>
 </ul>
 </div>
@@ -13376,7 +13394,7 @@ jqassistant.sh scan analyze</code></pre>
 <div id="footer">
 <div id="footer-text">
 Version 2.10.0-SNAPSHOT<br/>
-Last updated 2026-12-28 14:19:59 UTC
+Last updated 2026-12-28 19:12:01 UTC
 </div>
 </div>
 </body>
