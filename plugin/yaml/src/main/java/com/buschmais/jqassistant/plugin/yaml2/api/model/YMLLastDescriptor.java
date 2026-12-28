@@ -6,14 +6,14 @@ import com.buschmais.xo.neo4j.api.annotation.Label;
 
 tag::labeldoc[]
 
-| `:Yaml:First`
+| `:Yaml:Last`
 | not always
-| The first item in a sequence in document order
-  carries also the label `:First`
+| The last item in a sequence in document order carries also the
+  label `:Last`
 
 end::labeldoc[]
 
 */
-@Label("First")
+@Label("Last")
 public interface YMLLastDescriptor extends YMLDescriptor {
 }
