@@ -34,7 +34,7 @@ class MavenSettingsConfigSourceBuilderTest {
         URL userHomeUrl = MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome");
         File userHome = new File(userHomeUrl.getFile());
 
-        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), emptyList());
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), empty(), emptyList());
 
         MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
             .load(configSource);
@@ -98,7 +98,7 @@ class MavenSettingsConfigSourceBuilderTest {
         URL userHomeUrl = MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome");
         File userHome = new File(userHomeUrl.getFile());
 
-        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), List.of("user-profile"));
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), empty(), List.of("user-profile"));
 
         MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
             .load(configSource);
@@ -112,7 +112,7 @@ class MavenSettingsConfigSourceBuilderTest {
         File userHome = new File(userHomeUrl.getFile());
         File customSettings = new File(userHome, "custom-maven-settings.xml");
 
-        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(customSettings), emptyList());
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(customSettings), empty(), emptyList());
 
         MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
             .load(configSource);
@@ -127,7 +127,7 @@ class MavenSettingsConfigSourceBuilderTest {
         URL userHomeUrl = MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome");
         File userHome = new File(userHomeUrl.getFile());
         File customSettings = new File(userHome, "custom-maven-settings-without-local-repo.xml");
-        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(customSettings), emptyList());
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(customSettings), empty(), emptyList());
 
         MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
             .load(configSource);
@@ -137,10 +137,66 @@ class MavenSettingsConfigSourceBuilderTest {
     }
 
     @Test
+    void encryptedPasswords() {
+        File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted")
+            .getFile());
+
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), empty(), emptyList());
+
+        MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
+            .load(configSource);
+        assertThat(configuration.proxy()).hasValueSatisfying(proxy -> assertThat(proxy.password()).hasValue("bar"));
+        Repositories repositories = configuration.repositories();
+        assertThat(repositories.mirrors()
+            .get("private-mirror")
+            .password()).hasValue("mirror-top-secret");
+        assertThat(repositories.remotes()
+            .get("private-repo")
+            .password()).hasValue("repo-top-secret");
+    }
+
+    @Test
+    void encryptedPasswordsWithCustomSettingsSecurity() {
+        File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome")
+            .getFile());
+        File encryptedSettings = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings.xml")
+            .getFile());
+        File settingsSecurity = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings-security.xml")
+            .getFile());
+
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(encryptedSettings), of(settingsSecurity),
+            emptyList());
+
+        MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
+            .load(configSource);
+        assertThat(configuration.repositories()
+            .remotes()
+            .get("private-repo")
+            .password()).hasValue("repo-top-secret");
+    }
+
+    @Test
+    void encryptedPasswordsWithoutSettingsSecurity() {
+        File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome")
+            .getFile());
+        File encryptedSettings = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings.xml")
+            .getFile());
+
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(encryptedSettings), empty(), emptyList());
+
+        MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
+            .load(configSource);
+        assertThat(configuration.repositories()
+            .remotes()
+            .get("private-repo")
+            .password()).hasValue("{ZOTFNolwAQIHGx5s1+DNoHKeqEZY2wKE1dKF1CB/C3A=}");
+    }
+
+    @Test
     void withoutMavenSettings() {
         File userHome = new File("invalid-userhome");
 
-        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), emptyList());
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), empty(), emptyList());
 
         assertThat(configSource.getPropertyNames()).isEmpty();
     }
