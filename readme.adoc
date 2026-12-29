@@ -46,7 +46,7 @@ mvn verify -PIT
 
 NOTE: This profiles activates all Java unit (`*Test`) and integration `(*IT)` tests as well as the Maven Invoker plugin (located under `src/it`). These tests are quite expensive, expect an execution time of at least 30 minutes for the whole project.
 
-The Maven Invoker test for Maven 4.1.0 POMs requires a Maven 4 installation and is executed by a separate profile:
+The Maven Invoker tests for Maven 4.1.0 POMs and encrypted passwords using Maven 4 require a Maven 4 installation and are executed by a separate profile:
 
 ----
 mvn verify -Pmaven4-IT -Dmaven4.home=/path/to/maven4 -pl maven

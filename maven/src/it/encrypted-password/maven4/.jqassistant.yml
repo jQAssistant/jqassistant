@@ -1,0 +1,8 @@
+jqassistant:
+  plugins:
+    - group-id: com.buschmais.jqassistant.it
+      artifact-id: authenticated-plugin
+      version: 1.0.0
+  analyze:
+    concepts:
+      - authenticated-plugin:Project

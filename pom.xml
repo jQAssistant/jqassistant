@@ -81,6 +81,7 @@
         <httpcore.version>4.4.16</httpcore.version>
         <jackson2.version>2.23.1</jackson2.version>
         <jackson3.version>3.3.1</jackson3.version>
+        <activation-api.version>2.1.4</activation-api.version>
         <jaxb-api.version>4.0.6</jaxb-api.version>
         <jaxb-runtime.version>4.0.10</jaxb-runtime.version>
         <jakarta.annotation-api.version>3.0.0</jakarta.annotation-api.version>
