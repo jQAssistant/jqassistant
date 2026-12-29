@@ -40,8 +40,11 @@ public class CommunityEmbeddedNeo4jServerFactory implements EmbeddedNeo4jServerF
             // don't wait on server shutdown
             .property(GraphDatabaseInternalSettings.netty_server_shutdown_quiet_period, 0);
         if (connectorEnabled) {
-            propertiesBuilder.property(BoltConnector.enabled, true);
-            propertiesBuilder.property(BoltConnector.listen_address, new SocketAddress(listenAddress, boltPort));
+            SocketAddress boltAddress = new SocketAddress(listenAddress, boltPort);
+            propertiesBuilder.property(BoltConnector.enabled, true)
+                .property(BoltConnector.listen_address, boltAddress)
+                // used by clients connecting via neo4j://, a wildcard is not a valid target so let Neo4j determine the host
+                .property(BoltConnector.advertised_address, boltAddress.isWildcard() ? new SocketAddress(boltPort) : boltAddress);
         }
         neo4jProperties.forEach(propertiesBuilder::property);
         // set string properties which are not available for Neo4j v4
