@@ -2,6 +2,7 @@ package com.buschmais.jqassistant.plugin.maven.api.model;
 
 import java.util.List;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
 import com.buschmais.xo.neo4j.api.annotation.Relation;
@@ -14,6 +15,7 @@ import org.apache.maven.model.PluginExecution;
  * @see PluginExecution
  * @author ronald.kunzmann@buschmais.com
  */
+@Description("An execution of a Maven plugin, i.e. a set of goals with a common configuration.")
 @Label("PluginExecution")
 public interface MavenPluginExecutionDescriptor extends MavenDescriptor, ConfigurableDescriptor {
 
@@ -24,6 +26,7 @@ public interface MavenPluginExecutionDescriptor extends MavenDescriptor, Configu
      *
      * @return The id.
      */
+    @Description("The id of the execution.")
     @Property("id")
     String getId();
 
@@ -40,6 +43,7 @@ public interface MavenPluginExecutionDescriptor extends MavenDescriptor, Configu
      *
      * @return true, if configuration should be propagated to child POMs.
      */
+    @Description("Indicates if the execution is propagated to child POMs.")
     @Property("inherited")
     boolean isInherited();
 
@@ -59,6 +63,7 @@ public interface MavenPluginExecutionDescriptor extends MavenDescriptor, Configu
      *
      * @return The phase.
      */
+    @Description("The lifecycle phase the goals are bound to. If not present the default phases of the goals are used.")
     @Property("phase")
     String getPhase();
 
@@ -91,6 +96,7 @@ public interface MavenPluginExecutionDescriptor extends MavenDescriptor, Configu
      *
      * @return The goals.
      */
+    @Description("The goals to execute.")
     @Relation("HAS_GOAL")
     List<MavenExecutionGoalDescriptor> getGoals();
 

@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.plugin.maven.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
 
@@ -11,6 +12,7 @@ import org.apache.maven.model.ActivationFile;
  * @author ronald.kunzmann@buschmais.com
  * @see ActivationFile
  */
+@Description("A file condition for the activation of a Maven profile.")
 @Label("ActivationFile")
 public interface MavenActivationFileDescriptor extends MavenDescriptor {
 
@@ -19,6 +21,7 @@ public interface MavenActivationFileDescriptor extends MavenDescriptor {
      *
      * @return String
      */
+    @Description("The name of the file that must exist to activate the profile.")
     @Property("exists")
     String getExists();
 
@@ -34,6 +37,7 @@ public interface MavenActivationFileDescriptor extends MavenDescriptor {
      *
      * @return String
      */
+    @Description("The name of the file that must be missing to activate the profile.")
     @Property("missing")
     String getMissing();
 

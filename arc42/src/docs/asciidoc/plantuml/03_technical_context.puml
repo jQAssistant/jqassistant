@@ -1,5 +1,7 @@
 @startuml
 left to right direction
+' many labelled edges: ortho detaches labels from edges
+skinparam linetype polyline
 
 node host as "Build Host / Developer Machine (JVM)" {
   component maven as "Maven" {

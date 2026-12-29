@@ -41,7 +41,7 @@ public class BootstrapIT {
         File userHome = new File(System.getProperty("user.home"));
 
         List<String> configProfiles = emptyList();
-        ConfigSource settingsConfigSource = createMavenSettingsConfigSource(userHome, empty(), configProfiles);
+        ConfigSource settingsConfigSource = createMavenSettingsConfigSource(userHome, empty(), empty(), configProfiles);
 
         ConfigSource configSource = new ConfigurationBuilder("ITConfigSource", 110).with(Build.class, Build.NAME, "IT")
             .with(Build.class, Build.TIMESTAMP, ISO_OFFSET_DATE_TIME.format(ZonedDateTime.now()))

@@ -22,7 +22,25 @@ This error may occur in cases where a Maven project contains build extensions, e
 </build>
 ----
 
-The problem be resolved by adding the following option to the `.jqassistant.yml`:
+There are two options to resolve this issue:
+
+1. Declare the jQAssistant Maven plugin using "extensions=true":
++
+.pom.xml
+----
+<plugins>
+  <plugin>
+    <groupId>com.buschmais.jqassistant</groupId>
+    <artifactId>jqassistant-maven-plugin</artifactId>
+    <version>${jqassistant.version}</version>
+    <extensions>true</extensions>
+  </plugin>
+</plugins>
+----
+
+2. Use configuration option `jqassistant.maven.reuse-store`
+
+Add the following option to `.jqassistant.yml`:
 
 ..jqassistant.yml
 [source,yaml]
@@ -39,6 +57,9 @@ Alternatively the option can be specified on the Maven command line:
 mvn -Djqassistant.maven.reuse-store=false jqassistant:scan jqassistant:analyze
 ----
 
+NOTE: Without this option jQAssistant uses a single Neo4j instance during a full reactor build.
+Activating this option enforces spinning up and shutting down the database per Maven module, which impacts build time.
+
 == General
 
 === UnsatisfiedLinkError on Linux systems
@@ -53,14 +74,13 @@ The problem can be resolved by setting the system property `-Djna.tmpdir` pointi
 
 .Maven
 [source,bash]
-```
+----
 mvn -Djna.tmpdir=/tmp jqassistant:scan jqassistant:analyze
-```
+----
 
 .Command line interface
 [source,bash]
-```
+----
 export JQASSISTANT_OPTIONS=-Djna.tmpdir=/tmp
 jqassistant.sh scan analyze
-```
-
+----

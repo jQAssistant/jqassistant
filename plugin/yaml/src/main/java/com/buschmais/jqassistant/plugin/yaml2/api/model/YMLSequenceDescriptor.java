@@ -2,6 +2,7 @@ package com.buschmais.jqassistant.plugin.yaml2.api.model;
 
 import java.util.List;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Relation;
 
@@ -36,6 +37,7 @@ end::labeloverview[]
 
 end::doc[] */
 
+@Description("A YAML sequence, i.e. an ordered list of items.")
 @Label("Sequence")
 public interface YMLSequenceDescriptor extends YMLDescriptor, YMLIndexable {
 
@@ -60,12 +62,15 @@ end::doc[] */
   scalar, a sequence or a map.
 end::doc[] */
 
+    @Description("The items of the sequence which are sequences themselves.")
     @Relation("HAS_ITEM")
     List<YMLSequenceDescriptor> getSequences();
 
+    @Description("The items of the sequence which are maps.")
     @Relation("HAS_ITEM")
     List<YMLMapDescriptor> getMaps();
 
+    @Description("The items of the sequence which are scalars.")
     @Relation("HAS_ITEM")
     List<YMLScalarDescriptor> getScalars();
 

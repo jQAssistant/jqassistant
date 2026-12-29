@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.plugin.maven.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
 
@@ -8,6 +9,7 @@ import com.buschmais.xo.neo4j.api.annotation.Property;
  *
  * @author ronald.kunzmann@buschmais.com
  */
+@Description("A goal which is executed by a Maven plugin execution.")
 @Label("ExecutionGoal")
 public interface MavenExecutionGoalDescriptor extends MavenDescriptor {
 
@@ -16,6 +18,7 @@ public interface MavenExecutionGoalDescriptor extends MavenDescriptor {
      *
      * @return The name.
      */
+    @Description("The name of the goal, e.g. 'compile'.")
     @Property("name")
     String getName();
 

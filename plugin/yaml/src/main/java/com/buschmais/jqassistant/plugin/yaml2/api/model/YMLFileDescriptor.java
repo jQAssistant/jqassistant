@@ -2,6 +2,7 @@ package com.buschmais.jqassistant.plugin.yaml2.api.model;
 
 import java.util.List;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.jqassistant.core.store.api.model.Descriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.FileDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.ValidDescriptor;
@@ -31,6 +32,7 @@ end::labeloverview[]
 
 end::doc[]
  */
+@Description("A YAML file, may contain several documents.")
 public interface YMLFileDescriptor
     extends YMLDescriptor, FileDescriptor, Descriptor, ValidDescriptor {
 
@@ -54,6 +56,7 @@ public interface YMLFileDescriptor
 | 0..n
 | References all YAML documents contained in this file
  end::doc[] */
+    @Description("The YAML documents contained in the file.")
     @Relation("HAS_DOCUMENT")
     List<YMLDocumentDescriptor> getDocuments();
 

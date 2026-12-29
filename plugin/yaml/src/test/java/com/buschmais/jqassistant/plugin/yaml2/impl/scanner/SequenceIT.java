@@ -69,4 +69,15 @@ public class SequenceIT extends AbstractYAMLPluginIT {
 
         assertThat(result).isNotEmpty().hasSize(1);
     }
+
+    @Test
+    void labelsFirstAndLastAreAssignedInDocumentOrder() {
+        readSourceDocument("/sequence/abcd.yaml");
+
+        List<String> first = query("MATCH (item:Yaml:Item:First) RETURN item.value AS value").getColumn("value");
+        List<String> last = query("MATCH (item:Yaml:Item:Last) RETURN item.value AS value").getColumn("value");
+
+        assertThat(first).containsExactly("a");
+        assertThat(last).containsExactly("d");
+    }
 }

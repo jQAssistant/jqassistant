@@ -1,0 +1,18 @@
+' Global PlantUML settings for all arc42 diagrams.
+' Applied via the document attribute "plantumlconfig" (see arc42/pom.xml).
+
+' Layout: orthogonal edges and more spacing between elements
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 60
+
+' Style
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam componentStyle rectangle
+skinparam ArrowColor #444444
+skinparam ArrowFontSize 11
+
+' Sequence diagrams
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true

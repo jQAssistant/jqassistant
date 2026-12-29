@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.commandline.test;
 
+import java.io.File;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -25,5 +26,19 @@ class EffectiveConfigurationIT extends AbstractCLIIT {
         assertThat(executionResult.getExitCode()).isZero();
         List<String> console = executionResult.getErrorConsole();
         assertThat(console).anyMatch(item -> item.contains("    continue-on-error: true"));
+    }
+
+    @DistributionTest
+    void mavenSettingsSecurity() {
+        File mavenSettings = new File(EffectiveConfigurationIT.class.getResource("/userhome/encrypted-maven-settings.xml")
+            .getFile());
+        File mavenSettingsSecurity = new File(EffectiveConfigurationIT.class.getResource("/userhome/custom-maven-settings-security.xml")
+            .getFile());
+        String[] args = new String[] { "effective-configuration", "-mavenSettings", mavenSettings.getAbsolutePath(), "-mavenSettingsSecurity",
+            mavenSettingsSecurity.getAbsolutePath() };
+        ExecutionResult executionResult = execute(args);
+        assertThat(executionResult.getExitCode()).isZero();
+        List<String> console = executionResult.getErrorConsole();
+        assertThat(console).anyMatch(item -> item.contains("password: mirror-top-secret"));
     }
 }

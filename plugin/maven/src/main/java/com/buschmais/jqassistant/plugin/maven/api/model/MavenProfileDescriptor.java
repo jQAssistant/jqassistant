@@ -2,6 +2,7 @@ package com.buschmais.jqassistant.plugin.maven.api.model;
 
 import java.util.List;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
 import com.buschmais.xo.neo4j.api.annotation.Relation;
@@ -11,9 +12,11 @@ import com.buschmais.xo.neo4j.api.annotation.Relation;
  *
  * @author ronald.kunzmann@buschmais.com
  */
+@Description("A profile declared by a Maven POM.")
 @Label("Profile")
 public interface MavenProfileDescriptor extends MavenDescriptor, MavenDependentDescriptor, BaseProfileDescriptor {
 
+    @Description("The id of the profile.")
     @Property("id")
     String getId();
 
@@ -24,6 +27,7 @@ public interface MavenProfileDescriptor extends MavenDescriptor, MavenDependentD
      *
      * @return A list of all declared repositories
      */
+    @Description("The repositories declared by the profile.")
     @Relation("HAS_REPOSITORY")
     List<MavenRepositoryDescriptor> getRepositories();
 
@@ -32,6 +36,7 @@ public interface MavenProfileDescriptor extends MavenDescriptor, MavenDependentD
      *
      * @return The activation information.
      */
+    @Description("The conditions for activating the profile (optional).")
     @Relation("HAS_ACTIVATION")
     MavenProfileActivationDescriptor getActivation();
 

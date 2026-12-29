@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.plugin.maven.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.jqassistant.plugin.common.api.model.PropertyDescriptor;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
@@ -14,6 +15,7 @@ import org.apache.maven.model.Activation;
  * @author ronald.kunzmann@buschmais.com
  * @see Activation
  */
+@Description("The conditions for activating a Maven profile.")
 @Label("ProfileActivation")
 public interface MavenProfileActivationDescriptor extends MavenDescriptor {
 
@@ -24,6 +26,7 @@ public interface MavenProfileActivationDescriptor extends MavenDescriptor {
      *
      * @return boolean
      */
+    @Description("Indicates that the profile is active if no other profile of the same POM is activated.")
     @Property("activeByDefault")
     boolean isActiveByDefault();
 
@@ -36,6 +39,7 @@ public interface MavenProfileActivationDescriptor extends MavenDescriptor {
      *
      * @return String
      */
+    @Description("The JDK version (or range) that activates the profile, e.g. '17' or '!1.8'.")
     @Property("jdk")
     String getJdk();
 
@@ -47,6 +51,7 @@ public interface MavenProfileActivationDescriptor extends MavenDescriptor {
      *
      * @return MavenActivationFileDescriptor
      */
+    @Description("The file condition that activates the profile (optional).")
     @Relation("ACTIVATED_BY_FILE")
     MavenActivationFileDescriptor getActivationFile();
 
@@ -58,6 +63,7 @@ public interface MavenProfileActivationDescriptor extends MavenDescriptor {
      *
      * @return MavenActivationOSDescriptor
      */
+    @Description("The operating system condition that activates the profile (optional).")
     @Relation("ACTIVATED_BY_OS")
     MavenActivationOSDescriptor getActivationOS();
 
@@ -69,6 +75,7 @@ public interface MavenProfileActivationDescriptor extends MavenDescriptor {
      *
      * @return PropertyDescriptor
      */
+    @Description("The system property that activates the profile (optional).")
     @Relation("HAS_PROPERTY")
     PropertyDescriptor getProperty();
 
