@@ -11,7 +11,7 @@ categories:
     labels:
       - 'chore'
 
-change-template: '- $TITLE (#$NUMBER by @$AUTHOR)'
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE by @$CHANGE_AUTHOR)'
 change-title-escapes: '\<*_&'
 # You can add # and @ to disable mentions, and add ` to disable code blocks.
 version-resolver:
