@@ -57,6 +57,8 @@ public class Main {
 
     private static final String CMDLINE_OPTION_MAVEN_SETTINGS_SECURITY = "--mavenSettingsSecurity";
 
+    private static final String CMDLINE_OPTION_MAVEN_SETTINGS_SECURITY4 = "--mavenSettingsSecurity4";
+
     private static final String CMDLINE_OPTION_PROFILES = "--profiles";
 
     private static final Set<String> IGNORE_PROPERTIES = Set.of("jqassistant.opts", "jqassistant.home"); //  env variables provided by jqassistant shell scripts
@@ -167,7 +169,12 @@ public class Main {
             .get());
         options.addOption(Option.builder()
             .longOpt("mavenSettingsSecurity")
-            .desc("The location of a Maven settings-security.xml file to use for decrypting passwords in the Maven settings.")
+            .desc("The location of a Maven 3 settings-security.xml file to use for decrypting passwords in the Maven settings.")
+            .hasArg()
+            .get());
+        options.addOption(Option.builder()
+            .longOpt("mavenSettingsSecurity4")
+            .desc("The location of a Maven 4 settings-security4.xml file to use for decrypting passwords in the Maven settings.")
             .hasArg()
             .get());
         options.addOption(Option.builder("P")
@@ -273,7 +280,7 @@ public class Main {
             .collect(toMap(entry -> String.valueOf(entry.getKey()), entry -> String.valueOf(entry.getValue())));
         PropertiesConfigSource commandLineProperties = new PropertiesConfigSource(properties, "Command line properties", 400);
         ConfigSource mavenSettingsConfigSource = createMavenSettingsConfigSource(userHome, getMavenSettings(commandLine),
-            getMavenSettingsSecurity(commandLine), profiles);
+            getMavenSettingsSecurity(commandLine), getMavenSettingsSecurity4(commandLine), profiles);
         for (Task task : tasks) {
             task.configure(commandLine, taskConfigurationBuilder);
         }
@@ -316,6 +323,13 @@ public class Main {
     private Optional<File> getMavenSettingsSecurity(CommandLine commandLine) {
         if (commandLine.hasOption(CMDLINE_OPTION_MAVEN_SETTINGS_SECURITY)) {
             return of(new File(commandLine.getOptionValue(CMDLINE_OPTION_MAVEN_SETTINGS_SECURITY)));
+        }
+        return empty();
+    }
+
+    private Optional<File> getMavenSettingsSecurity4(CommandLine commandLine) {
+        if (commandLine.hasOption(CMDLINE_OPTION_MAVEN_SETTINGS_SECURITY4)) {
+            return of(new File(commandLine.getOptionValue(CMDLINE_OPTION_MAVEN_SETTINGS_SECURITY4)));
         }
         return empty();
     }

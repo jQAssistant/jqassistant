@@ -53,6 +53,10 @@ Optional Neo4j plugins (e.g. APOC) are resolved at runtime matching the Neo4j ve
 |Project directory (version controlled)
 |`.jqassistant.yml` / `.jqassistant/`, rule directory `jqassistant/` and baseline file are part of the analyzed project; user specific settings may be placed in the user home.
 
+|Maven settings (CLI)
+|User home, configurable via command line options
+|`~/.m2/settings.xml`; encrypted passwords are decrypted using `~/.m2/settings-security.xml` (Maven 3) or `~/.m2/settings-security4.xml` (Maven 4).
+
 |Reports
 |Output directory
 |Report files (e.g. XML, CSV, JUnit) in `.../jqassistant/report`, which are archived by the CI system or consumed by other tools.

@@ -87,6 +87,7 @@ The result is signaled by its exit code.
 |Configuration
 |File system, environment variables, system properties
 |YAML files (`.jqassistant.yml` or files in `.jqassistant/`) located in the working directory or the user home, overridden by environment variables and system properties.
+The command line utility also reads repositories, mirrors, proxies and credentials from the Maven settings (`~/.m2/settings.xml`).
 
 |Artifacts to scan
 |File system, URLs
