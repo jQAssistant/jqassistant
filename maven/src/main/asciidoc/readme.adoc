@@ -180,6 +180,7 @@ mvn jqassistant:available-rules
 * <<effective-configuration>>
 * <<effective-rules>>
 * <<available-rules>>
+* <<mcp>>
 * <<report>>
 
 [[scan]]
@@ -227,6 +228,17 @@ List the rules which would be executed for an analysis and the given concepts, c
 ==== jqassistant:available-rules
 
 List all available rules.
+
+[[mcp]]
+==== jqassistant:mcp
+
+Starts a server for the Model Context Protocol (MCP) providing access to the database and the available rules for AI assistants.
+The goal is usually executed by an MCP client using quiet and batch mode, see <<core:mcp-server>>:
+
+[source]
+----
+mvn -q -B jqassistant:mcp
+----
 
 [[report]]
 ==== jqassistant:report

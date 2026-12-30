@@ -41,7 +41,7 @@ mvn verify -Pmaven4-IT -Dmaven4.home=/path/to/maven4 -pl maven
 
 - Neo4j 5.x is the only supported Neo4j version; it is selected by profile `neo4jv5`, which is activated by JDK 17+
   (arc42 TC-2, ADR 9.8.2).
-- The compiler target is Java 17 (`java.release`). Do not use language features or APIs newer than Java 17 outside of
+- The compiler target is Java 17 (`maven.compiler.release`). Do not use language features or APIs newer than Java 17 outside of
   modules that are explicitly built for newer JDKs (arc42 TC-1).
 - The Maven plugin (`maven`) and the Maven scanner plugin (`plugin/maven`) are built against the Maven 4 API
   (`maven-api.version`); `maven.version` is the minimum Maven version for building this project (enforcer).

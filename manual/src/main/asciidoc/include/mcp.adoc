@@ -1,0 +1,104 @@
+[[core:mcp-server]]
+== MCP Server
+
+jQAssistant provides a server for the https://modelcontextprotocol.io[Model Context Protocol (MCP)].
+It allows AI assistants and coding agents to explore the graph of a software system, e.g. for answering questions about its structures or for supporting the development of rules.
+
+The server uses the transport `stdio`: it is started as a process by the MCP client, communicates using the standard input and output and runs until the client closes the connection.
+
+=== Preparation
+
+The server provides access to the existing store of a project, it does not scan or analyze the project itself.
+Therefore, execute a scan first, e.g. `jqassistant scan` or `mvn jqassistant:scan`.
+If the store does not exist then the server creates an empty one.
+
+It is recommended to run an analysis as well (e.g. `jqassistant analyze` or `mvn jqassistant:analyze`), as labels, properties and relationships added by concepts are only available if these have been applied.
+
+=== Client Configuration
+
+The MCP client needs to know the command for starting the server.
+Many clients use a JSON file for this purpose, its name and location depend on the client (e.g. `.mcp.json` in the project directory for Claude Code).
+
+.Configuration using the command line distribution
+[source,json]
+----
+{
+  "mcpServers": {
+    "jqassistant": {
+      "command": "/path/to/jqassistant/bin/jqassistant",
+      "args": [ "mcp" ]
+    }
+  }
+}
+----
+
+.Configuration using the Maven plugin
+[source,json]
+----
+{
+  "mcpServers": {
+    "jqassistant": {
+      "command": "mvn",
+      "args": [ "-q", "-B", "jqassistant:mcp" ]
+    }
+  }
+}
+----
+
+* The command must be executed in the directory of the project, i.e. where jQAssistant is usually executed.
+* For Maven the options `-q` (quiet) and `-B` (batch mode) are required, as the standard output is reserved for the protocol and must not contain any log messages.
+* The command line distribution must be started using the script `jqassistant` (or `jqassistant.cmd` for Windows), the deprecated script `jqassistant.sh` prints a message to the standard output.
+* The configuration of jQAssistant (e.g. plugins and store) is used as described in <<core:Configuration>>, there are no specific options for the MCP server.
+
+=== Tools
+
+The server provides the following tools:
+
+[options="header",cols="1,4"]
+|===
+| Tool             | Description
+| `get-schema`     | Returns the graph model created by the scanner plugins, i.e. node types with their labels, properties and outgoing relationships including descriptions
+| `get-concepts`   | Returns the concepts available for the project, including those provided by plugins
+| `execute-cypher` | Executes a Cypher statement and returns the result
+|===
+
+.Arguments of `get-schema`
+[options="header",cols="2,1,4"]
+|===
+| Name                    | Default | Description
+| `filter.labels`         |         | A list of label filters, each is a list of labels. A node type is returned if it provides all labels of at least one filter, e.g. `[["Java","Type"],["Java","Method"]]`
+| `include.properties`    | `true`  | Include the properties of the node types
+| `include.relationships` | `false` | Include the outgoing relationships of the node types
+| `include.descriptions`  | `true`  | Include the descriptions of node types, properties and relationships. They can be excluded to reduce the size of the result.
+|===
+
+.Arguments of `get-concepts`
+[options="header",cols="2,1,4"]
+|===
+| Name             | Default | Description
+| `filter.ids`     |         | A list of concept ids, the wildcards `+*+` and `+?+` are supported, e.g. `+java:*+`
+| `include.cypher` | `false` | Include the Cypher queries of the concepts
+|===
+
+.Arguments of `execute-cypher`
+[options="header",cols="2,1,4"]
+|===
+| Name         | Default | Description
+| `query`      |         | The Cypher statement (required)
+| `parameters` |         | The parameters of the statement, referenced by `$name`
+| `maxRows`    | `1000` | The maximum number of rows to return. The result indicates if further rows have been omitted.
+|===
+
+Nodes and relationships returned by `execute-cypher` contain the location of their source (i.e. path and line numbers) if it is available.
+If a statement cannot be executed (e.g. due to a syntax error) then the result provides the status `ERROR` and an error message.
+
+=== Restrictions
+
+WARNING: The tool `execute-cypher` is not restricted to read-only statements.
+Clauses like `CREATE`, `SET` or `DELETE` modify the store permanently.
+Review statements before approving their execution in the MCP client.
+A modified store can be restored by resetting it and executing scan and analysis again.
+
+NOTE: An embedded store can only be used by one process at the same time.
+While the MCP server is running other tasks or goals using the same store (e.g. `scan`, `analyze` or `server`) will fail, and vice versa.
+Stop the MCP server in the client before executing them or use a remote store.

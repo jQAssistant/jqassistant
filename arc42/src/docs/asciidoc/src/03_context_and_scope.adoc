@@ -31,6 +31,10 @@ include::../plantuml/03_business_context.puml[]
 |in / out
 |Defines concepts and constraints for the architecture and design of a software system and explores its structures, e.g. to assess dependencies, impact and risks.
 
+|AI assistant
+|in / out
+|Discovers the graph model and the available concepts and executes Cypher statements on behalf of a user, e.g. to answer questions about the structures of a software system.
+
 |Software system
 |in
 |Provides the artifacts to be analyzed, e.g. Java byte code, archives, Maven POMs, XML, YAML or JSON files, Git repositories.
@@ -118,4 +122,9 @@ The database files are stored on the file system (URI scheme `file`).
 |Graph exploration
 |HTTP (default port 7474), Bolt (default port 7687)
 |The `server` task enables the connectors of the embedded Neo4j instance, so that users can explore the graph using the Neo4j Browser or other Neo4j clients.
+
+|MCP server
+|Model Context Protocol, JSON-RPC via stdin / stdout
+|The task or goal `mcp` is started as process by an MCP client (e.g. a coding agent) and provides tools for exploring the graph.
+No network port is opened by the MCP server.
 |===

@@ -128,7 +128,7 @@
                     <artifactId>maven-plugin-plugin</artifactId>
                     <version>3.16.0</version>
                     <configuration>
-                        <requiredJavaVersion>${java.release}</requiredJavaVersion>
+                        <requiredJavaVersion>${maven.compiler.release}</requiredJavaVersion>
                         <requiredMavenVersion>${maven-api.version}</requiredMavenVersion>
                         <skipErrorNoDescriptorsFound>true</skipErrorNoDescriptorsFound>
                     </configuration>
@@ -282,7 +282,6 @@
         <dependency>
             <groupId>com.buschmais.jqassistant</groupId>
             <artifactId>jqa-distribution-specification</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <!--
          ! All non-jQAssistant go below!

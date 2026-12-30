@@ -14,7 +14,7 @@ The following constraints restrict the freedom of design and implementation deci
 |TC-1
 |Java as implementation platform
 |jQAssistant is implemented in Java and runs on the Java Virtual Machine.
-The code base is compiled for Java 17 (`java.release`, since 3.0), i.e. language features and APIs beyond Java 17 cannot be used in the core framework.
+The code base is compiled for Java 17 (`maven.compiler.release`, since 3.0), i.e. language features and APIs beyond Java 17 cannot be used in the core framework.
 Java is also the main analysis target and the platform of the integrated tools (Maven, Neo4j).
 
 |TC-2

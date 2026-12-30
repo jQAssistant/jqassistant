@@ -1,6 +1,7 @@
 @startuml
 
 folder "Core Framework" {
+  component mcp as "mcp"
   component runtime as "runtime"
   component analysis as "analysis"
   component scanner as "scanner"
@@ -13,6 +14,7 @@ folder "Core Framework" {
   component shared as "shared"
   component test as "test"
 
+  mcp -down-> runtime
   test -down-> runtime
   test -down-> resolver
   runtime -down-> scanner

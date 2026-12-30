@@ -62,7 +62,9 @@
         <!-- jQA build version -->
         <jqassistant.build.version>2.10.0-M4.3</jqassistant.build.version>
         <!-- The Java release version to be used as target for the compiler and Maven plugin metadata -->
-        <java.release>17</java.release>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
         <!-- library versions -->
         <assertj.version>3.27.7</assertj.version>
         <asm.version>9.11.1</asm.version>
@@ -94,6 +96,7 @@
         <mapstruct.version>1.7.0</mapstruct.version>
         <maven.version>3.6.3</maven.version>
         <maven-api.version>4.0.0-rc-7</maven-api.version>
+        <mcp-sdk.version>2.1.0</mcp-sdk.version>
         <micrometer.version>1.18.1</micrometer.version>
         <mockito.version>5.25.0</mockito.version>
         <model-assert.version>1.1.0</model-assert.version>
@@ -204,7 +207,7 @@
                         <localRepositoryPath>${project.build.directory}/it-repo</localRepositoryPath>
                         <mergeUserSettings>false</mergeUserSettings>
                         <properties>
-                            <maven.compiler.release>${java.release}</maven.compiler.release>
+                            <maven.compiler.release>${maven.compiler.release}</maven.compiler.release>
                         </properties>
                         <goals>
                             <goal>verify -e</goal>
@@ -274,7 +277,7 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <configuration>
                         <encoding>UTF-8</encoding>
-                        <release>${java.release}</release>
+                        <release>${maven.compiler.release}</release>
                         <annotationProcessorPaths>
                             <path>
                                 <groupId>org.projectlombok</groupId>
@@ -355,7 +358,7 @@
                             <configuration>
                                 <rules>
                                     <requireJavaVersion>
-                                        <version>${java.release}</version>
+                                        <version>${maven.compiler.release}</version>
                                     </requireJavaVersion>
                                     <requireMavenVersion>
                                         <version>${maven.version}</version>

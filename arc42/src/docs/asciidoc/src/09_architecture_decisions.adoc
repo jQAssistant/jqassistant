@@ -50,6 +50,10 @@ The fundamental decisions are summarized in <<section-solution-strategy>>.
 |9.9.1
 |Removal of AsciiDoc and PlantUML Support from Core
 |Accepted (since 2.0)
+
+|9.10.1
+|MCP Server Based on the MCP Java SDK Using stdio
+|Proposed (3.0)
 |===
 
 ifndef::confluence[]
@@ -72,6 +76,8 @@ include::09_architecture_decisions/09_07_configuration.adoc[]
 include::09_architecture_decisions/09_08_neo4j_versions.adoc[]
 
 include::09_architecture_decisions/09_09_documentation_support.adoc[]
+
+include::09_architecture_decisions/09_10_ai_integration.adoc[]
 
 :leveloffset: -1
 endif::confluence[]

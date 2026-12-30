@@ -114,6 +114,7 @@ Error messages include the context (e.g. item, path, scope and scanner pipeline 
 === 8.8. Logging
 
 * All modules use SLF4J as logging facade; the binding is provided by the execution environment (Maven logging or `slf4j-simple` in the CLI).
+* The `mcp` task reserves stdout for the protocol: the CLI logs to stderr, Maven must be executed in quiet and batch mode (`mvn -q -B jqassistant:mcp`).
 * The rules for logging are described in <<section-design-decisions>> (Logging with SLF4J) and validated by jQAssistant itself using the rules in `jqassistant/logging.xml` (group `jqa-logging`).
 
 [[section-concepts-compatibility]]
@@ -141,4 +142,4 @@ The test for passwords encrypted with Maven 3 (`encrypted-password/maven3`) is e
 Public contracts are located in `api`/`spi` only, `api` must not depend on `impl`.
 * *Boilerplate:* Lombok is used for generating code (e.g. `@Getter`, `@RequiredArgsConstructor`, `@Builder`, `@Slf4j`); `lombok.config` marks generated code with `@Generated`, so that tools (e.g. code coverage) can distinguish it from hand-written code.
 * *Character encoding:* files and streams are read and written with an explicitly specified charset, i.e. the result never depends on the platform default encoding.
-* *Logging:* see <<section-concepts-logging>>; output to `System.out`/`System.err` is reserved to the command line utility.
+* *Logging:* see <<section-concepts-logging>>; output to `System.out`/`System.err` is reserved to the command line utility; the MCP server uses stdout for its protocol.
