@@ -19,6 +19,7 @@ import com.buschmais.xo.api.Query.Result.CompositeRowObject;
 import com.buschmais.xo.api.XOException;
 import com.buschmais.xo.api.XOManager;
 import com.buschmais.xo.api.XOManagerFactory;
+import com.buschmais.xo.api.XOTransaction;
 import com.buschmais.xo.neo4j.api.model.Neo4jLabel;
 import com.buschmais.xo.neo4j.api.model.Neo4jNode;
 import com.buschmais.xo.neo4j.api.model.Neo4jRelationship;
@@ -31,6 +32,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -73,7 +75,7 @@ class ExecuteCypherToolTest {
 
     @BeforeEach
     void setUp() {
-        executeCypherTool = new ExecuteCypherTool(store, new JacksonMcpJsonMapper(JsonMapper.shared()));
+        executeCypherTool = createTool(false);
     }
 
     @Test
@@ -88,6 +90,58 @@ class ExecuteCypherToolTest {
             .destructiveHint()).isTrue();
         assertThat(executeCypherTool.getAnnotations()
             .idempotentHint()).isFalse();
+    }
+
+    @Test
+    void readOnlyToolMetadata() {
+        ExecuteCypherTool readOnlyTool = createTool(true);
+
+        assertThat(readOnlyTool.getDescription()).contains("Only read-only statements are allowed")
+            .doesNotContain("WARNING");
+        assertThat(readOnlyTool.getAnnotations()
+            .readOnlyHint()).isTrue();
+        assertThat(readOnlyTool.getAnnotations()
+            .destructiveHint()).isFalse();
+        assertThat(readOnlyTool.getAnnotations()
+            .idempotentHint()).isTrue();
+    }
+
+    /**
+     * The type of a query cannot be verified for a remote store, therefore the changes must be discarded.
+     */
+    @Test
+    void readOnlyRollsBackTransaction() {
+        stubQuery(Stream.of(row(Map.of("n", 1))));
+        XOTransaction transaction = stubTransaction();
+
+        ExecuteCypherResult executeCypherResult = (ExecuteCypherResult) createTool(true).execute(Map.of("query", QUERY));
+
+        assertThat(executeCypherResult.getStatus()).isEqualTo(SUCCESS);
+        assertThat(executeCypherResult.getRowCount()).isEqualTo(1);
+        InOrder inOrder = inOrder(transaction, query, result);
+        inOrder.verify(transaction)
+            .begin();
+        inOrder.verify(query)
+            .execute();
+        inOrder.verify(result)
+            .close();
+        inOrder.verify(transaction)
+            .rollback();
+        verify(transaction, never()).commit();
+    }
+
+    @Test
+    void readOnlyRollsBackTransactionOnError() {
+        stubXOManager();
+        when(query.execute()).thenThrow(new IllegalStateException("Invalid input"));
+        XOTransaction transaction = stubTransaction();
+
+        ExecuteCypherResult executeCypherResult = (ExecuteCypherResult) createTool(true).execute(Map.of("query", QUERY));
+
+        assertThat(executeCypherResult.getStatus()).isEqualTo(ERROR);
+        assertThat(executeCypherResult.getErrorMessage()).isEqualTo("Invalid input");
+        verify(transaction).rollback();
+        verify(transaction, never()).commit();
     }
 
     @Test
@@ -387,6 +441,16 @@ class ExecuteCypherToolTest {
 
     private ExecuteCypherResult execute(Map<String, Object> arguments) {
         return (ExecuteCypherResult) executeCypherTool.execute(arguments);
+    }
+
+    private ExecuteCypherTool createTool(boolean readOnly) {
+        return new ExecuteCypherTool(store, new JacksonMcpJsonMapper(JsonMapper.shared()), readOnly);
+    }
+
+    private XOTransaction stubTransaction() {
+        XOTransaction transaction = mock(XOTransaction.class);
+        when(xoManager.currentTransaction()).thenReturn(transaction);
+        return transaction;
     }
 
     private void stubXOManager() {

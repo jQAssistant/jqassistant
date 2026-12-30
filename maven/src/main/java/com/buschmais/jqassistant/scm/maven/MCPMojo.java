@@ -24,7 +24,8 @@ public class MCPMojo extends AbstractMojo {
                 RuleSet ruleSet = readRules(mavenTaskContext);
                 withStore(store -> {
                     try {
-                        new MCPServer(store, ruleSet).run();
+                        new MCPServer(store, ruleSet, mavenTaskContext.getConfiguration()
+                            .mcp()).run();
                     } catch (InterruptedException e) {
                         Thread.currentThread()
                             .interrupt();

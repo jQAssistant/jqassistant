@@ -388,6 +388,14 @@ jqassistant:
     # -Djqassistant.server.open-browser: true|false
     open-browser: false
 
+# The MCP server configuration
+  mcp:
+
+    # Reject Cypher statements modifying the store and discard their changes
+    #
+    # -Djqassistant.mcp.read-only: true|false
+    read-only: true
+
 ----
 
 === Environment Variables

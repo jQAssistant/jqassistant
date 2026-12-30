@@ -22,7 +22,7 @@ public class MCPTask extends AbstractRuleTask {
             .rule());
         withStore(configuration, store -> {
             try {
-                new MCPServer(store, ruleSet).run();
+                new MCPServer(store, ruleSet, configuration.mcp()).run();
             } catch (InterruptedException e) {
                 Thread.currentThread()
                     .interrupt();

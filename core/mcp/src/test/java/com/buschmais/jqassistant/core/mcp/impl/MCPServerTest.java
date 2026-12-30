@@ -53,7 +53,7 @@ class MCPServerTest {
         PipedInputStream clientPipe = new PipedInputStream();
         PipedOutputStream serverOutput = new PipedOutputStream(clientPipe);
         clientInput = new BufferedReader(new InputStreamReader(clientPipe, UTF_8));
-        mcpServer = new MCPServer(store, ruleSet, serverInput, serverOutput);
+        mcpServer = new MCPServer(store, ruleSet, () -> true, serverInput, serverOutput);
         serverResult = new CompletableFuture<>();
         serverThread = new Thread(() -> {
             try {
