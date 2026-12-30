@@ -36,3 +36,34 @@ jobs:
       sonarcloud_token: ${{ secrets.SONARCLOUD_TOKEN }}
       confluence_username: ${{ secrets.CONFLUENCE_USERNAME }}
       confluence_password: ${{ secrets.CONFLUENCE_PASSWORD }}
+
+  maven4:
+    name: Maven 4 Invoker tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      MAVEN4_VERSION: "4.0.0-rc-7"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: 'maven'
+      - uses: s4u/maven-settings-action@v4.1.0
+        with:
+          sonatypeSnapshots: true
+          mirrors: |
+            [{
+              "id": "google-maven-central-eu",
+              "name": "Google Maven Central (Europe)",
+              "mirrorOf": "central",
+              "url": "https://maven-central-eu.storage-download.googleapis.com/maven2/"
+            }]
+      - name: Install Maven 4
+        run: |
+          mvn --batch-mode --non-recursive dependency:unpack -Dartifact=org.apache.maven:apache-maven:$MAVEN4_VERSION:tar.gz:bin -DoutputDirectory=$RUNNER_TEMP/maven4
+          echo "MAVEN4_HOME=$RUNNER_TEMP/maven4/apache-maven-$MAVEN4_VERSION" >> "$GITHUB_ENV"
+      - name: Run Maven 4 Invoker tests
+        run: mvn --batch-mode --update-snapshots -Pmaven4-IT -Dmaven4.home=$MAVEN4_HOME install -pl bom,maven -am -DskipTests -Djqassistant.skip=true
