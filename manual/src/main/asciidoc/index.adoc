@@ -26,6 +26,8 @@ include::{docRoot}/com.buschmais.jqassistant/jqassistant-maven-plugin/asciidoc/r
 
 include::include/configuration.adoc[]
 
+include::include/mcp.adoc[]
+
 include::include/plugins.adoc[]
 
 include::include/metrics.adoc[]

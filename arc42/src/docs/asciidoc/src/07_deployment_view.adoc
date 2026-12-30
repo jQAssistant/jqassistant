@@ -79,6 +79,9 @@ Caching the local Maven repository between pipeline runs avoids repeated downloa
 |Standalone CLI
 |The CLI is used for non-Maven projects or for analyzing existing artifacts (e.g. JAR or WAR files), e.g. `jqassistant scan -f my-application.war` followed by `jqassistant analyze` or `jqassistant server`.
 
+|AI-assisted development
+|An MCP client on the developer machine (e.g. a coding agent) starts `jqassistant mcp` or `mvn -q -B jqassistant:mcp` in the project directory to explore the graph created by a preceding scan and analysis.
+
 |Shared remote database
 |Scan results are written to a remote Neo4j server, e.g. to provide the graph of a system to several users or for analyses spanning multiple builds.
 |===

@@ -5,6 +5,7 @@ skinparam linetype polyline
 
 actor developer as "Software Developer"
 actor architect as "Software Architect"
+rectangle assistant as "AI Assistant"
 
 rectangle system as "Software System\n(artifacts to analyze)"
 rectangle rules as "Project Rules\n& Configuration"
@@ -19,6 +20,7 @@ rectangle docs as "Documentation\n(e.g. arc42, AsciiDoc)"
 
 developer --> jqa : runs, explores graph
 architect --> jqa : defines rules, explores graph
+assistant --> jqa : explores graph
 system --> jqa : artifacts
 rules --> jqa : rules, configuration
 plugins --> jqa : scanners, rules, reports

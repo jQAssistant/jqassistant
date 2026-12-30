@@ -205,6 +205,7 @@ If multiple, partially overlapping configurations are provided then the followin
 * <<cli:available-scopes>>
 * <<cli:effective-configuration>>
 * <<cli:effective-rules>>
+* <<cli:mcp>>
 * <<cli:report>>
 * <<cli:scan>>
 * <<cli:server>>
@@ -248,6 +249,12 @@ Print the current configuration as YAML representation on the console.
 ==== effective-rules
 
 List the rules which would be executed for an analysis and the given concepts, constraints or groups.
+
+[[cli:mcp]]
+==== mcp
+
+Starts a server for the Model Context Protocol (MCP) providing access to the database and the available rules for AI assistants.
+The task is usually executed by an MCP client, see <<core:mcp-server>>.
 
 [[cli:report]]
 ==== report

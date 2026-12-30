@@ -61,6 +61,9 @@ ifndef::imagesdir[:imagesdir: ../images]
 |*Label*
 |Neo4j concept for typing nodes (e.g. `:Java:Type:Class`). A node may have several labels.
 
+|*MCP (Model Context Protocol)*
+|Open protocol for connecting AI assistants to tools and data sources. jQAssistant provides an MCP server by the task `mcp`.
+
 |*Mojo*
 |Implementation of a Maven goal, e.g. `jqassistant:scan` or `jqassistant:analyze`.
 
