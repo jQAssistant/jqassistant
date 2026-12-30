@@ -109,6 +109,7 @@ A Java type. Can be qualified by either `:Class`, `:Interface`, `:Enum`, `:Recor
 | fqn             | Fully qualified name, e.g. `java.lang.Object`
 | name            | The local name, e.g. `Object`
 | sourceFileName  | The name of the source file, e.g. `Object.java` (optional).
+| sourcePath      | The path of the source file referenced by `HAS_SOURCE_FILE` relative to the project root, e.g. `src/main/java/com/example/Foo.java` (optional, only present if the source file has been resolved).
 | visibility      | optional, the visibility of the type, can be either `public`, `protected`, `default` or `private`
 | abstract        | optional, `true` indicates that the type is abstract, e.g. `public abstract class ...`
 | static          | optional, `true` indicates that the type has the static modifier, e.g. `private static class ...`

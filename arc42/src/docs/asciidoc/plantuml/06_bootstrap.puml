@@ -1,0 +1,31 @@
+@startuml
+autonumber
+actor User
+participant "Main\n(CLI)" as main
+participant "Configuration\n(SmallRye Config)" as config
+participant "PluginResolver" as resolver
+participant "Maven\nRepository" as repo
+participant "PluginRepository" as plugins
+participant "StoreFactory" as storeFactory
+participant "Task" as task
+
+User -> main : jqassistant <tasks> [options]
+main -> config : load configuration\n(YAML files, env vars, system props, CLI options)
+main -> resolver : createClassLoader(configuration)
+resolver -> repo : resolve configured plugins\n(and their dependencies)
+resolver --> main : PluginClassLoader
+main -> plugins : initialize()
+note right of plugins
+  read META-INF/jqassistant-plugin.xml
+  of all plugins: model, scanners,
+  rules, rule parsers, interpreters,
+  report plugins
+end note
+main -> storeFactory : create(store plugin repository)
+loop for each requested task
+  main -> task : initialize(pluginRepository, storeFactory)
+  main -> task : run(configuration)
+end
+main -> plugins : destroy()
+main --> User : exit code
+@enduml

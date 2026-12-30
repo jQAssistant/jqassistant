@@ -1,52 +1,22 @@
 package com.buschmais.jqassistant.plugin.maven.test.scanner;
 
-import java.io.File;
 import java.util.*;
 
 import com.buschmais.jqassistant.core.scanner.api.DefaultScope;
-import com.buschmais.jqassistant.core.scanner.api.ScannerContext;
 import com.buschmais.jqassistant.plugin.common.api.model.ArtifactDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.PropertyDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.ValueDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.scanner.JavaScope;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
-import com.buschmais.jqassistant.plugin.maven.api.artifact.ArtifactResolver;
-import com.buschmais.jqassistant.plugin.maven.api.artifact.Coordinates;
 import com.buschmais.jqassistant.plugin.maven.api.model.*;
-import com.buschmais.jqassistant.plugin.maven.impl.scanner.artifact.MavenArtifactResolver;
 
 import org.junit.Assert;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.atLeastOnce;
-import static org.mockito.Mockito.verify;
 
 class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
-
-    /**
-     * Scans and tests pom.xml files.
-     *
-     */
-    @Test
-    void artifactResolver() {
-        final File directory = getClassesDirectory(MavenPomXmlFileScannerIT.class);
-        final ArtifactResolver artifactResolverSpy = Mockito.spy(new MavenArtifactResolver());
-        execute(ARTIFACT_ID, (artifact, scanner) -> {
-            ScannerContext context = scanner.getContext();
-            context.push(ArtifactResolver.class, artifactResolverSpy);
-            scanner.scan(directory, directory.getAbsolutePath(), JavaScope.CLASSPATH);
-            context.pop(ArtifactResolver.class);
-            return Collections.emptyList();
-        });
-        verify(artifactResolverSpy, atLeastOnce()).resolve(Mockito.any(Coordinates.class), Mockito.any(ScannerContext.class));
-        store.beginTransaction();
-        validateParentPom();
-        validateChildPom();
-        store.commitTransaction();
-    }
 
     /**
      * Scans and tests pom.xml files.
@@ -81,9 +51,10 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
         scanClassPathResource(DefaultScope.NONE, "/dependency/2/pom.xml");
         scanClassPathResource(DefaultScope.NONE, "/dependency/1/pom.xml");
         store.beginTransaction();
-        MavenDependencyDescriptor dependencyDescriptor = store
-            .executeQuery("MATCH (:Maven:Pom:Xml:File{artifactId:'test2'})-[:DECLARES_DEPENDENCY]->(d:Maven:Dependency) RETURN d")
-            .getSingleResult().get("d", MavenDependencyDescriptor.class);
+        MavenDependencyDescriptor dependencyDescriptor = store.executeQuery(
+                "MATCH (:Maven:Pom:Xml:File{artifactId:'test2'})-[:DECLARES_DEPENDENCY]->(d:Maven:Dependency) RETURN d")
+            .getSingleResult()
+            .get("d", MavenDependencyDescriptor.class);
         assertThat(dependencyDescriptor).isNotNull();
         MavenArtifactDescriptor toArtifact = dependencyDescriptor.getToArtifact();
         assertThat(toArtifact.getFullQualifiedName()).isEqualTo("com.buschmais.jqassistant:test1:jar:1.0.0-SNAPSHOT");
@@ -103,7 +74,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         store.beginTransaction();
 
-        List<MavenPomXmlDescriptor> mavenPomDescriptors = query("MATCH (n:File:Maven:Xml:Pom) WHERE n.fileName=~ \".*/dependency-reduced-pom-file.xml\" RETURN n").getColumn("n");
+        List<MavenPomXmlDescriptor> mavenPomDescriptors = query(
+            "MATCH (n:File:Maven:Xml:Pom) WHERE n.fileName=~ \".*/dependency-reduced-pom-file.xml\" RETURN n").getColumn("n");
         assertThat(mavenPomDescriptors).hasSize(1);
 
         store.commitTransaction();
@@ -115,7 +87,7 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
      */
     @Test
     void invalidPomFile() {
-        scanClassPathResource(JavaScope.CLASSPATH,"/invalid/pom.xml");
+        scanClassPathResource(JavaScope.CLASSPATH, "/invalid/pom.xml");
         store.beginTransaction();
         List<MavenPomXmlDescriptor> mavenPomDescriptors = query("MATCH (n:File:Maven:Xml:Pom) WHERE n.xmlWellFormed=false RETURN n").getColumn("n");
         assertThat(mavenPomDescriptors).hasSize(1);
@@ -125,7 +97,7 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
     @Test
     void organizationInPomFile() {
-        scanClassPathResource(JavaScope.CLASSPATH,"/with-organization/pom.xml");
+        scanClassPathResource(JavaScope.CLASSPATH, "/with-organization/pom.xml");
         store.beginTransaction();
         List<MavenOrganizationDescriptor> organisationDescriptors = query("MATCH (o:Organization:Maven) RETURN o").getColumn("o");
         assertThat(organisationDescriptors).isNotNull();
@@ -143,8 +115,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
     void relationBetweenPOMAndOrganisationWorks() {
         scanClassPathResource(JavaScope.CLASSPATH, "/with-organization/pom.xml");
         store.beginTransaction();
-        List<MavenOrganizationDescriptor> organisationDescriptors =
-                query("MATCH (p:Maven:Pom)-[:HAS_ORGANIZATION]->(o:Organization:Maven) RETURN o").getColumn("o");
+        List<MavenOrganizationDescriptor> organisationDescriptors = query("MATCH (p:Maven:Pom)-[:HAS_ORGANIZATION]->(o:Organization:Maven) RETURN o").getColumn(
+            "o");
         assertThat(organisationDescriptors).isNotNull();
         assertThat(organisationDescriptors).hasSize(1);
 
@@ -162,10 +134,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         store.beginTransaction();
 
-        List<MavenRepositoryDescriptor> repoDescriptors =
-                query("MATCH (f:File:Maven:Xml:Pom) -[:HAS_REPOSITORY]->(r:Maven:Repository) " +
-                        "WHERE f.fileName='/repository/1/pom.xml' " +
-                        "RETURN r").getColumn("r");
+        List<MavenRepositoryDescriptor> repoDescriptors = query(
+            "MATCH (f:File:Maven:Xml:Pom) -[:HAS_REPOSITORY]->(r:Maven:Repository) " + "WHERE f.fileName='/repository/1/pom.xml' " + "RETURN r").getColumn("r");
 
         assertThat(repoDescriptors).hasSize(1);
 
@@ -192,10 +162,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         store.beginTransaction();
 
-        List<MavenRepositoryDescriptor> repoDescriptors =
-                query("MATCH (f:File:Maven:Xml:Pom) -[:HAS_REPOSITORY]->(r:Maven:Repository) " +
-                        "WHERE f.fileName='/repository/2/pom.xml' " +
-                        "RETURN r").getColumn("r");
+        List<MavenRepositoryDescriptor> repoDescriptors = query(
+            "MATCH (f:File:Maven:Xml:Pom) -[:HAS_REPOSITORY]->(r:Maven:Repository) " + "WHERE f.fileName='/repository/2/pom.xml' " + "RETURN r").getColumn("r");
 
         assertThat(repoDescriptors).hasSize(1);
 
@@ -222,10 +190,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         store.beginTransaction();
 
-        List<MavenRepositoryDescriptor> repoDescriptors =
-                query("MATCH (f:File:Maven:Xml:Pom) -[:HAS_REPOSITORY]->(r:Maven:Repository) " +
-                        "WHERE f.fileName='/repository/3/pom.xml' " +
-                        "RETURN r").getColumn("r");
+        List<MavenRepositoryDescriptor> repoDescriptors = query(
+            "MATCH (f:File:Maven:Xml:Pom) -[:HAS_REPOSITORY]->(r:Maven:Repository) " + "WHERE f.fileName='/repository/3/pom.xml' " + "RETURN r").getColumn("r");
 
         assertThat(repoDescriptors).hasSize(1);
 
@@ -252,12 +218,9 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         store.beginTransaction();
 
-        List<MavenRepositoryDescriptor> repoDescriptors =
-                query("MATCH (f:File:Maven:Xml:Pom) " +
-                        "-[:HAS_PROFILE]->(:Maven:Profile) " +
-                        "-[:HAS_REPOSITORY]->(r:Maven:Repository) " +
-                        "WHERE f.fileName='/repository/4/pom.xml' " +
-                        "RETURN r").getColumn("r");
+        List<MavenRepositoryDescriptor> repoDescriptors = query(
+            "MATCH (f:File:Maven:Xml:Pom) " + "-[:HAS_PROFILE]->(:Maven:Profile) " + "-[:HAS_REPOSITORY]->(r:Maven:Repository) "
+                + "WHERE f.fileName='/repository/4/pom.xml' " + "RETURN r").getColumn("r");
 
         assertThat(repoDescriptors).hasSize(1);
 
@@ -288,9 +251,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         store.beginTransaction();
 
-        List<MavenPomXmlDescriptor> pomDescriptors = query("MATCH (n:File:Maven:Xml:Pom) " +
-                                                           "WHERE n.fileName='/with-developers/pom.xml' " +
-                                                           "RETURN n").getColumn("n");
+        List<MavenPomXmlDescriptor> pomDescriptors = query(
+            "MATCH (n:File:Maven:Xml:Pom) " + "WHERE n.fileName='/with-developers/pom.xml' " + "RETURN n").getColumn("n");
 
         assertThat(pomDescriptors).hasSize(1);
 
@@ -298,7 +260,10 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         assertThat(descriptor.getDevelopers()).hasSize(1);
 
-        MavenDeveloperDescriptor developer = descriptor.getDevelopers().stream().findFirst().get();
+        MavenDeveloperDescriptor developer = descriptor.getDevelopers()
+            .stream()
+            .findFirst()
+            .get();
 
         assertThat(developer.getId()).isEqualTo("he");
         assertThat(developer.getName()).isEqualTo("Alexej Alexandrowitsch Karenin");
@@ -312,14 +277,15 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         List<MavenParticipantRoleDescriptor> roles = developer.getRoles();
 
-        assertThat(roles.stream().map(role -> role.getName()).collect(toList())).containsExactlyInAnyOrder("husband", "public officer", "father");
+        assertThat(roles.stream()
+            .map(role -> role.getName())
+            .collect(toList())).containsExactlyInAnyOrder("husband", "public officer", "father");
 
-        List<MavenDeveloperDescriptor> developers = query("MATCH (d:Maven:Developer:Participant) " +
-                                                          "WHERE not(d:Contributor) RETURN d")
-                                                        .getColumn("d");
+        List<MavenDeveloperDescriptor> developers = query("MATCH (d:Maven:Developer:Participant) " + "WHERE not(d:Contributor) RETURN d").getColumn("d");
 
         assertThat(developers).hasSize(1);
-        assertThat(developers.get(0).getId()).isEqualTo("he");
+        assertThat(developers.get(0)
+            .getId()).isEqualTo("he");
         store.commitTransaction();
     }
 
@@ -333,9 +299,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         store.beginTransaction();
 
-        List<MavenPomXmlDescriptor> pomDescriptors = query("MATCH (n:File:Maven:Xml:Pom) " +
-                                                           "WHERE n.fileName='/with-developers/pom.xml' " +
-                                                           "RETURN n").getColumn("n");
+        List<MavenPomXmlDescriptor> pomDescriptors = query(
+            "MATCH (n:File:Maven:Xml:Pom) " + "WHERE n.fileName='/with-developers/pom.xml' " + "RETURN n").getColumn("n");
 
         assertThat(pomDescriptors).hasSize(1);
 
@@ -343,7 +308,10 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         assertThat(descriptor.getContributors()).hasSize(1);
 
-        MavenContributorDescriptor contributor = descriptor.getContributors().stream().findFirst().get();
+        MavenContributorDescriptor contributor = descriptor.getContributors()
+            .stream()
+            .findFirst()
+            .get();
 
         assertThat(contributor.getName()).isEqualTo("Till Eulenspiegel");
         assertThat(contributor.getOrganization()).isEqualTo("Familie Eulenspiegel");
@@ -356,14 +324,15 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         List<MavenParticipantRoleDescriptor> roles = contributor.getRoles();
 
-        assertThat(roles.stream().map(role -> role.getName()).collect(toList())).containsExactlyInAnyOrder("Narr");
+        assertThat(roles.stream()
+            .map(role -> role.getName())
+            .collect(toList())).containsExactlyInAnyOrder("Narr");
 
-        List<MavenContributorDescriptor> developers = query("MATCH (c:Maven:Contributor:Participant) " +
-                                                            "WHERE not(c:Developer) RETURN c")
-            .getColumn("c");
+        List<MavenContributorDescriptor> developers = query("MATCH (c:Maven:Contributor:Participant) " + "WHERE not(c:Developer) RETURN c").getColumn("c");
 
         assertThat(developers).hasSize(1);
-        assertThat(developers.get(0).getEmail()).isEqualTo("till@eulenspiegel.org");
+        assertThat(developers.get(0)
+            .getEmail()).isEqualTo("till@eulenspiegel.org");
         store.commitTransaction();
     }
 
@@ -399,12 +368,17 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
         assertThat(parentDescriptor.getGroup()).isEqualTo("com.buschmais.jqassistant");
         assertThat(parentDescriptor.getName()).isEqualTo("jqassistant.parent");
         assertThat(parentDescriptor.getVersion()).isEqualTo("1.0.0-RC-SNAPSHOT");
+        List<ArtifactDescriptor> artifacts = query(
+            "MATCH (child:File:Maven:Xml:Pom{fileName:$childPomFileName})-[:HAS_PARENT]->(parentArtifact)<-[:DESCRIBES]-(parent:File:Maven:Xml:Pom{fileName:$parentPomFileName}) RETURN parentArtifact",
+            Map.of("childPomFileName", "/child/pom.xml", "parentPomFileName", "/pom.xml")).getColumn("parentArtifact");
+        assertThat(artifacts).hasSize(1)
+            .containsExactly(parentDescriptor);
 
         // validate dependencies
         Map<String, Object> params = new HashMap<>();
         params.put("pom", pomDescriptor);
         List<MavenDependencyDescriptor> dependencyDescriptors = query(
-                "MATCH (pom:Pom)-[:DECLARES_DEPENDENCY]->(d:Maven:Dependency) WHERE id(pom)=$pom RETURN d", params).getColumn("d");
+            "MATCH (pom:Pom)-[:DECLARES_DEPENDENCY]->(d:Maven:Dependency) WHERE id(pom)=$pom RETURN d", params).getColumn("d");
 
         assertThat(dependencyDescriptors).hasSize(4);
 
@@ -425,19 +399,19 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
      * given fields exists.
      *
      * @param dependencyDescriptors
-     *            Descriptors containing all dependencies.
+     *     Descriptors containing all dependencies.
      * @param dependency
-     *            expected dependency informations.
+     *     expected dependency informations.
      */
     private void verifyDependency(List<MavenDependencyDescriptor> dependencyDescriptors, Dependency dependency) {
         for (MavenDependencyDescriptor mavenDependencyDescriptor : dependencyDescriptors) {
             MavenArtifactDescriptor dependencyDescriptor = mavenDependencyDescriptor.getToArtifact();
             if (Objects.equals(dependencyDescriptor.getGroup(), dependency.group) && //
-                    Objects.equals(dependencyDescriptor.getName(), dependency.name) && //
-                    Objects.equals(dependencyDescriptor.getClassifier(), dependency.classifier) && //
-                    Objects.equals(dependencyDescriptor.getType(), dependency.type) && //
-                    Objects.equals(dependencyDescriptor.getVersion(), dependency.version) && //
-                    Objects.equals(mavenDependencyDescriptor.getScope(), dependency.scope)) {
+                Objects.equals(dependencyDescriptor.getName(), dependency.name) && //
+                Objects.equals(dependencyDescriptor.getClassifier(), dependency.classifier) && //
+                Objects.equals(dependencyDescriptor.getType(), dependency.type) && //
+                Objects.equals(dependencyDescriptor.getVersion(), dependency.version) && //
+                Objects.equals(mavenDependencyDescriptor.getScope(), dependency.scope)) {
                 return;
             }
         }
@@ -451,7 +425,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
         List<MavenPomXmlDescriptor> mavenPomDescriptors = query("MATCH (n:File:Maven:Xml:Pom) WHERE n.fileName='/pom.xml' RETURN n").getColumn("n");
         assertThat(mavenPomDescriptors).hasSize(1);
 
-        MavenPomXmlDescriptor pomDescriptor = mavenPomDescriptors.iterator().next();
+        MavenPomXmlDescriptor pomDescriptor = mavenPomDescriptors.iterator()
+            .next();
         assertThat(pomDescriptor.getGroupId()).isEqualTo("com.buschmais.jqassistant");
         assertThat(pomDescriptor.getArtifactId()).isEqualTo("jqassistant.parent");
         assertThat(pomDescriptor.getVersion()).isEqualTo("1.0.0-RC-SNAPSHOT");
@@ -462,15 +437,16 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
         List<MavenLicenseDescriptor> licenseDescriptors = pomDescriptor.getLicenses();
         assertThat(mavenPomDescriptors).hasSize(1);
-        MavenLicenseDescriptor licenseDescriptor = licenseDescriptors.iterator().next();
+        MavenLicenseDescriptor licenseDescriptor = licenseDescriptors.iterator()
+            .next();
         assertThat(licenseDescriptor.getName()).isEqualTo("GNU General Public License, v3");
         assertThat(licenseDescriptor.getUrl()).isEqualTo("http://www.gnu.org/licenses/gpl-3.0.html");
 
         // dependency management
-        Map<String,Object> params = new HashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("pom", pomDescriptor);
         List<MavenDependencyDescriptor> managedDependencyDescriptors = query(
-                "MATCH (pom)-[:MANAGES_DEPENDENCY]->(d:Maven:Dependency) WHERE id(pom)=$pom RETURN d", params).getColumn("d");
+            "MATCH (pom)-[:MANAGES_DEPENDENCY]->(d:Maven:Dependency) WHERE id(pom)=$pom RETURN d", params).getColumn("d");
         List<Dependency> managedDependencies = getExpectedManagedParentDependencies();
         assertThat(managedDependencyDescriptors).hasSize(managedDependencies.size());
 
@@ -491,7 +467,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
         // modules
         List<MavenModuleDescriptor> modules = pomDescriptor.getModules();
         assertThat(modules).hasSize(1);
-        assertThat(modules.get(0).getName()).isEqualTo("child");
+        assertThat(modules.get(0)
+            .getName()).isEqualTo("child");
 
         // plugins
         List<MavenPluginDescriptor> pluginDescriptors = pomDescriptor.getPlugins();
@@ -534,13 +511,14 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
 
     private void checkProfile(List<MavenProfileDescriptor> profileDescriptors, Profile profile) {
         for (MavenProfileDescriptor mavenProfileDescriptor : profileDescriptors) {
-            if (mavenProfileDescriptor.getId().equals(profile.id)) {
+            if (mavenProfileDescriptor.getId()
+                .equals(profile.id)) {
                 // dependencies
                 List<Dependency> dependencies = profile.dependencies;
                 Map<String, Object> params = new HashMap<>();
                 params.put("profile", mavenProfileDescriptor);
                 List<MavenDependencyDescriptor> profileDeps = query(
-                        "MATCH (p:Maven:Profile)-[:DECLARES_DEPENDENCY]->(d:Maven:Dependency) WHERE id(p)=$profile RETURN d", params).getColumn("d");
+                    "MATCH (p:Maven:Profile)-[:DECLARES_DEPENDENCY]->(d:Maven:Dependency) WHERE id(p)=$profile RETURN d", params).getColumn("d");
                 for (Dependency dependency : dependencies) {
                     verifyDependency(profileDeps, dependency);
                 }
@@ -620,7 +598,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
             assertThat(execution.goals).hasSize(goalDescriptors.size());
 
             for (MavenExecutionGoalDescriptor goalDescriptor : goalDescriptors) {
-                assertThat(execution.goals).as("Unexpected goal: " + goalDescriptor.getName()).contains(goalDescriptor.getName());
+                assertThat(execution.goals).as("Unexpected goal: " + goalDescriptor.getName())
+                    .contains(goalDescriptor.getName());
             }
             checkConfiguration(pluginExecutionDescriptor.getConfiguration(), execution.configuration);
         }
@@ -638,7 +617,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
     @SuppressWarnings("unchecked")
     private void validateConfigurationEntry(List<ValueDescriptor<?>> descriptors, ConfigEntry entry) {
         for (ValueDescriptor<?> valueDescriptor : descriptors) {
-            if (valueDescriptor.getName().equals(entry.name)) {
+            if (valueDescriptor.getName()
+                .equals(entry.name)) {
                 if (entry instanceof SimpleConfigEntry) {
                     assertThat(((SimpleConfigEntry) entry).value).isEqualTo(valueDescriptor.getValue());
                     return;
@@ -658,11 +638,11 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
             MavenArtifactDescriptor artifact = pluginDescriptor.getArtifact();
             assertThat(artifact).isNotNull();
             if (Objects.equals(artifact.getClassifier(), plugin.classifier) && //
-                    Objects.equals(artifact.getGroup(), plugin.group) && //
-                    Objects.equals(artifact.getName(), plugin.name) && //
-                    Objects.equals(artifact.getType(), "jar") && //
-                    Objects.equals(artifact.getVersion(), plugin.version) && //
-                    Objects.equals(pluginDescriptor.isInherited(), plugin.inherited)) {
+                Objects.equals(artifact.getGroup(), plugin.group) && //
+                Objects.equals(artifact.getName(), plugin.name) && //
+                Objects.equals(artifact.getType(), "jar") && //
+                Objects.equals(artifact.getVersion(), plugin.version) && //
+                Objects.equals(pluginDescriptor.isInherited(), plugin.inherited)) {
                 return pluginDescriptor;
             }
         }
@@ -673,8 +653,8 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
     private MavenPluginExecutionDescriptor validatePluginExecution(List<MavenPluginExecutionDescriptor> executionDescriptors, Execution execution) {
         for (MavenPluginExecutionDescriptor mavenPluginExecutionDescriptor : executionDescriptors) {
             if (Objects.equals(mavenPluginExecutionDescriptor.getId(), execution.id) && //
-                    Objects.equals(mavenPluginExecutionDescriptor.getPhase(), execution.phase) && //
-                    Objects.equals(mavenPluginExecutionDescriptor.isInherited(), execution.inherited)) {
+                Objects.equals(mavenPluginExecutionDescriptor.getPhase(), execution.phase) && //
+                Objects.equals(mavenPluginExecutionDescriptor.isInherited(), execution.inherited)) {
                 return mavenPluginExecutionDescriptor;
             }
         }
@@ -908,7 +888,9 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
             super.type = "jar";
         }
 
-        /** {@inheritDoc} */
+        /**
+         * {@inheritDoc}
+         */
         @Override
         public String toString() {
             return String.format("%s:%s:%s:%s:%s:%s", group, name, type, version, classifier, scope);
@@ -925,7 +907,9 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
             super.type = type;
         }
 
-        /** {@inheritDoc} */
+        /**
+         * {@inheritDoc}
+         */
         @Override
         public String toString() {
             return String.format("%s:%s:%s:%s:%s:%s", group, name, type, version, classifier, inherited);
@@ -938,7 +922,9 @@ class MavenPomXmlFileScannerIT extends AbstractJavaPluginIT {
         private Configuration configuration;
         private List<String> goals = new ArrayList<>();
 
-        /** {@inheritDoc} */
+        /**
+         * {@inheritDoc}
+         */
         @Override
         public String toString() {
             return String.format("%s:%s:%s", id, phase, inherited);

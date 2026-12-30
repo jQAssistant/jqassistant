@@ -1,0 +1,33 @@
+@startuml
+autonumber
+participant "Maven" as maven
+participant "jqassistant:scan" as scan
+participant "jqassistant:analyze" as analyze
+participant "CachingStoreProvider" as provider
+participant "Store" as store
+
+note over maven
+  Reactor with root module R
+  and modules M1, M2
+end note
+
+maven -> scan : execute (module R)
+scan -> provider : getStore(root module R)
+provider -> store : create and start
+scan -> store : enterProject: reset (optional)\nenterModule: scan R
+maven -> analyze : execute (module R)
+note right of analyze : not last module: nothing to do
+
+maven -> scan : execute (module M1)
+scan -> provider : getStore(R)
+provider --> scan : cached store
+scan -> store : enterModule: scan M1
+maven -> analyze : execute (module M1)
+
+maven -> scan : execute (module M2)
+scan -> store : enterModule: scan M2
+maven -> analyze : execute (module M2)
+analyze -> analyze : last module of root module R
+analyze -> store : leaveProject: analyze rules,\nwrite reports, verify results
+analyze --> maven : success / MojoFailureException
+@enduml

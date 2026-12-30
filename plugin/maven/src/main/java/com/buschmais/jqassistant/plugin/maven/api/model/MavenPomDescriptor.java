@@ -3,6 +3,7 @@ package com.buschmais.jqassistant.plugin.maven.api.model;
 import java.util.List;
 import java.util.Set;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.jqassistant.plugin.common.api.model.ArtifactDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.NamedDescriptor;
 import com.buschmais.jqassistant.plugin.maven.api.report.Maven;
@@ -20,6 +21,7 @@ import static com.buschmais.jqassistant.plugin.maven.api.report.Maven.MavenLangu
  * @see Model
  * @author ronald.kunzmann@buschmais.com
  */
+@Description("A Maven POM (project object model).")
 @Maven(Pom)
 @Label(value = "Pom")
 public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescriptor, MavenCoordinatesDescriptor, MavenDependentDescriptor, NamedDescriptor {
@@ -29,6 +31,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      *
      * @return The described artifacts.
      */
+    @Description("The artifacts described by the POM.")
     @Relation("DESCRIBES")
     Set<ArtifactDescriptor> getDescribes();
 
@@ -37,6 +40,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      *
      * @return The parent POM.
      */
+    @Description("The artifact representing the parent POM (optional).")
     @Relation("HAS_PARENT")
     ArtifactDescriptor getParent();
 
@@ -53,6 +57,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      *
      * @return The licenses.
      */
+    @Description("The licenses of the project.")
     @Relation("USES_LICENSE")
     List<MavenLicenseDescriptor> getLicenses();
 
@@ -61,6 +66,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      *
      * @return The developers.
      */
+    @Description("The developers of the project.")
     @Relation("HAS_DEVELOPER")
     List<MavenDeveloperDescriptor> getDevelopers();
 
@@ -69,6 +75,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      *
      * @return A list of all mentioned contributors.
      */
+    @Description("The contributors of the project.")
     @Relation("HAS_CONTRIBUTOR")
     List<MavenContributorDescriptor> getContributors();
 
@@ -77,6 +84,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      *
      * @return A list of all declared repositories
      */
+    @Description("The repositories declared by the POM.")
     @Relation("HAS_REPOSITORY")
     List<MavenRepositoryDescriptor> getRepositories();
 
@@ -85,6 +93,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      *
      * @return The profiles.
      */
+    @Description("The profiles declared by the POM.")
     @Relation("HAS_PROFILE")
     List<MavenProfileDescriptor> getProfiles();
 
@@ -93,6 +102,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      *
      * @return The organization behind the project.
      */
+    @Description("The organization behind the project (optional).")
     @Relation("HAS_ORGANIZATION")
     MavenOrganizationDescriptor getOrganization();
 
@@ -104,6 +114,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      */
     void setOrganization(MavenOrganizationDescriptor organization);
 
+    @Description("The information about the source control system of the project (optional).")
     @Relation("HAS_SCM")
     MavenScmDescriptor getScm();
 
@@ -118,6 +129,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      *
      * @return the URL of the project home or `null` if this information is present.
      */
+    @Description("The URL of the home page of the project.")
     @Property("url")
     String getUrl();
 
@@ -134,6 +146,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      *
      * @return the URL of the project home or `null` if this information is present.
      */
+    @Description("The description of the project.")
     @Property("description")
     String getDescription();
 

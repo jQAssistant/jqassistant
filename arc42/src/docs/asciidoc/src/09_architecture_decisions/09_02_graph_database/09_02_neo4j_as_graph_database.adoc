@@ -1,0 +1,21 @@
+== 9.2.1. Neo4j as Graph Database
+
+=== Status
+Accepted
+
+=== Context
+jQAssistant needs a data store for software structures which are scanned from various sources and queried by user-defined rules.
+Software structures are graphs by nature (containment, dependencies, inheritance, invocations) and queries typically follow paths of arbitrary length (e.g. transitive dependencies).
+Users shall be able to write and test rules on their own without deep knowledge of jQAssistant internals.
+
+=== Decision
+Neo4j is used as the database for all scanned information and analysis results.
+
+* By default an embedded Neo4j Community Edition instance is started within the JVM of jQAssistant.
+* Alternatively a remote Neo4j server can be used via the Bolt protocol.
+
+=== Consequences
+* *Positive:* the graph model directly reflects software structures; queries over paths (e.g. transitive dependencies, cycles) are expressive and efficient.
+* *Positive:* no database installation is needed for the default setup (QG 2 Ease of integration); the Neo4j Browser can be used to explore the graph (R-3).
+* *Negative:* jQAssistant depends on the release cycle and the JDK requirements of Neo4j (e.g. Neo4j v5 requires JDK 17, see ADR 9.8).
+* *Negative:* the embedded database shares the memory of the JVM with the build, large code bases require tuning of JVM options or a remote server.

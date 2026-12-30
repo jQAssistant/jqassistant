@@ -229,7 +229,7 @@
             <dependency>
                 <groupId>org.takes</groupId>
                 <artifactId>takes</artifactId>
-                <version>1.26.0</version>
+                <version>1.26.1</version>
             </dependency>
             <!-- Java APIs -->
             <dependency>
@@ -243,17 +243,23 @@
                 <version>${jakarta.annotation-api.version}</version>
             </dependency>
             <dependency>
-                <groupId>javax.xml.bind</groupId>
-                <artifactId>jaxb-api</artifactId>
-                <version>${jaxb-api.version}</version>
-            </dependency>
-            <dependency>
                 <groupId>javax.validation</groupId>
                 <artifactId>validation-api</artifactId>
                 <version>${validation-api.version}</version>
             </dependency>
 
             <!-- JAXB Implementation -->
+            <dependency>
+                <!-- Required by JAXB, Neo4j provides an older version which would be selected by Maven 4 -->
+                <groupId>jakarta.activation</groupId>
+                <artifactId>jakarta.activation-api</artifactId>
+                <version>${activation-api.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.xml.bind</groupId>
+                <artifactId>jakarta.xml.bind-api</artifactId>
+                <version>${jaxb-api.version}</version>
+            </dependency>
             <dependency>
                 <groupId>org.glassfish.jaxb</groupId>
                 <artifactId>jaxb-runtime</artifactId>
@@ -515,7 +521,7 @@
             <dependency>
                 <groupId>org.awaitility</groupId>
                 <artifactId>awaitility</artifactId>
-                <version>4.3.0</version>
+                <version>4.4.1</version>
                 <scope>test</scope>
             </dependency>
             <dependency>

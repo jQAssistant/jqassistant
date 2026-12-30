@@ -14,7 +14,6 @@ import com.buschmais.jqassistant.plugin.common.api.model.ArtifactDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.DependsOnDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.DirectoryDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.scanner.FileResolver;
-import com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.scanner.JavaSourceFileResolver;
 import com.buschmais.jqassistant.plugin.maven.api.artifact.ArtifactFilter;
 import com.buschmais.jqassistant.plugin.maven.api.artifact.ArtifactResolver;
@@ -51,6 +50,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.core.IsCollectionContaining.hasItem;
 import static org.hamcrest.core.IsCollectionContaining.hasItems;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -75,6 +75,9 @@ class MavenProjectScannerPluginTest {
 
     @Mock
     private FileResolver fileResolver;
+
+    @Mock
+    private ArtifactResolver artifactResolver;
 
     @Mock
     private DependencyScanner dependencyScanner;
@@ -200,31 +203,16 @@ class MavenProjectScannerPluginTest {
         when(scannerContext.getStore()).thenReturn(store);
         when(scanner.getContext()).thenReturn(scannerContext);
 
-        // main sources and classes
-        DirectoryDescriptor mainSourceDirectoryDescriptor = mock(DirectoryDescriptor.class);
-        doReturn(mainSourceDirectoryDescriptor).when(scanner)
-            .scan(eq(mainSourceDirectory.getAbsoluteFile()), eq(null), eq(NONE));
-        MavenMainArtifactDescriptor mainArtifactDescriptor = mock(MavenMainArtifactDescriptor.class);
-        JavaArtifactFileDescriptor mainClassesDirectoryDescriptor = mock(JavaArtifactFileDescriptor.class);
-        MavenTestArtifactDescriptor testArtifactDescriptor = mock(MavenTestArtifactDescriptor.class);
-        JavaArtifactFileDescriptor testClassesDirectoryDescriptor = mock(JavaArtifactFileDescriptor.class);
-        doReturn(mainArtifactDescriptor).when(fileResolver)
-            .require("/target/classes", MavenMainArtifactDescriptor.class, scannerContext);
-        doReturn(mainClassesDirectoryDescriptor).when(scanner)
-            .scan(eq(mainClassesDirectory.getAbsoluteFile()), eq(null), eq(CLASSPATH));
+        // ArtifactResolver
+        doReturn(artifactResolver).when(scannerContext)
+            .peek(ArtifactResolver.class);
 
+        // main sources and classes
+        MavenMainArtifactDescriptor mainArtifactDescriptor = stubArtifactScan(mainSourceDirectory, mainClassesDirectory, "jar",
+            MavenMainArtifactDescriptor.class, scanner);
         // test source and classes
-        DirectoryDescriptor testSourceDirectoryDescriptor = mock(DirectoryDescriptor.class);
-        doReturn(testSourceDirectoryDescriptor).when(scanner)
-            .scan(eq(testSourceDirectory.getAbsoluteFile()), eq(null), eq(NONE));
-        doReturn(testClassesDirectoryDescriptor).when(scanner)
-            .scan(eq(testClassesDirectory.getAbsoluteFile()), eq(null), eq(CLASSPATH));
-        doReturn(testArtifactDescriptor).when(fileResolver)
-            .require("/target/test-classes", MavenTestArtifactDescriptor.class, scannerContext);
-        doReturn(testClassesDirectoryDescriptor).when(store)
-            .addDescriptorType(testArtifactDescriptor, JavaArtifactFileDescriptor.class);
-        doReturn(mainClassesDirectoryDescriptor).when(store)
-            .addDescriptorType(mainArtifactDescriptor, JavaArtifactFileDescriptor.class);
+        MavenTestArtifactDescriptor testArtifactDescriptor = stubArtifactScan(testSourceDirectory, testClassesDirectory, "test-jar",
+            MavenTestArtifactDescriptor.class, scanner);
 
         doReturn(dependencyGraphBuilder).when(scannerContext)
             .peek(DependencyGraphBuilder.class);
@@ -289,10 +277,6 @@ class MavenProjectScannerPluginTest {
         verify(scannerContext).pop(MavenPomDescriptor.class);
         verify(store).addDescriptorType(modelDescriptor, EffectiveDescriptor.class, MavenPomDescriptor.class);
         verify(projectDescriptor).setEffectiveModel(modelDescriptor);
-        verify(fileResolver).require("/target/classes", MavenMainArtifactDescriptor.class, scannerContext);
-        verify(store).addDescriptorType(mainArtifactDescriptor, JavaArtifactFileDescriptor.class);
-        verify(fileResolver).require("/target/test-classes", MavenTestArtifactDescriptor.class, scannerContext);
-        verify(store).addDescriptorType(testArtifactDescriptor, JavaArtifactFileDescriptor.class);
 
         verify(dependencyGraphBuilder).buildDependencyGraph(any(ProjectBuildingRequest.class), eq(null));
         verify(dependencyScanner).evaluate(eq(dependencyNode), eq(mainArtifactDescriptor), eq(testArtifactDescriptor), eq(expectedDependenciesScan),
@@ -301,18 +285,44 @@ class MavenProjectScannerPluginTest {
         verify(store).create(testArtifactDescriptor, DependsOnDescriptor.class, mainArtifactDescriptor);
 
         verify(scannerContext, times(2)).push(eq(JavaSourceFileResolver.class), any(MavenJavaSourceFileResolver.class));
+        verifyArtifactScan(mainSourceDirectory, mainClassesDirectory, "jar", MavenMainArtifactDescriptor.class, scanner);
+        verifyArtifactScan(testSourceDirectory, testClassesDirectory, "test-jar", MavenTestArtifactDescriptor.class, scanner);
         verify(scannerContext, times(2)).pop(JavaSourceFileResolver.class);
 
-        verify(scanner).scan(mainSourceDirectory.getAbsoluteFile(), null, NONE);
-        verify(scannerContext).push(JavaArtifactFileDescriptor.class, mainClassesDirectoryDescriptor);
-        verify(scanner).scan(mainClassesDirectory.getAbsoluteFile(), null, CLASSPATH);
-
+        verify(artifactResolver).resolve(argThat(coordinates -> "test-jar".equals(coordinates.getType())), eq(scannerContext));
+        verify(store).addDescriptorType(any(MavenArtifactDescriptor.class), eq(MavenTestArtifactDescriptor.class));
         verify(scanner).scan(testSourceDirectory.getAbsoluteFile(), null, NONE);
-        verify(scannerContext).push(JavaArtifactFileDescriptor.class, testClassesDirectoryDescriptor);
         verify(scanner).scan(testClassesDirectory.getAbsoluteFile(), null, CLASSPATH);
-        verify(scannerContext, times(2)).pop(JavaArtifactFileDescriptor.class);
+
         assertThat(createsArtifacts.size(), equalTo(2));
         assertThat(createsArtifacts, hasItem(mainArtifactDescriptor));
         assertThat(createsArtifacts, hasItem(testArtifactDescriptor));
     }
+
+    private <D extends MavenArtifactFileDescriptor> D stubArtifactScan(File sourceDirectory, File classesDirectory, String type,
+        Class<D> mavenArtifactFileDescriptorType, Scanner scanner) {
+        DirectoryDescriptor sourceDirectoryDescriptor = mock(DirectoryDescriptor.class);
+        doReturn(sourceDirectoryDescriptor).when(scanner)
+            .scan(eq(sourceDirectory.getAbsoluteFile()), eq(null), eq(NONE));
+        MavenArtifactDescriptor mavenArtifactDescriptor = mock(MavenArtifactDescriptor.class);
+        doReturn(mavenArtifactDescriptor).when(artifactResolver)
+            .resolve(argThat(coordinates -> type.equals(coordinates.getType())), eq(scannerContext));
+        D mavenArtifactFileDescriptor = mock(mavenArtifactFileDescriptorType);
+        doReturn(mavenArtifactFileDescriptor).when(store)
+            .addDescriptorType(mavenArtifactDescriptor, mavenArtifactFileDescriptorType);
+        doReturn(mavenArtifactFileDescriptor).when(scanner)
+            .scan(eq(classesDirectory.getAbsoluteFile()), eq(null), eq(CLASSPATH));
+        return mavenArtifactFileDescriptor;
+    }
+
+    private <D extends MavenArtifactFileDescriptor> void verifyArtifactScan(File expectedSourceDirectory, File expectedClassDirectory, String expectedType,
+        Class<D> expectedMavenArtifactFileDescriptorType, Scanner scanner) {
+        verify(artifactResolver).resolve(argThat(
+            coordinates -> "group".equals(coordinates.getGroup()) && "artifact".equals(coordinates.getName()) && expectedType.equals(coordinates.getType())
+                && "1.0.0".equals(coordinates.getVersion())), eq(scannerContext));
+        verify(store).addDescriptorType(any(MavenArtifactDescriptor.class), eq(expectedMavenArtifactFileDescriptorType));
+        verify(scanner).scan(expectedSourceDirectory.getAbsoluteFile(), null, NONE);
+        verify(scanner).scan(expectedClassDirectory.getAbsoluteFile(), null, CLASSPATH);
+    }
+
 }

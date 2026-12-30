@@ -1,0 +1,11 @@
+ifndef::imagesdir[:imagesdir: ../images]
+
+== 9.4. Graph Mapping
+
+ifndef::confluence[]
+:leveloffset: +1
+
+include::09_04_graph_mapping/09_04_xo_for_mapping_the_graph_model.adoc[]
+
+:leveloffset: -1
+endif::confluence[]

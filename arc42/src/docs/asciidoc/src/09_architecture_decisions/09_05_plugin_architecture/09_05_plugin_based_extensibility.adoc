@@ -1,0 +1,21 @@
+== 9.5.1. Plugin Based Extensibility
+
+=== Status
+Accepted
+
+=== Context
+jQAssistant shall support a growing number of languages, frameworks and tools, partially developed by third parties with their own release cycles (QG 1 Extensibility, OC-4).
+The core shall stay small and maintainable by a small team (OC-1).
+
+=== Decision
+All functionality for specific technologies is implemented in plugins:
+
+* A plugin is a JAR file with a descriptor `META-INF/jqassistant-plugin.xml`, declaring model classes, scanner plugins, rules, rule parsers, rule interpreters and report plugins.
+* The core uses the same mechanism for its built-in functionality (e.g. XML/YAML rule parsers, Cypher interpreter, XML report).
+* All plugins are loaded by one shared `PluginClassLoader`, so plugins can build on the API and model of other plugins.
+
+=== Consequences
+* *Positive:* new technologies can be supported without changes to the core; plugins can be released independently.
+* *Positive:* plugins can be combined, e.g. scanners of different plugins contribute to the same nodes.
+* *Negative:* the shared class loader does not isolate plugins, conflicting versions of third-party libraries between plugins cannot be resolved; a common BOM is provided to align versions.
+* *Negative:* APIs, SPIs and models of the core and of commonly used plugins must remain backward compatible (OC-4).

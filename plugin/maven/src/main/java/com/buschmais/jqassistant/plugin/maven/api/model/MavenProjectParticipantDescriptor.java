@@ -2,6 +2,7 @@ package com.buschmais.jqassistant.plugin.maven.api.model;
 
 import java.util.List;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
 import com.buschmais.xo.neo4j.api.annotation.Relation;
@@ -13,6 +14,7 @@ import com.buschmais.xo.neo4j.api.annotation.Relation;
  * @see MavenDeveloperDescriptor
  * @see MavenContributorDescriptor
  */
+@Description("A person participating in a Maven project, i.e. a developer or contributor.")
 @Label("Participant")
 public interface MavenProjectParticipantDescriptor extends MavenDescriptor {
     /**
@@ -20,6 +22,7 @@ public interface MavenProjectParticipantDescriptor extends MavenDescriptor {
      *
      * @return The name.
      */
+    @Description("The full name of the participant.")
     @Property("name")
     String getName();
 
@@ -35,6 +38,7 @@ public interface MavenProjectParticipantDescriptor extends MavenDescriptor {
      *
      * @return The email.
      */
+    @Description("The email address of the participant.")
     @Property("email")
     String getEmail();
 
@@ -50,6 +54,7 @@ public interface MavenProjectParticipantDescriptor extends MavenDescriptor {
      *
      * @return The url.
      */
+    @Description("The URL of the home page of the participant.")
     @Property("url")
     String getUrl();
 
@@ -65,6 +70,7 @@ public interface MavenProjectParticipantDescriptor extends MavenDescriptor {
      *
      * @return The organization.
      */
+    @Description("The name of the organization the participant belongs to.")
     @Property("organization")
     String getOrganization();
 
@@ -80,6 +86,7 @@ public interface MavenProjectParticipantDescriptor extends MavenDescriptor {
      *
      * @return The organizationUrl.
      */
+    @Description("The URL of the organization the participant belongs to.")
     @Property("organizationUrl")
     String getOrganizationUrl();
 
@@ -95,6 +102,7 @@ public interface MavenProjectParticipantDescriptor extends MavenDescriptor {
      *
      * @return The timezone.
      */
+    @Description("The timezone of the participant, e.g. 'Europe/Berlin' or '+1'.")
     @Property("timezone")
     String getTimezone();
 
@@ -110,6 +118,7 @@ public interface MavenProjectParticipantDescriptor extends MavenDescriptor {
      *
      * @return The roles.
      */
+    @Description("The roles of the participant in the project.")
     @Relation("HAS_ROLES")
     List<MavenParticipantRoleDescriptor> getRoles();
 }

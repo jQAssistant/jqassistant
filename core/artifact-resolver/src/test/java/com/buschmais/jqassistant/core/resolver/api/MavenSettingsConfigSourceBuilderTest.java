@@ -1,7 +1,10 @@
 package com.buschmais.jqassistant.core.resolver.api;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -13,6 +16,7 @@ import io.smallrye.config.ConfigMapping;
 import io.smallrye.config.WithDefault;
 import org.eclipse.microprofile.config.spi.ConfigSource;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import static java.util.Collections.emptyList;
 import static java.util.Optional.empty;
@@ -34,7 +38,7 @@ class MavenSettingsConfigSourceBuilderTest {
         URL userHomeUrl = MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome");
         File userHome = new File(userHomeUrl.getFile());
 
-        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), emptyList());
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), empty(), emptyList());
 
         MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
             .load(configSource);
@@ -98,7 +102,7 @@ class MavenSettingsConfigSourceBuilderTest {
         URL userHomeUrl = MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome");
         File userHome = new File(userHomeUrl.getFile());
 
-        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), List.of("user-profile"));
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), empty(), List.of("user-profile"));
 
         MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
             .load(configSource);
@@ -112,7 +116,7 @@ class MavenSettingsConfigSourceBuilderTest {
         File userHome = new File(userHomeUrl.getFile());
         File customSettings = new File(userHome, "custom-maven-settings.xml");
 
-        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(customSettings), emptyList());
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(customSettings), empty(), emptyList());
 
         MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
             .load(configSource);
@@ -127,7 +131,7 @@ class MavenSettingsConfigSourceBuilderTest {
         URL userHomeUrl = MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome");
         File userHome = new File(userHomeUrl.getFile());
         File customSettings = new File(userHome, "custom-maven-settings-without-local-repo.xml");
-        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(customSettings), emptyList());
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(customSettings), empty(), emptyList());
 
         MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
             .load(configSource);
@@ -137,10 +141,94 @@ class MavenSettingsConfigSourceBuilderTest {
     }
 
     @Test
+    void encryptedPasswords() {
+        File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted")
+            .getFile());
+
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), empty(), emptyList());
+
+        MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
+            .load(configSource);
+        assertThat(configuration.proxy()).hasValueSatisfying(proxy -> assertThat(proxy.password()).hasValue("bar"));
+        Repositories repositories = configuration.repositories();
+        assertThat(repositories.mirrors()
+            .get("private-mirror")
+            .password()).hasValue("mirror-top-secret");
+        assertThat(repositories.remotes()
+            .get("private-repo")
+            .password()).hasValue("repo-top-secret");
+    }
+
+    @Test
+    void encryptedPasswordsWithCustomSettingsSecurity() {
+        File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome")
+            .getFile());
+        File encryptedSettings = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings.xml")
+            .getFile());
+        File settingsSecurity = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings-security.xml")
+            .getFile());
+
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(encryptedSettings), of(settingsSecurity),
+            emptyList());
+
+        MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
+            .load(configSource);
+        assertThat(configuration.repositories()
+            .remotes()
+            .get("private-repo")
+            .password()).hasValue("repo-top-secret");
+    }
+
+    @Test
+    void encryptedPasswordsWithoutSettingsSecurity() {
+        File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome")
+            .getFile());
+        File encryptedSettings = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted/.m2/settings.xml")
+            .getFile());
+
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(encryptedSettings), empty(), emptyList());
+
+        MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
+            .load(configSource);
+        assertThat(configuration.repositories()
+            .remotes()
+            .get("private-repo")
+            .password()).hasValue("{ZOTFNolwAQIHGx5s1+DNoHKeqEZY2wKE1dKF1CB/C3A=}");
+    }
+
+    @Test
+    void mixedEncryptedPasswords(@TempDir Path directory) throws IOException {
+        File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted")
+            .getFile());
+        File mixedSettings = new File(userHome, "mixed-maven-settings.xml");
+        Path master = Files.writeString(directory.resolve("master.txt"), "jqa-master-password-4");
+        Path settingsSecurity4 = Files.writeString(directory.resolve("custom-settings-security4.xml"),
+            "<settingsSecurity><configurations><configuration><name>master</name><properties><property><name>source</name><value>file:"
+                + master.toAbsolutePath() + "</value></property></properties></configuration></configurations></settingsSecurity>");
+
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(mixedSettings), empty(),
+            of(settingsSecurity4.toFile()), emptyList());
+
+        MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
+            .load(configSource);
+        assertThat(configuration.proxy()).hasValueSatisfying(proxy -> assertThat(proxy.password()).hasValue("bar"));
+        Repositories repositories = configuration.repositories();
+        assertThat(repositories.mirrors()
+            .get("private-mirror")
+            .password()).hasValue("mirror-top-secret-4");
+        assertThat(repositories.remotes()
+            .get("private-repo")
+            .password()).hasValue("repo-top-secret");
+        assertThat(repositories.remotes()
+            .get("malformed-repo")
+            .password()).hasValue("a{b[c]d}");
+    }
+
+    @Test
     void withoutMavenSettings() {
         File userHome = new File("invalid-userhome");
 
-        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), emptyList());
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, empty(), empty(), emptyList());
 
         assertThat(configSource.getPropertyNames()).isEmpty();
     }

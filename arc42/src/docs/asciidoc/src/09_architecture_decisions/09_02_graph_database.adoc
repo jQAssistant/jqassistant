@@ -1,0 +1,11 @@
+ifndef::imagesdir[:imagesdir: ../images]
+
+== 9.2. Graph Database
+
+ifndef::confluence[]
+:leveloffset: +1
+
+include::09_02_graph_database/09_02_neo4j_as_graph_database.adoc[]
+
+:leveloffset: -1
+endif::confluence[]

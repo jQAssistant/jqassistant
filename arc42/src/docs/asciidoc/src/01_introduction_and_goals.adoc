@@ -3,23 +3,198 @@ ifndef::imagesdir[:imagesdir: ../images]
 [[section-introduction-and-goals]]
 == 1. Introduction and Goals
 
+jQAssistant is a highly flexible and extensible open-source framework for software analysis and validation.
 
+It allows scanning related information from various sources, e.g. code structures, descriptors, models, version control systems, etc. into a https://neo4j.com[Neo4j] graph database.
+
+The gathered data can directly be used to execute https://neo4j.com/docs/cypher-manual/current/introduction/[Cypher] queries. Use cases include identification of dependencies in software systems, e.g., to identify impact, risks and efforts for intended technology migrations or refactorings.
+
+Furthermore, queries can be used as rules to validate architecture and design constraints as part of build processes and continuous integration.
+Identified violations can be reported to other tools, e.g. to annotate pull requests (e.g. GitHub, GitLab) or manage technical debt in quality dashboards (e.g. SonarQube, Teamscale).
+Rules may also be used to provide reports in various formats about software structures or metrics, e.g. CSV files or diagrams.
+
+The flexibility and extensibility of jQAssistant is based on https://github.com/jqassistant-plugin[plugins], which provide scanners, rules and reports.
 
 === 1.1. Requirements Overview
+
+jQAssistant follows a three-step approach which is typically integrated into the build process of a software system:
+
+. *Scan* artifacts of a software system and store structural information about them in a graph database.
+. *Analyze* the stored structures by executing rules represented by queries.
+. *Report* the results, e.g. violations of constraints, to users and other tools.
+
+The following table gives an overview of the essential functional requirements.
+
+[options="header",cols="1,3,6"]
+|===
+|ID|Requirement|Description
+
+3+|*Scan*
+
+|R-1
+|Scan software artifacts
+|Information from various sources (e.g. Java byte code, Maven POMs, XML, YAML or JSON files, archives, version control systems) is scanned and stored as nodes, labels, relationships and properties in a Neo4j graph database.
+Scanners decide on their own whether they accept an item, based on its type (e.g. file name extension) and an optional scope providing context information (e.g. `java:classpath`).
+
+|R-2
+|Use embedded or remote database
+|By default an embedded Neo4j instance is managed by jQAssistant, i.e. no setup of a dedicated database server is required.
+Alternatively, a remote Neo4j instance can be used.
+
+|R-3
+|Explore scanned data
+|Users can directly explore the graph and execute ad-hoc Cypher queries, e.g. using the Neo4j Browser provided by the `server` task.
+
+3+|*Analyze*
+
+|R-4
+|Define rules as queries
+|Rules are defined as Cypher queries (alternatively in scripting languages) in XML or YAML files, which can be part of the analyzed project or provided by plugins.
+
+|R-5
+|Enrich the graph using concepts
+|_Concepts_ add higher-level information (e.g. labels for layers, modules or technical roles) to the raw scanned structures.
+This makes project-specific and framework-specific semantics available for further queries.
+
+|R-6
+|Validate using constraints
+|_Constraints_ detect violations of architecture and design rules, e.g. illegal dependencies, naming conventions or the usage of forbidden APIs.
+
+|R-7
+|Organize rules
+|Rules are combined into _groups_ which can be selected for execution, e.g. different rule sets for CI builds and for report builds.
+Dependencies between rules (`requiresConcept`, `providesConcept`) are resolved automatically and the rules are executed in the correct order.
+Rules may declare parameters which are provided by the execution context.
+
+|R-8
+|Control the build result by severities
+|Rules have severities (`info` to `blocker`). Configurable thresholds determine whether violations lead to warnings or failures, i.e. break the build.
+
+|R-9
+|Manage technical debt incrementally
+|A baseline allows accepting existing violations, so that only new violations are reported.
+This enables introducing rules into existing (legacy) systems and reducing technical debt step by step.
+
+3+|*Report*
+
+|R-10
+|Report analysis results
+|Results of concepts and constraints are reported on the console and in various formats (e.g. XML, CSV, JUnit, Asciidoc, diagrams).
+
+|R-11
+|Integrate with other tools
+|Results can be provided to other tools, e.g. to annotate pull requests (GitHub, GitLab) or to manage technical debt in quality dashboards (SonarQube, Teamscale).
+
+3+|*Execution and Extensibility*
+
+|R-12
+|Run in different environments
+|jQAssistant can be executed by a command line utility and as Maven plugin, both locally and in build pipelines (CI).
+
+|R-13
+|Configure in a uniform way
+|The configuration (e.g. plugins, scan includes, rules, thresholds, store) is uniformly provided by YAML files, environment variables and system properties, independent of the execution environment.
+
+|R-14
+|Extend by plugins
+|Scanners, rules and report formats are provided by plugins.
+Plugins can be developed independently of the core framework and are resolved from Maven repositories as configured by the user.
+|===
 
 
 
 === 1.2. Quality Goals
 
+The following table lists the most important quality goals of jQAssistant, ordered by priority.
+The quality characteristics refer to https://iso25000.com/index.php/en/iso-25000-standards/iso-25010[ISO/IEC 25010].
+Detailed quality requirements and scenarios are described in <<section-quality-scenarios>>.
+
+[options="header",cols="1,2,2,6"]
+|===
+|Priority|Quality Goal|ISO 25010|Motivation
+
+|1
+|Extensibility
+|Maintainability (Modifiability)
+|jQAssistant is a framework: scanners, rules and reports are provided by plugins (R-1, R-4, R-10, R-14).
+New technologies, languages and report formats can be supported by plugins developed independently of the core.
+Project-specific rules and concepts can be added without changing jQAssistant itself (R-5, R-7).
+
+|2
+|Ease of integration
+|Compatibility (Interoperability), Portability (Installability)
+|jQAssistant runs as part of existing build processes and CI pipelines (R-12).
+It needs no additional infrastructure (embedded database, R-2) and can be set up with a few lines of configuration (R-13).
+Results are passed to established tools such as pull request platforms and quality dashboards (R-11).
+
+|3
+|Reliability of analysis results
+|Functional Suitability (Correctness), Reliability
+|Analysis results are used to break builds (R-8).
+They must therefore be correct and reproducible: the same input and configuration always lead to the same result, and rules are executed in a well-defined order (R-7).
+False positives would erode trust in the rules and lead to them being disabled.
+
+|4
+|Performance
+|Performance Efficiency
+|Scan and analysis are executed in builds, often for every change.
+Their duration and resource usage must be acceptable for local developer builds and CI pipelines, also for large code bases with millions of nodes and relationships in the graph.
+
+|5
+|Usability
+|Usability (Learnability, Operability)
+|Users (developers and architects) need to understand the scanned graph model, write their own rules using Cypher and understand reported violations.
+Explaining descriptions of rules, comprehensible reports and the ability to explore the graph (R-3) lower the barrier to entry.
+|===
+
 
 
 === 1.3. Stakeholders
 
+As an open-source project jQAssistant has no single customer.
+The stakeholders are groups of users and contributors, which are reached by the public channels of the project:
 
+* https://github.com/jqassistant/jqassistant/issues[GitHub issues] for bug reports and feature requests
+* https://stackoverflow.com/questions/tagged/jqassistant[Stack Overflow] and the https://groups.google.com/g/jqassistant[Google Group] for questions
+* https://jqassistant.github.io/jqassistant[User Manual], https://github.com/jqassistant-tutorials[tutorials] and the https://jqassistant.org[project homepage] for documentation
 
-[options="header",cols="1,2,2"]
+[options="header",cols="2,2,5"]
 |===
-|Role/Name|Contact|Expectations
-| _<Role-1>_ | _<Contact-1>_ | _<Expectation-1>_
-| _<Role-2>_ | _<Contact-2>_ | _<Expectation-2>_
+|Role|Contact|Expectations
+
+|Software developers
+|Users (public channels)
+|Run jQAssistant locally and in builds with little effort.
+Get fast feedback about rule violations with comprehensible explanations of what is wrong and how to fix it.
+Do not get disturbed by false positives or long build times.
+
+|Software architects
+|Users (public channels)
+|Explore the structure of a system and its dependencies, e.g. to assess impact, risks and efforts of refactorings or migrations.
+Define architecture and design rules (e.g. layers, modules, naming conventions) in an expressive way and enforce them continuously.
+Get reports about structures and metrics, e.g. as diagrams.
+
+|Quality managers / team leads
+|Users (public channels)
+|Make technical debt visible and manageable, e.g. in quality dashboards (SonarQube, Teamscale).
+Introduce rules into existing systems incrementally without breaking builds (baseline, severities).
+
+|Build and DevOps engineers
+|Users (public channels)
+|Integrate jQAssistant into build tools (Maven, command line) and CI pipelines with minimal and uniform configuration.
+Stable exit codes and machine-readable reports, reproducible results.
+
+|Plugin developers
+|https://github.com/jqassistant-plugin[jqassistant-plugin] organization, public channels
+|Stable, documented APIs and SPIs for scanners, rules and reports.
+Compatibility of plugins across jQAssistant versions and a well-defined graph model to build on.
+
+|Contributors
+|https://github.com/jqassistant/jqassistant[GitHub repository] (issues, pull requests)
+|Understandable architecture and code base, documented build and development setup, and a transparent process for accepting contributions.
+
+|jQAssistant development team
+|https://jqassistant.org[jqassistant.org], GitHub
+|Maintainable and extensible framework that can follow the evolution of its main dependencies (Java, Maven, Neo4j).
+Growing community and ecosystem of plugins.
 |===

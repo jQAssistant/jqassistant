@@ -1,0 +1,11 @@
+ifndef::imagesdir[:imagesdir: ../images]
+
+== 9.7. Configuration
+
+ifndef::confluence[]
+:leveloffset: +1
+
+include::09_07_configuration/09_07_configuration_based_on_microprofile_config.adoc[]
+
+:leveloffset: -1
+endif::confluence[]

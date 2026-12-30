@@ -3,7 +3,6 @@ package com.buschmais.jqassistant.plugin.java.test.scanner;
 import java.util.List;
 import java.util.Map;
 
-import com.buschmais.jqassistant.core.shared.map.MapBuilder;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
 import com.buschmais.jqassistant.plugin.java.test.set.scanner.fieldvalue.FieldValue;
 
@@ -25,12 +24,12 @@ class FieldValueIT extends AbstractJavaPluginIT {
         scanClasses(FieldValue.class);
         store.beginTransaction();
         assertThat(getFieldValue("stringValue", String.class)).isEqualTo("StringValue");
-        assertThat(getFieldValue("longValue", Number.class).longValue()).isEqualTo(1l);
+        assertThat(getFieldValue("longValue", Number.class).longValue()).isEqualTo(1L);
         store.commitTransaction();
     }
 
     private <V> V getFieldValue(String fieldName, Class<V> type) {
-        Map<String, Object> params = MapBuilder.<String, Object> builder().entry("fieldName", fieldName).build();
+        Map<String, Object> params = Map.of("fieldName", fieldName);
         TestResult testResult = query("MATCH (:Type)-[:DECLARES]->(f:Field)-[:HAS]->(v:Value:Primitive) WHERE f.name=$fieldName RETURN v.value as value",
                 params);
         List<Map<String, Object>> rows = testResult.getRows();

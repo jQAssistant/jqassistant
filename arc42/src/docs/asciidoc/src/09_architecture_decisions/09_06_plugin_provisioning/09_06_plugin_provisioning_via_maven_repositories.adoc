@@ -1,0 +1,20 @@
+== 9.6.1. Plugin Provisioning via Maven Repositories
+
+=== Status
+Accepted (since 1.12)
+
+=== Context
+Before, plugins had to be added as dependencies of the Maven plugin in the POM or copied into the plugin directory of the CLI distribution.
+This made configuration different between Maven and CLI, required manual handling of transitive dependencies and made it hard to keep plugin versions consistent.
+
+=== Decision
+Plugins are declared in the configuration (`jqassistant.plugins`) by their Maven coordinates and resolved at runtime, including their transitive dependencies, from Maven repositories using Maven Resolver.
+
+* The Maven plugin uses the repositories and the local repository of the Maven build.
+* The CLI uses its own configurable repositories (default: Maven Central) and local repository (`~/.jqassistant/repository`).
+* Plugins which are part of the distributions are specified by the module `distribution-specification`.
+
+=== Consequences
+* *Positive:* plugins are configured the same way for Maven and CLI; transitive dependencies are resolved automatically.
+* *Positive:* plugins can be provided by company repositories (e.g. repository managers) like any other Maven artifact.
+* *Negative:* the first execution requires access to a Maven repository; offline or restricted environments need a prepared local repository or a mirror.

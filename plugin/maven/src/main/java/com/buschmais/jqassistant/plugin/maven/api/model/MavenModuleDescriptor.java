@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.plugin.maven.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
 
@@ -9,6 +10,7 @@ import com.buschmais.xo.neo4j.api.annotation.Property;
  * @author ronald.kunzmann@buschmais.com
  *
  */
+@Description("A module declared by a Maven POM or profile.")
 @Label("Module")
 public interface MavenModuleDescriptor extends MavenDescriptor {
 
@@ -17,6 +19,7 @@ public interface MavenModuleDescriptor extends MavenDescriptor {
      *
      * @return The name.
      */
+    @Description("The name of the module as declared, i.e. the relative path to its directory or POM file.")
     @Property("name")
     String getName();
 

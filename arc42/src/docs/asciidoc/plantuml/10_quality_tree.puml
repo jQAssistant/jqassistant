@@ -1,0 +1,27 @@
+@startmindmap
+* Quality
+** QG 1 Extensibility
+*** QS-1 New scanner plugin
+*** QS-2 Project-specific rules
+*** QS-3 New report format
+** QG 2 Ease of integration
+*** QS-4 Add to Maven build
+*** QS-5 Run in CI pipeline
+*** QS-6 Export to dashboards
+** QG 3 Reliability of results
+*** QS-7 Reproducible results
+*** QS-8 Build fails on violations
+*** QS-9 Errors are not hidden
+*** QS-10 Broken concepts are reported
+left side
+** QG 4 Performance
+*** QS-11 Build duration
+*** QS-12 Large code bases
+** QG 5 Usability
+*** QS-13 Understand violations
+*** QS-14 Develop rules interactively
+*** QS-15 Troubleshoot configuration
+** Compatibility
+*** QS-16 Upgrade jQAssistant
+*** QS-17 Plugins across versions
+@endmindmap

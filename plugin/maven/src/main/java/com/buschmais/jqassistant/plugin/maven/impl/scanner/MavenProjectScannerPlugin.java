@@ -17,14 +17,12 @@ import com.buschmais.jqassistant.core.scanner.api.Scope;
 import com.buschmais.jqassistant.core.scanner.api.ScopeHelper;
 import com.buschmais.jqassistant.core.store.api.Store;
 import com.buschmais.jqassistant.core.store.api.model.Descriptor;
-import com.buschmais.jqassistant.plugin.common.api.model.ArtifactDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.DependsOnDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.DirectoryDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.FileDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.scanner.AbstractScannerPlugin;
 import com.buschmais.jqassistant.plugin.common.api.scanner.FileResolver;
-import com.buschmais.jqassistant.plugin.common.impl.scanner.PathNormalizer;
-import com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor;
+import com.buschmais.jqassistant.plugin.common.api.scanner.resolver.ArtifactFileResolver;
 import com.buschmais.jqassistant.plugin.java.api.scanner.JavaSourceFileResolver;
 import com.buschmais.jqassistant.plugin.maven.api.artifact.*;
 import com.buschmais.jqassistant.plugin.maven.api.model.*;
@@ -47,6 +45,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import static com.buschmais.jqassistant.core.scanner.api.DefaultScope.NONE;
+import static com.buschmais.jqassistant.plugin.common.impl.scanner.PathNormalizer.normalizeFileName;
 import static com.buschmais.jqassistant.plugin.java.api.scanner.JavaScope.CLASSPATH;
 import static com.buschmais.jqassistant.plugin.junit.api.scanner.JunitScope.TESTREPORTS;
 import static org.eclipse.aether.util.graph.transformer.ConflictResolver.CONFIG_PROP_VERBOSE;
@@ -115,10 +114,10 @@ public class MavenProjectScannerPlugin extends AbstractScannerPlugin<MavenProjec
             .getLocalRepository()
             .getBasedir();
 
+        MavenProjectDirectoryDescriptor projectDescriptor = resolveProject(project, MavenProjectDirectoryDescriptor.class, context);
+
         FileResolver fileResolver = context.peek(FileResolver.class);
         MavenRepositoryArtifactResolver artifactResolver = new MavenRepositoryArtifactResolver(localRepositoryDirectory, fileResolver, context);
-
-        MavenProjectDirectoryDescriptor projectDescriptor = resolveProject(project, MavenProjectDirectoryDescriptor.class, context);
         context.push(ArtifactResolver.class, artifactResolver);
         try {
             scanArtifacts(project, projectDescriptor, scanner, mavenSession);
@@ -156,25 +155,13 @@ public class MavenProjectScannerPlugin extends AbstractScannerPlugin<MavenProjec
         ScannerContext context = scanner.getContext();
         // main artifact
         Artifact artifact = project.getArtifact();
-        File mainArtifactFile;
-        File outputDirectory = new File(project.getBuild()
-            .getOutputDirectory());
-        if (project.getPackaging()
-            .equals(PACKAGING_POM)) {
-            mainArtifactFile = project.getModel()
-                .getPomFile();
-        } else {
-            mainArtifactFile = outputDirectory;
-        }
-        MavenMainArtifactDescriptor mainArtifactDescriptor = getMavenArtifactDescriptor(mainArtifactFile, new MavenArtifactCoordinates(artifact, false),
+        MavenMainArtifactDescriptor mainArtifactDescriptor = getMavenArtifactDescriptor(new MavenArtifactCoordinates(artifact, false),
             MavenMainArtifactDescriptor.class, context);
         projectDescriptor.getCreatesArtifacts()
             .add(mainArtifactDescriptor);
 
         // test artifact
-        File testOutputDirectory = new File(project.getBuild()
-            .getTestOutputDirectory());
-        MavenArtifactDescriptor testArtifactDescriptor = getMavenArtifactDescriptor(testOutputDirectory, new MavenArtifactCoordinates(artifact, true),
+        MavenArtifactDescriptor testArtifactDescriptor = getMavenArtifactDescriptor(new MavenArtifactCoordinates(artifact, true),
             MavenTestArtifactDescriptor.class, context);
         DependsOnDescriptor dependsOnDescriptor = context.getStore()
             .create(testArtifactDescriptor, DependsOnDescriptor.class, mainArtifactDescriptor);
@@ -187,7 +174,11 @@ public class MavenProjectScannerPlugin extends AbstractScannerPlugin<MavenProjec
         if (!project.getPackaging()
             .equals(PACKAGING_POM)) {
             // Scan classes
+            File outputDirectory = new File(project.getBuild()
+                .getOutputDirectory());
             scanClasses(outputDirectory, mainArtifactDescriptor, project.getCompileSourceRoots(), projectDescriptor.getSourceDirectories(), scanner);
+            File testOutputDirectory = new File(project.getBuild()
+                .getTestOutputDirectory());
             scanClasses(testOutputDirectory, testArtifactDescriptor, project.getTestCompileSourceRoots(), projectDescriptor.getTestSourceDirectories(),
                 scanner);
         }
@@ -251,8 +242,6 @@ public class MavenProjectScannerPlugin extends AbstractScannerPlugin<MavenProjec
     /**
      * Returns a resolved maven artifact descriptor for the given coordinates.
      *
-     * @param file
-     *     The file that represents a Maven artifact.
      * @param coordinates
      *     The artifact coordinates.
      * @param type
@@ -261,12 +250,11 @@ public class MavenProjectScannerPlugin extends AbstractScannerPlugin<MavenProjec
      *     The {@link ScannerContext}.
      * @return The artifact descriptor.
      */
-    private <T extends MavenArtifactFileDescriptor> T getMavenArtifactDescriptor(File file, Coordinates coordinates, Class<T> type, ScannerContext context) {
-        String path = PathNormalizer.normalizeFileName(file, context);
-        T artifactFileDescriptor = context.peek(FileResolver.class)
-            .require(path, type, context);
-        MavenArtifactHelper.setCoordinates(artifactFileDescriptor, coordinates);
-        return artifactFileDescriptor;
+    private <T extends MavenArtifactFileDescriptor> T getMavenArtifactDescriptor(Coordinates coordinates, Class<T> type, ScannerContext context) {
+        MavenArtifactDescriptor mavenArtifactDescriptor = context.peek(ArtifactResolver.class)
+            .resolve(coordinates, context);
+        return context.getStore()
+            .addDescriptorType(mavenArtifactDescriptor, type);
     }
 
     /**
@@ -287,7 +275,7 @@ public class MavenProjectScannerPlugin extends AbstractScannerPlugin<MavenProjec
             File basedir = project.getBasedir();
             if (basedir != null) {
                 projectDescriptor = scannerContext.peek(FileResolver.class)
-                    .match(PathNormalizer.normalizeFileName(basedir, scannerContext), MavenProjectDirectoryDescriptor.class, scannerContext);
+                    .match(normalizeFileName(basedir, scannerContext), MavenProjectDirectoryDescriptor.class, scannerContext);
 
             } else {
                 projectDescriptor = store.create(expectedType);
@@ -427,14 +415,14 @@ public class MavenProjectScannerPlugin extends AbstractScannerPlugin<MavenProjec
      *
      * @param directory
      *     The directory.
-     * @param artifactDescriptor
-     *     The artifact.
+     * @param mavenArtifactDescriptor
+     *     The {@link MavenArtifactDescriptor} representing the artifact.
      * @param sourceRoots
      *     The list of source roots for adding the scanned source root directories.
      * @param scanner
      *     The scanner.
      */
-    private void scanClasses(final File directory, MavenArtifactDescriptor artifactDescriptor, List<String> sourceRoots,
+    private void scanClasses(final File directory, MavenArtifactDescriptor mavenArtifactDescriptor, List<String> sourceRoots,
         List<DirectoryDescriptor> sourceRootDescriptors, Scanner scanner) {
         if (directory.exists()) {
             List<DirectoryDescriptor> directoryDescriptors = scanSourceRoot(scanner, sourceRoots);
@@ -442,7 +430,7 @@ public class MavenProjectScannerPlugin extends AbstractScannerPlugin<MavenProjec
             scanner.getContext()
                 .push(JavaSourceFileResolver.class, new MavenJavaSourceFileResolver(directoryDescriptors));
             try {
-                scanArtifact(artifactDescriptor, directory, scanner);
+                scanArtifact(mavenArtifactDescriptor, directory, scanner);
             } finally {
                 scanner.getContext()
                     .pop(JavaSourceFileResolver.class);
@@ -453,23 +441,21 @@ public class MavenProjectScannerPlugin extends AbstractScannerPlugin<MavenProjec
     /**
      * Scan a {@link File} that represents a Java artifact.
      *
-     * @param artifactDescriptor
+     * @param mavenArtifactDescriptor
      *     The resolved {@link MavenArtifactDescriptor}.
-     * @param file
+     * @param artifactFile
      *     The {@link File}.
      * @param scanner
      *     The {@link Scanner}.
      */
-    private void scanArtifact(ArtifactDescriptor artifactDescriptor, File file, Scanner scanner) {
-        JavaArtifactFileDescriptor javaArtifactFileDescriptor = scanner.getContext()
-            .getStore()
-            .addDescriptorType(artifactDescriptor, JavaArtifactFileDescriptor.class);
+    private void scanArtifact(MavenArtifactDescriptor mavenArtifactDescriptor, File artifactFile, Scanner scanner) {
         ScannerContext context = scanner.getContext();
-        context.push(JavaArtifactFileDescriptor.class, javaArtifactFileDescriptor);
+        FileResolver parentFileResolver = context.peek(FileResolver.class);
+        context.push(FileResolver.class, new ArtifactFileResolver(parentFileResolver.getPath(), artifactFile, mavenArtifactDescriptor));
         try {
-            scanFile(file, CLASSPATH, scanner);
+            scanFile(artifactFile, CLASSPATH, scanner);
         } finally {
-            context.pop(JavaArtifactFileDescriptor.class);
+            context.pop(FileResolver.class);
         }
     }
 

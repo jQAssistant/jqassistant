@@ -57,6 +57,12 @@
         <dependency>
             <groupId>org.takes</groupId>
             <artifactId>takes</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.sun.xml.bind</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>io.smallrye.config</groupId>

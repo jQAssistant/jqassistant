@@ -1,0 +1,17 @@
+== 9.9.1. Removal of AsciiDoc and PlantUML Support from Core
+
+=== Status
+Accepted (since 2.0)
+
+=== Context
+In 1.x the core framework included support for rules embedded in AsciiDoc documents and for rendering HTML reports and PlantUML diagrams.
+This led to heavy dependencies (AsciidoctorJ, JRuby, PlantUML) in the core, slow startup (especially on Windows) and frequent upgrades unrelated to the core functionality.
+
+=== Decision
+AsciiDoc and PlantUML related functionality was removed from the core framework.
+Rules are defined in XML or YAML; documentation and diagram reports are provided by separate plugins and tools (e.g. AsciidoctorJ extensions which include jQAssistant results into AsciiDoc documents).
+
+=== Consequences
+* *Positive:* smaller core with fewer dependencies and faster startup.
+* *Positive:* documentation tooling can evolve independently of the core.
+* *Negative:* existing AsciiDoc based rule files had to be migrated to XML or YAML.

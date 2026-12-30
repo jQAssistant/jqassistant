@@ -222,7 +222,10 @@ public class ClassFileVisitor extends ClassVisitor {
             int packagePathIndex = this.typeName.lastIndexOf('/');
             String sourceFileName = packagePathIndex != -1 ? this.typeName.substring(0, packagePathIndex) + "/" + source : source;
             javaSourceFileResolver.resolveSourceFile(sourceFileName, classFileVisitorContext.getScannerContext())
-                .ifPresent(this.classFileDescriptor::setHasSourceFile);
+                .ifPresent(sourceFileDescriptor -> {
+                    this.classFileDescriptor.setHasSourceFile(sourceFileDescriptor);
+                    this.classFileDescriptor.setSourcePath(sourceFileDescriptor.getPath());
+                });
         }
     }
 

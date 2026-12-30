@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <localRepository>${settings.localRepository}</localRepository>
+
+    <!-- password is encrypted using the master password from custom-maven-settings-security.xml -->
+
+    <mirrors>
+        <mirror>
+            <id>private-mirror</id>
+            <url>https://private-mirror.acme.com/</url>
+            <mirrorOf>private-repo</mirrorOf>
+        </mirror>
+    </mirrors>
+
+    <servers>
+        <server>
+            <id>private-mirror</id>
+            <username>mirror-foo@bar.com</username>
+            <password>{ZOTFNolwAQIHYKJcLsho6/p3ubJ1zUaS9Xha7n37DlkyCmmguJWmcKZs75h5P59w}</password>
+        </server>
+    </servers>
+
+</settings>

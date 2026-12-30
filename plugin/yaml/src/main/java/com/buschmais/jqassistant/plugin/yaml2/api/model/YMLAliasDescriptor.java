@@ -1,5 +1,6 @@
 package com.buschmais.jqassistant.plugin.yaml2.api.model;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Relation;
 
@@ -33,6 +34,7 @@ end::labeloverview[]
 |===
 
 end::doc[] */
+@Description("A YAML alias, i.e. a reference to content that has been marked by an anchor in the same document.")
 @Label("Alias")
 public interface YMLAliasDescriptor extends YMLDescriptor {
 
@@ -55,6 +57,7 @@ end::doc[] */
     | 1
     | Reference to the anchor of this alias in the YAML document
 end::doc[] */
+    @Description("The anchor referenced by the alias.")
     @Relation("IS_ALIAS_FOR")
     YMLDescriptor getAnchor();
 

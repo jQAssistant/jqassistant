@@ -43,11 +43,15 @@ public class CommunityEmbeddedNeo4jServerFactory implements EmbeddedNeo4jServerF
             .property(GraphDatabaseSettings.debug_log_enabled, false)
             // deactivate user data collector
             .property(GraphDatabaseSettings.index_background_sampling_enabled, false);
-        neo4jProperties.forEach(propertiesBuilder::property);
         if (connectorEnabled) {
-            propertiesBuilder.property(BoltConnector.enabled, true);
-            propertiesBuilder.property(BoltConnector.listen_address, new SocketAddress(listenAddress, boltPort));
+            SocketAddress boltAddress = new SocketAddress(listenAddress, boltPort);
+            propertiesBuilder.property(BoltConnector.enabled, true)
+                .property(BoltConnector.listen_address, boltAddress)
+                // used by clients connecting via neo4j://, a wildcard is not a valid target so let Neo4j determine the host
+                .property(BoltConnector.advertised_address, boltAddress.isWildcard() ? new SocketAddress(boltPort) : boltAddress);
         }
+        // custom properties take precedence over the defaults set above
+        neo4jProperties.forEach(propertiesBuilder::property);
         Properties properties = propertiesBuilder.build();
         if (!plugins.isEmpty()) {
             properties.setProperty(EmbeddedNeo4jXOProvider.PROPERTY_XO_NEO4J_EMBEDDED_PLUGINS, plugins.stream()

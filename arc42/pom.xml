@@ -21,6 +21,8 @@
         <confluence.spaceKey>development</confluence.spaceKey>
         <confluence.ancestorId>15138831</confluence.ancestorId>
         <confluence.convertOnly>true</confluence.convertOnly>
+        <confluence.maxRequestsPerSecond>2</confluence.maxRequestsPerSecond>
+        <plantuml-config>${project.basedir}/src/docs/asciidoc/plantuml/config.iuml</plantuml-config>
         <jqassistant-asciidoctorj-extensions.version>1.1.1</jqassistant-asciidoctorj-extensions.version>
         <asciidoctorj-diagram.version>3.2.1</asciidoctorj-diagram.version>
         <asciidoctorj-diagram-plantuml.version>1.2026.2</asciidoctorj-diagram-plantuml.version>
@@ -47,7 +49,7 @@
             <plugin>
                 <groupId>org.asciidoctor</groupId>
                 <artifactId>asciidoctor-maven-plugin</artifactId>
-                <version>3.2.0</version>
+                <version>3.3.0</version>
                 <configuration>
                     <sourceDocumentName>index.adoc</sourceDocumentName>
                     <requires>
@@ -56,6 +58,8 @@
                     <attributes>
                         <toc>left</toc>
                         <imagesdir>./</imagesdir>
+                        <plantuml-format>svg</plantuml-format>
+                        <plantumlconfig>${plantuml-config}</plantumlconfig>
                         <jqassistant-report-path>${jqassistant-report-path}</jqassistant-report-path>
                     </attributes>
                 </configuration>
@@ -98,7 +102,7 @@
             <plugin>
                 <groupId>org.sahli.asciidoc.confluence.publisher</groupId>
                 <artifactId>asciidoc-confluence-publisher-maven-plugin</artifactId>
-                <version>0.36.0</version>
+                <version>0.37.0</version>
                 <executions>
                     <execution>
                         <id>default-cli</id>
@@ -115,9 +119,11 @@
                             <ancestorId>${confluence.ancestorId}</ancestorId>
                             <convertOnly>${confluence.convertOnly}</convertOnly>
                             <notifyWatchers>false</notifyWatchers>
-                            <maxRequestsPerSecond>10</maxRequestsPerSecond>
+                            <maxRequestsPerSecond>${confluence.maxRequestsPerSecond}</maxRequestsPerSecond>
                             <attributes>
                                 <confluence />
+                                <plantuml-format>png</plantuml-format>
+                                <plantumlconfig>${plantuml-config}</plantumlconfig>
                                 <jqassistant-report-path>${jqassistant-report-path}</jqassistant-report-path>
                             </attributes>
                         </configuration>

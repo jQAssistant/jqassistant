@@ -2,6 +2,7 @@ package com.buschmais.jqassistant.plugin.maven.api.model;
 
 import java.util.List;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Property;
 import com.buschmais.xo.neo4j.api.annotation.Relation;
@@ -15,10 +16,12 @@ import org.apache.maven.model.Plugin;
  * @author ronald.kunzmann@buschmais.com
  *
  */
+@Description("A plugin declaration of a Maven POM or profile.")
 @Label("Plugin")
 public interface MavenPluginDescriptor extends MavenDependentDescriptor, MavenDescriptor,
                                                ConfigurableDescriptor {
 
+    @Description("The artifact representing the plugin.")
     @Relation("IS_ARTIFACT")
     MavenArtifactDescriptor getArtifact();
 
@@ -29,6 +32,7 @@ public interface MavenPluginDescriptor extends MavenDependentDescriptor, MavenDe
      *
      * @return true, if configuration should be propagated to child POMs.
      */
+    @Description("Indicates if the plugin configuration is propagated to child POMs.")
     @Property("inherited")
     boolean isInherited();
 
@@ -46,6 +50,7 @@ public interface MavenPluginDescriptor extends MavenDependentDescriptor, MavenDe
      *
      * @return The plugin executions.
      */
+    @Description("The declared executions of the plugin.")
     @Relation("HAS_EXECUTION")
     List<MavenPluginExecutionDescriptor> getExecutions();
 

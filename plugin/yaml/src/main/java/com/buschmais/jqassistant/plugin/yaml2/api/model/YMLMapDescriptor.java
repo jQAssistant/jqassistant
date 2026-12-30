@@ -2,6 +2,7 @@ package com.buschmais.jqassistant.plugin.yaml2.api.model;
 
 import java.util.List;
 
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.xo.neo4j.api.annotation.Label;
 import com.buschmais.xo.neo4j.api.annotation.Relation;
 
@@ -38,6 +39,7 @@ end::labeloverview[]
 |===
 
 end::doc[] */
+@Description("A YAML map, i.e. a set of key-value pairs.")
 @Label("Map")
 public interface YMLMapDescriptor extends YMLDescriptor, YMLIndexable {
 
@@ -61,9 +63,11 @@ end::doc[] */
     | 1..n
     | Reference to key or a compley key in the map
     end::doc[] */
+    @Description("The simple keys of the map.")
     @Relation("HAS_KEY")
     List<YMLSimpleKeyDescriptor> getKeys();
 
+    @Description("The complex keys of the map.")
     @Relation("HAS_KEY")
     List<YMLComplexKeyDescriptor> getComplexKeys();
 

@@ -1,11 +1,11 @@
 package com.buschmais.jqassistant.plugin.xml.test;
 
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Map;
 
 import com.buschmais.jqassistant.core.scanner.api.DefaultScope;
 import com.buschmais.jqassistant.core.scanner.api.ScannerContext;
-import com.buschmais.jqassistant.core.shared.map.MapBuilder;
 import com.buschmais.jqassistant.plugin.common.api.scanner.filesystem.FileResource;
 import com.buschmais.jqassistant.plugin.xml.impl.scanner.XmlFileScannerPlugin;
 
@@ -25,7 +25,7 @@ class XmlFileScannerTest {
     @Mock
     private FileResource fileResource;
 
-    private XmlFileScannerPlugin scannerPlugin = new XmlFileScannerPlugin();
+    private final XmlFileScannerPlugin scannerPlugin = new XmlFileScannerPlugin();
 
     @Test
     void noFilePattern() throws IOException {
@@ -49,8 +49,13 @@ class XmlFileScannerTest {
     }
 
     private void configure(String includes, String excludes) {
-        Map<String, Object> properties = MapBuilder.<String, Object>builder().entry(XmlFileScannerPlugin.PROPERTY_INCLUDE, includes)
-            .entry(XmlFileScannerPlugin.PROPERTY_EXCLUDE, excludes).build();
+        Map<String, Object> properties = new HashMap<>();
+        if (includes != null) {
+            properties.put(XmlFileScannerPlugin.PROPERTY_INCLUDE, includes);
+        }
+        if (excludes != null) {
+            properties.put(XmlFileScannerPlugin.PROPERTY_EXCLUDE, excludes);
+        }
         scannerPlugin.configure(context, properties);
     }
 }

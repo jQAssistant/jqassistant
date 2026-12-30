@@ -2,10 +2,9 @@ package com.buschmais.jqassistant.core.shared.xml;
 
 import java.util.Optional;
 
-import javax.xml.bind.ValidationEvent;
-import javax.xml.bind.ValidationEventHandler;
-import javax.xml.bind.ValidationEventLocator;
-
+import jakarta.xml.bind.ValidationEvent;
+import jakarta.xml.bind.ValidationEventHandler;
+import jakarta.xml.bind.ValidationEventLocator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -21,7 +20,7 @@ public class JAXBValidationEventHandler implements ValidationEventHandler {
     public boolean handleEvent(ValidationEvent event) {
         ValidationEventLocator locator = event.getLocator();
         log.warn("XML problem while reading '{}' ({}:{}): {}", sourceId.orElse("unknown source."), locator.getLineNumber(), locator.getColumnNumber(),
-                event.getMessage());
+            event.getMessage());
         return true;
     }
 }
