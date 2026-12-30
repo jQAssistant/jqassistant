@@ -86,6 +86,7 @@ public interface MavenProfileActivationDescriptor extends MavenDescriptor {
      *
      * @return the condition expression, or null if not set.
      */
+    @Description("The condition expression that activates the profile (POM model version 4.1.0, optional).")
     @Property("condition")
     String getCondition();
 

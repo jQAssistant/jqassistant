@@ -80,6 +80,7 @@ public interface MavenPluginExecutionDescriptor extends MavenDescriptor, Configu
      *
      * @return the priority, or null if not set.
      */
+    @Description("The priority of the execution compared to other executions bound to the same phase, only available if scanned using Maven 4.")
     @Property("priority")
     Integer getPriority();
 
