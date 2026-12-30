@@ -163,6 +163,7 @@ public interface MavenPomDescriptor extends MavenDescriptor, BaseProfileDescript
      *
      * @return true if this is a root project, null if not set.
      */
+    @Description("Indicates if the project is the root project of the source tree, only available if scanned using Maven 4.")
     @Property("root")
     Boolean isRoot();
 
