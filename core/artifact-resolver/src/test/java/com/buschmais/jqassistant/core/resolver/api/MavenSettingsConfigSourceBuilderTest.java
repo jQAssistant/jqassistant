@@ -1,7 +1,10 @@
 package com.buschmais.jqassistant.core.resolver.api;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -13,6 +16,7 @@ import io.smallrye.config.ConfigMapping;
 import io.smallrye.config.WithDefault;
 import org.eclipse.microprofile.config.spi.ConfigSource;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import static java.util.Collections.emptyList;
 import static java.util.Optional.empty;
@@ -190,6 +194,34 @@ class MavenSettingsConfigSourceBuilderTest {
             .remotes()
             .get("private-repo")
             .password()).hasValue("{ZOTFNolwAQIHGx5s1+DNoHKeqEZY2wKE1dKF1CB/C3A=}");
+    }
+
+    @Test
+    void mixedEncryptedPasswords(@TempDir Path directory) throws IOException {
+        File userHome = new File(MavenSettingsConfigSourceBuilderTest.class.getResource("/userhome-encrypted")
+            .getFile());
+        File mixedSettings = new File(userHome, "mixed-maven-settings.xml");
+        Path master = Files.writeString(directory.resolve("master.txt"), "jqa-master-password-4");
+        Path settingsSecurity4 = Files.writeString(directory.resolve("custom-settings-security4.xml"),
+            "<settingsSecurity><configurations><configuration><name>master</name><properties><property><name>source</name><value>file:"
+                + master.toAbsolutePath() + "</value></property></properties></configuration></configurations></settingsSecurity>");
+
+        ConfigSource configSource = MavenSettingsConfigSourceBuilder.createMavenSettingsConfigSource(userHome, of(mixedSettings), empty(),
+            of(settingsSecurity4.toFile()), emptyList());
+
+        MavenConfiguration configuration = ConfigurationMappingLoader.builder(MavenConfiguration.class)
+            .load(configSource);
+        assertThat(configuration.proxy()).hasValueSatisfying(proxy -> assertThat(proxy.password()).hasValue("bar"));
+        Repositories repositories = configuration.repositories();
+        assertThat(repositories.mirrors()
+            .get("private-mirror")
+            .password()).hasValue("mirror-top-secret-4");
+        assertThat(repositories.remotes()
+            .get("private-repo")
+            .password()).hasValue("repo-top-secret");
+        assertThat(repositories.remotes()
+            .get("malformed-repo")
+            .password()).hasValue("a{b[c]d}");
     }
 
     @Test

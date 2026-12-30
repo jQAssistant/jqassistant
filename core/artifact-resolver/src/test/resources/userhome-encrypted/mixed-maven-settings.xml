@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <!-- the password of the mirror is encrypted using Maven 4, other passwords are encrypted using Maven 3 -->
+
+    <mirrors>
+        <mirror>
+            <id>private-mirror</id>
+            <url>private-mirror-host</url>
+            <mirrorOf>*</mirrorOf>
+        </mirror>
+    </mirrors>
+
+    <proxies>
+        <proxy>
+            <protocol>https</protocol>
+            <host>proxy-host</host>
+            <port>3128</port>
+            <username>foo</username>
+            <password>{GGDdNglChO4HAviQ4FQo4Zc8Ev9wyHC/oE0069yadro=}</password>
+        </proxy>
+    </proxies>
+
+    <servers>
+        <server>
+            <id>private-mirror</id>
+            <username>mirror-foo@bar.com</username>
+            <password>{[name=master,cipher=AES/GCM/NoPadding,version=4.2]zeTsYASbAMz4Qsr1RdNYyduu7i9G9p0UiD64W3hdTYCu26HHpI0y08kcOyyXdqecNqZGcWhAQPg8q5DnuUoo}</password>
+        </server>
+        <server>
+            <id>private-repo</id>
+            <username>repo-foo@bar.com</username>
+            <password>{ZOTFNolwAQIHGx5s1+DNoHKeqEZY2wKE1dKF1CB/C3A=}</password>
+        </server>
+        <server>
+            <id>malformed-repo</id>
+            <username>malformed-foo@bar.com</username>
+            <password>a{b[c]d}</password>
+        </server>
+    </servers>
+
+    <activeProfiles>
+        <activeProfile>private</activeProfile>
+    </activeProfiles>
+
+    <profiles>
+        <profile>
+            <id>private</id>
+            <repositories>
+                <repository>
+                    <id>private-repo</id>
+                    <url>https://private-repo.acme.com/</url>
+                </repository>
+                <repository>
+                    <id>malformed-repo</id>
+                    <url>https://malformed-repo.acme.com/</url>
+                </repository>
+            </repositories>
+        </profile>
+    </profiles>
+
+</settings>
