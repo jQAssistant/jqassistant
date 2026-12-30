@@ -66,4 +66,4 @@ jobs:
           mvn --batch-mode --non-recursive dependency:unpack -Dartifact=org.apache.maven:apache-maven:$MAVEN4_VERSION:tar.gz:bin -DoutputDirectory=$RUNNER_TEMP/maven4
           echo "MAVEN4_HOME=$RUNNER_TEMP/maven4/apache-maven-$MAVEN4_VERSION" >> "$GITHUB_ENV"
       - name: Run Maven 4 Invoker tests
-        run: mvn --batch-mode --update-snapshots -Pmaven4-IT -Dmaven4.home=$MAVEN4_HOME install -pl maven -am -DskipTests -Djqassistant.skip=true
+        run: mvn --batch-mode --update-snapshots -Pmaven4-IT -Dmaven4.home=$MAVEN4_HOME install -pl bom,maven -am -DskipTests -Djqassistant.skip=true
