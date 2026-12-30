@@ -12,7 +12,7 @@ Current versions of important dependencies (e.g. Neo4j Java driver 6.x, Jackson 
 === Decision
 With version 3.0 jQAssistant requires Java 17 and supports Neo4j v5 only:
 
-* The code base is compiled for Java 17 (`java.release`).
+* The code base is compiled for Java 17 (`maven.compiler.release`).
 * The Neo4j v4 support (profile `neo4jv4`, CLI distribution `jqassistant-commandline-neo4jv4`) is removed; the profile `neo4jv5` is activated by JDK 17 or later.
 * The CLI is provided as a single distribution `jqassistant-commandline-neo4jv5`.
 

@@ -128,7 +128,7 @@
                     <artifactId>maven-plugin-plugin</artifactId>
                     <version>3.16.0</version>
                     <configuration>
-                        <requiredJavaVersion>${java.release}</requiredJavaVersion>
+                        <requiredJavaVersion>${maven.compiler.release}</requiredJavaVersion>
                         <requiredMavenVersion>${maven-api.version}</requiredMavenVersion>
                         <skipErrorNoDescriptorsFound>true</skipErrorNoDescriptorsFound>
                     </configuration>
