@@ -130,6 +130,7 @@ Incompatible changes require a deprecation first: elements planned for removal a
 * The module `core/test` provides base classes (e.g. `AbstractPluginIT`) for integration tests of plugins: they start an embedded store, scan test resources and execute rules, so that scanners and rules are tested against a real graph.
 * The Maven plugin is tested with Maven Invoker based integration tests (`maven/src/it`), the CLI distributions by the module `cli/test`.
 The invoker tests for Maven 4.1.0 POMs (`singlemodule/maven4-pom`) and for passwords encrypted with Maven 4 (`encrypted-password/maven4`) require a Maven 4 installation and are executed by the separate profile `maven4-IT`.
+In CI they run in a separate job (`.github/workflows/ci.yml`) using the Maven version given by `maven-api.version`.
 The test for passwords encrypted with Maven 3 (`encrypted-password/maven3`) is executed by both profiles.
 * jQAssistant analyzes its own code base as part of the build (CO-3); project rules are located in `jqassistant/` and configured by `.jqassistant.yml`.
 
