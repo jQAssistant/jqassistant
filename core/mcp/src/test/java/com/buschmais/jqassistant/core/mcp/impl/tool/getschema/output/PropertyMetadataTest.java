@@ -22,7 +22,7 @@ class PropertyMetadataTest {
 
     @Test
     void singleValue() {
-        assertThat(PropertyMetadata.of("name", String.class)).hasValueSatisfying(propertyMetadata -> {
+        assertThat(PropertyMetadata.of("name", String.class, null)).hasValueSatisfying(propertyMetadata -> {
             assertThat(propertyMetadata.getName()).isEqualTo("name");
             assertThat(propertyMetadata.getType()).isEqualTo(STRING);
             assertThat(propertyMetadata.getArray()).isNull();
@@ -32,7 +32,7 @@ class PropertyMetadataTest {
     @ParameterizedTest
     @MethodSource("arrayTypes")
     void array(Class<?> javaType, PropertyMetadata.Type expectedType) {
-        assertThat(PropertyMetadata.of("values", javaType)).hasValueSatisfying(propertyMetadata -> {
+        assertThat(PropertyMetadata.of("values", javaType, null)).hasValueSatisfying(propertyMetadata -> {
             assertThat(propertyMetadata.getName()).isEqualTo("values");
             assertThat(propertyMetadata.getType()).isEqualTo(expectedType);
             assertThat(propertyMetadata.getArray()).isTrue();
@@ -53,12 +53,12 @@ class PropertyMetadataTest {
     @ParameterizedTest
     @ValueSource(classes = { Object.class, Object[].class, String[][].class, int[][].class, List.class })
     void unsupportedType(Class<?> javaType) {
-        assertThat(PropertyMetadata.of("value", javaType)).isEmpty();
+        assertThat(PropertyMetadata.of("value", javaType, null)).isEmpty();
     }
 
     @Test
     void arrayFlagIsOmittedInJsonForSingleValues() {
-        PropertyMetadata propertyMetadata = PropertyMetadata.of("name", String.class)
+        PropertyMetadata propertyMetadata = PropertyMetadata.of("name", String.class, null)
             .orElseThrow();
 
         assertThat(toJson(propertyMetadata)).isEqualTo(JsonMapper.shared()
@@ -67,11 +67,20 @@ class PropertyMetadataTest {
 
     @Test
     void arrayFlagIsIncludedInJsonForArrays() {
-        PropertyMetadata propertyMetadata = PropertyMetadata.of("names", String[].class)
+        PropertyMetadata propertyMetadata = PropertyMetadata.of("names", String[].class, null)
             .orElseThrow();
 
         assertThat(toJson(propertyMetadata)).isEqualTo(JsonMapper.shared()
             .readTree("{\"name\":\"names\",\"type\":\"STRING\",\"array\":true}"));
+    }
+
+    @Test
+    void descriptionIsIncludedInJson() {
+        PropertyMetadata propertyMetadata = PropertyMetadata.of("name", String.class, "The name.")
+            .orElseThrow();
+
+        assertThat(toJson(propertyMetadata)).isEqualTo(JsonMapper.shared()
+            .readTree("{\"name\":\"name\",\"type\":\"STRING\",\"description\":\"The name.\"}"));
     }
 
     private static JsonNode toJson(PropertyMetadata propertyMetadata) {

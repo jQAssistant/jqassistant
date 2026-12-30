@@ -9,6 +9,7 @@ import com.buschmais.jqassistant.core.mcp.impl.tool.getschema.output.GetSchemaRe
 import com.buschmais.jqassistant.core.mcp.impl.tool.getschema.output.NodeMetadata;
 import com.buschmais.jqassistant.core.mcp.impl.tool.getschema.output.PropertyMetadata;
 import com.buschmais.jqassistant.core.mcp.impl.tool.getschema.output.RelationshipMetadata;
+import com.buschmais.jqassistant.core.shared.annotation.Description;
 import com.buschmais.jqassistant.core.store.api.Store;
 import com.buschmais.xo.api.XOManagerFactory;
 import com.buschmais.xo.api.annotation.Abstract;
@@ -46,7 +47,8 @@ class GetSchemaToolTest {
         doReturn(new TestMetadataFactory()).when(datastore)
             .getMetadataFactory();
         MetadataProvider<?, ?, ?, ?> metadataProvider = new MetadataProviderImpl<>(
-            List.of(NamedDescriptor.class, TypeDescriptor.class, TestTypeDescriptor.class, MemberDescriptor.class, DependsOnDescriptor.class),
+            List.of(NamedDescriptor.class, TypeDescriptor.class, TestTypeDescriptor.class, MemberDescriptor.class, DependsOnDescriptor.class,
+                UsesDescriptor.class),
             (Datastore) datastore, XOUnit.MappingConfiguration.builder()
             .build());
         XOManagerFactory<?, ?, ?, ?> xoManagerFactory = mock(XOManagerFactory.class);
@@ -126,7 +128,8 @@ class GetSchemaToolTest {
         NodeMetadata type = getNode(nodes, "Named", "Type");
         assertThat(type.getProperties()).isNotEmpty();
         assertThat(type.getRelationships()).extracting(RelationshipMetadata::getType, RelationshipMetadata::getTargetLabels)
-            .containsExactlyInAnyOrder(tuple("DECLARES", Set.of("Named", "Member")), tuple("DEPENDS_ON", Set.of("Named", "Type")));
+            .containsExactlyInAnyOrder(tuple("DECLARES", Set.of("Named", "Member")), tuple("DEPENDS_ON", Set.of("Named", "Type")),
+                tuple("USES", Set.of("Named", "Type")), tuple("EXTENDS", Set.of("Named", "Type")));
         assertThat(getNode(nodes, "Named", "Member").getRelationships()).isEmpty();
     }
 
@@ -153,7 +156,7 @@ class GetSchemaToolTest {
         NodeMetadata type = getNode(nodes, "Named", "Type");
         assertThat(type.getProperties()).isNull();
         assertThat(type.getRelationships()).extracting(RelationshipMetadata::getType)
-            .containsExactlyInAnyOrder("DECLARES", "DEPENDS_ON");
+            .containsExactlyInAnyOrder("DECLARES", "DEPENDS_ON", "USES", "EXTENDS");
     }
 
     @Test
@@ -161,7 +164,63 @@ class GetSchemaToolTest {
         List<NodeMetadata> nodes = execute(Map.of("include", Map.of("relationships", true)));
 
         assertThat(getNode(nodes, "Named", "Type", "Test").getRelationships()).extracting(RelationshipMetadata::getType)
-            .containsExactlyInAnyOrder("DECLARES", "DEPENDS_ON");
+            .containsExactlyInAnyOrder("DECLARES", "DEPENDS_ON", "USES", "EXTENDS");
+    }
+
+    @Test
+    void nodeDescriptions() {
+        List<NodeMetadata> nodes = execute(Map.of());
+
+        assertThat(getNode(nodes, "Named", "Type").getDescription()).isEqualTo("A type.");
+        assertThat(getNode(nodes, "Named", "Type", "Test").getDescription()).isEqualTo("A test type.");
+        // not described, the description of the super type is not used
+        assertThat(getNode(nodes, "Named", "Member").getDescription()).isNull();
+    }
+
+    @Test
+    void propertyDescriptions() {
+        List<NodeMetadata> nodes = execute(Map.of());
+
+        // including inherited properties
+        assertThat(getNode(nodes, "Named", "Type").getProperties()).extracting(PropertyMetadata::getName, PropertyMetadata::getDescription)
+            .contains(tuple("name", "The name."), tuple("count", "The count."), tuple("visibility", null));
+        // re-declared property, the most specific description is used
+        assertThat(getNode(nodes, "Named", "Type", "Test").getProperties()).filteredOn(property -> "name".equals(property.getName()))
+            .extracting(PropertyMetadata::getDescription)
+            .containsExactly("The name of the test.");
+    }
+
+    @Test
+    void relationshipDescriptions() {
+        NodeMetadata type = getNode(execute(Map.of("include", Map.of("relationships", true))), "Named", "Type");
+
+        assertThat(getRelationship(type, "DECLARES").getDescription()).isEqualTo("The declared members.");
+        // the getter takes precedence over the relation type
+        assertThat(getRelationship(type, "DEPENDS_ON").getDescription()).isEqualTo("The outgoing dependencies.");
+        // fallback to the relation type
+        assertThat(getRelationship(type, "USES").getDescription()).isEqualTo("A usage of a type.");
+        assertThat(getRelationship(type, "DEPENDS_ON").getProperties()).extracting(PropertyMetadata::getName, PropertyMetadata::getDescription)
+            .containsExactlyInAnyOrder(tuple("weight", "The weight."), tuple("scope", null), tuple("lines", null));
+    }
+
+    @Test
+    void excludeDescriptions() {
+        List<NodeMetadata> nodes = execute(Map.of("include", Map.of("relationships", true, "descriptions", false)));
+
+        assertThat(nodes).hasSize(3);
+        assertThat(JsonMapper.shared()
+            .writeValueAsString(nodes)).doesNotContain("description");
+    }
+
+    @Test
+    void missingDescriptionsAreOmittedInJson() {
+        JsonMapper jsonMapper = JsonMapper.shared();
+        List<NodeMetadata> nodes = execute(Map.of("include", Map.of("properties", false)));
+
+        assertThat(jsonMapper.readTree(jsonMapper.writeValueAsString(getNode(nodes, "Named", "Type")))
+            .has("description")).isTrue();
+        assertThat(jsonMapper.readTree(jsonMapper.writeValueAsString(getNode(nodes, "Named", "Member")))
+            .has("description")).isFalse();
     }
 
     @Test
@@ -231,18 +290,22 @@ class GetSchemaToolTest {
         PRIVATE
     }
 
+    @Description("A named element.")
     @Abstract
     @Label("Named")
     interface NamedDescriptor {
 
+        @Description("The name.")
         String getName();
 
         void setName(String name);
     }
 
+    @Description("A type.")
     @Label("Type")
     interface TypeDescriptor extends NamedDescriptor {
 
+        @Description("The count.")
         int getCount();
 
         void setCount(int count);
@@ -259,18 +322,36 @@ class GetSchemaToolTest {
 
         void setModifiers(String[] modifiers);
 
+        @Description("The declared members.")
         @Relation("DECLARES")
         List<MemberDescriptor> getDeclaredMembers();
 
+        @Description("The outgoing dependencies.")
         @Outgoing
         List<DependsOnDescriptor> getDependencies();
 
         @Incoming
         List<DependsOnDescriptor> getDependents();
+
+        @Relation("EXTENDS")
+        TypeDescriptor getSuperType();
+
+        void setSuperType(TypeDescriptor superType);
+
+        @Outgoing
+        List<UsesDescriptor> getUses();
+
+        @Incoming
+        List<UsesDescriptor> getUsedBy();
     }
 
+    @Description("A test type.")
     @Label("Test")
     interface TestTypeDescriptor extends TypeDescriptor {
+
+        @Override
+        @Description("The name of the test.")
+        String getName();
 
         String getFramework();
 
@@ -297,6 +378,7 @@ class GetSchemaToolTest {
         TypeDescriptor getDeclaringType();
     }
 
+    @Description("A dependency between two types.")
     @Relation("DEPENDS_ON")
     interface DependsOnDescriptor {
 
@@ -306,6 +388,7 @@ class GetSchemaToolTest {
         @Incoming
         TypeDescriptor getDependency();
 
+        @Description("The weight.")
         long getWeight();
 
         void setWeight(long weight);
@@ -317,6 +400,17 @@ class GetSchemaToolTest {
         int[] getLines();
 
         void setLines(int[] lines);
+    }
+
+    @Description("A usage of a type.")
+    @Relation("USES")
+    interface UsesDescriptor {
+
+        @Outgoing
+        TypeDescriptor getUser();
+
+        @Incoming
+        TypeDescriptor getUsed();
     }
 
     /**

@@ -30,7 +30,7 @@ public class MCPServer {
     private static final String INSTRUCTIONS = """
         This server provides access to the jQAssistant graph database (Neo4j) of a project, containing the structures created by scanner plugins (e.g. Java classes, Maven modules, XML files) and their enrichments created by rules during analysis.
         Recommended workflow:
-        1. Use get-schema to discover the graph model created by the scanner plugins, i.e. node labels, their properties and outgoing relationships.
+        1. Use get-schema to discover the graph model created by the scanner plugins, i.e. node labels, their properties and outgoing relationships including descriptions of their meaning.
         2. Use get-concepts to discover the concepts, which add further labels, properties and relationships (e.g. identifying test classes or architectural layers) if they have been applied during analysis.
         3. Use execute-cypher to query the graph based on the discovered labels, properties and relationships. Prefer read-only queries and use LIMIT for potentially large results.
         """;

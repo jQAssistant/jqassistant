@@ -13,4 +13,6 @@ public class Include {
 
     boolean relationships = false;
 
+    boolean descriptions = true;
+
 }

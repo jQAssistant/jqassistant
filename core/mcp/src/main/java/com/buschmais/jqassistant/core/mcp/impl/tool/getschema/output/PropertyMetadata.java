@@ -19,6 +19,12 @@ public class PropertyMetadata {
     private Type type;
 
     /**
+     * The description, omitted if not available or not requested.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private String description;
+
+    /**
      * Set to <code>true</code> if the property is an array of values of {@link #type}, omitted otherwise.
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -33,15 +39,18 @@ public class PropertyMetadata {
      *     The name of the property.
      * @param javaType
      *     The Java type of the property.
+     * @param description
+     *     The description of the property, may be <code>null</code>.
      * @return The {@link PropertyMetadata} or {@link Optional#empty()} if the Java type is not supported.
      */
-    public static Optional<PropertyMetadata> of(String name, Class<?> javaType) {
+    public static Optional<PropertyMetadata> of(String name, Class<?> javaType, String description) {
         boolean isArray = javaType.isArray();
         Class<?> valueType = isArray ? javaType.getComponentType() : javaType;
         return Type.of(valueType)
             .map(type -> PropertyMetadata.builder()
                 .name(name)
                 .type(type)
+                .description(description)
                 .array(isArray ? true : null)
                 .build());
     }
