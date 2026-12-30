@@ -40,12 +40,17 @@
                         <artifactId>maven-invoker-plugin</artifactId>
                         <configuration>
                             <settingsFile>src/it/settings.xml</settingsFile>
+                            <scriptVariables>
+                                <!-- Scripts shared by the encrypted-password projects -->
+                                <sharedDirectory>${project.basedir}/src/it/encrypted-password/shared</sharedDirectory>
+                            </scriptVariables>
                             <pomIncludes>
                                 <!-- Use -Dinvoker.test=<pattern> to override the configuration below on the commandline -->
                                 <include>analyze/*/pom.xml</include>
                                 <include>cli/*/pom.xml</include>
                                 <include>configuration/*/pom.xml</include>
                                 <include>context/*/pom.xml</include>
+                                <include>encrypted-password/maven3/pom.xml</include>
                                 <include>metrics/pom.xml</include>
                                 <include>multimodule/*/*/pom.xml</include>
                                 <include>neo4j-plugin/pom.xml</include>
@@ -62,6 +67,32 @@
                                 <version>${testcontainers.version}</version>
                             </dependency>
                         </dependencies>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <!-- Runs invoker tests using a Maven 4 installation.
+                 Usage: mvn verify -Pmaven4-IT -Dmaven4.home=/path/to/maven4 -pl maven
+                 Requires JDK 17+. -->
+            <id>maven4-IT</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-invoker-plugin</artifactId>
+                        <configuration>
+                            <settingsFile>src/it/settings.xml</settingsFile>
+                            <scriptVariables>
+                                <!-- Scripts shared by the encrypted-password projects -->
+                                <sharedDirectory>${project.basedir}/src/it/encrypted-password/shared</sharedDirectory>
+                            </scriptVariables>
+                            <mavenHome>${maven4.home}</mavenHome>
+                            <pomIncludes>
+                                <!-- Maven 4 supports both formats of encrypted passwords -->
+                                <include>encrypted-password/*/pom.xml</include>
+                            </pomIncludes>
+                        </configuration>
                     </plugin>
                 </plugins>
             </build>

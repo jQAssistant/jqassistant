@@ -1,0 +1,12 @@
+<settingsSecurity>
+    <defaultDispatcher>master</defaultDispatcher>
+    <configurations>
+        <configuration>
+            <name>master</name>
+            <properties>
+                <property><name>cipher</name><value>AES/GCM/NoPadding</value></property>
+                <property><name>source</name><value>env:JQA_IT_MASTER_PASSWORD</value></property>
+            </properties>
+        </configuration>
+    </configurations>
+</settingsSecurity>

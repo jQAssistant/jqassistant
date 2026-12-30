@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <!-- used as global settings, i.e. in addition to the settings provided by the Maven Invoker Plugin -->
+    <servers>
+        <server>
+            <id>authenticated-repo</id>
+            <username>it-user</username>
+            <password>{[name=master,cipher=AES/GCM/NoPadding,version=4.2]jINJJOqCoiiY6mwTMeNgSwnsFhxP6WrDcvCMNhZZfQC4jG8mA8r3z4p4i9pgNyJXBadcYndbZxu3}</password>
+        </server>
+    </servers>
+
+    <profiles>
+        <profile>
+            <id>authenticated-repo</id>
+            <repositories>
+                <repository>
+                    <id>authenticated-repo</id>
+                    <!-- provided by the pre-build script -->
+                    <url>${encrypted-password.repository.url}</url>
+                </repository>
+            </repositories>
+        </profile>
+    </profiles>
+
+    <activeProfiles>
+        <activeProfile>authenticated-repo</activeProfile>
+    </activeProfiles>
+
+</settings>
