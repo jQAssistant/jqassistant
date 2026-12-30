@@ -44,5 +44,7 @@ class HelpTaskTest extends AbstractTaskTest {
         String capturedOutput = stdErr.capturedString();
         assertThat(capturedOutput).contains("---- Available Tasks: ----");
         assertThat(capturedOutput).contains("help': Lists all available tasks.");
+        assertThat(capturedOutput).contains("mcp': Starts an MCP server");
+        assertThat(capturedOutput).doesNotContain("missing a description");
     }
 }

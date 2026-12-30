@@ -15,7 +15,6 @@ import com.buschmais.jqassistant.core.report.api.model.source.FileLocation;
 import com.buschmais.jqassistant.core.store.api.Store;
 import com.buschmais.xo.api.CompositeObject;
 import com.buschmais.xo.api.Query;
-import com.buschmais.xo.api.XOException;
 import com.buschmais.xo.api.XOManager;
 import com.buschmais.xo.neo4j.api.model.Neo4jLabel;
 import com.buschmais.xo.neo4j.api.model.Neo4jNode;
@@ -25,6 +24,7 @@ import com.buschmais.xo.neo4j.api.model.Neo4jRelationshipType;
 import io.modelcontextprotocol.json.jackson3.JacksonMcpJsonMapper;
 import io.modelcontextprotocol.spec.McpSchema;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import static com.buschmais.jqassistant.core.mcp.impl.tool.store.output.ExecuteCypherResult.Status.ERROR;
 import static com.buschmais.jqassistant.core.mcp.impl.tool.store.output.ExecuteCypherResult.Status.SUCCESS;
@@ -33,6 +33,7 @@ import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toSet;
 import static java.util.stream.StreamSupport.stream;
 
+@Slf4j
 @RequiredArgsConstructor
 public class ExecuteCypherTool implements Tool {
 
@@ -245,7 +246,9 @@ public class ExecuteCypherTool implements Tool {
                     .truncated(truncated)
                     .rows(rows)
                     .build();
-            } catch (XOException e) {
+            } catch (RuntimeException e) {
+                // exceptions of the embedded database or the driver (e.g. for syntax errors) are not wrapped by XO and have no other common super type
+                log.debug("Cannot execute Cypher query '{}'.", query, e);
                 return ExecuteCypherResult.builder()
                     .status(ERROR)
                     .errorMessage(e.getMessage() != null ? e.getMessage() : e.getClass()

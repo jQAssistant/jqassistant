@@ -184,6 +184,37 @@ class ExecuteCypherToolTest {
         verify(xoManager).close();
     }
 
+    /**
+     * XO does not wrap exceptions thrown by Neo4j (e.g. for syntax errors), represented here by an arbitrary {@link RuntimeException}.
+     */
+    @Test
+    void databaseExceptionOnExecuteReturnsError() {
+        stubXOManager();
+        when(query.execute()).thenThrow(new IllegalStateException("Invalid input 'FOO'"));
+
+        ExecuteCypherResult executeCypherResult = execute(Map.of("query", "FOO"));
+
+        assertThat(executeCypherResult.getStatus()).isEqualTo(ERROR);
+        assertThat(executeCypherResult.getErrorMessage()).isEqualTo("Invalid input 'FOO'");
+        assertThat(executeCypherResult.getRowCount()).isZero();
+        assertThat(executeCypherResult.getRows()).isNull();
+        verify(xoManager).close();
+    }
+
+    @Test
+    void databaseExceptionWhileIteratingReturnsErrorAndClosesResult() {
+        stubQuery(Stream.generate(() -> {
+            throw new IllegalStateException("/ by zero");
+        }));
+
+        ExecuteCypherResult executeCypherResult = execute(Map.of("query", "UNWIND [1, 0] AS i RETURN 1 / i"));
+
+        assertThat(executeCypherResult.getStatus()).isEqualTo(ERROR);
+        assertThat(executeCypherResult.getErrorMessage()).isEqualTo("/ by zero");
+        verify(result).close();
+        verify(xoManager).close();
+    }
+
     @Test
     void xoExceptionWhileIteratingReturnsErrorAndClosesResult() {
         stubQuery(Stream.generate(() -> {

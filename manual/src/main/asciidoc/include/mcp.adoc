@@ -90,6 +90,7 @@ The server provides the following tools:
 |===
 
 Nodes and relationships returned by `execute-cypher` contain the location of their source (i.e. path and line numbers) if it is available.
+If a statement cannot be executed (e.g. due to a syntax error) then the result provides the status `ERROR` and an error message.
 
 === Restrictions
 
