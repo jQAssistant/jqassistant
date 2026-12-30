@@ -48,7 +48,7 @@ Many clients use a JSON file for this purpose, its name and location depend on t
 * The command must be executed in the directory of the project, i.e. where jQAssistant is usually executed.
 * For Maven the options `-q` (quiet) and `-B` (batch mode) are required, as the standard output is reserved for the protocol and must not contain any log messages.
 * The command line distribution must be started using the script `jqassistant` (or `jqassistant.cmd` for Windows), the deprecated script `jqassistant.sh` prints a message to the standard output.
-* The configuration of jQAssistant (e.g. plugins and store) is used as described in <<core:Configuration>>, there are no specific options for the MCP server.
+* The configuration of jQAssistant (e.g. plugins and store) is used as described in <<core:Configuration>>, the options of the MCP server are described in <<core:mcp-server-restrictions>>.
 
 === Tools
 
@@ -92,12 +92,31 @@ The server provides the following tools:
 Nodes and relationships returned by `execute-cypher` contain the location of their source (i.e. path and line numbers) if it is available.
 If a statement cannot be executed (e.g. due to a syntax error) then the result provides the status `ERROR` and an error message.
 
+[[core:mcp-server-restrictions]]
 === Restrictions
 
-WARNING: The tool `execute-cypher` is not restricted to read-only statements.
-Clauses like `CREATE`, `SET` or `DELETE` modify the store permanently.
+By default, the tool `execute-cypher` does not modify the store:
+
+* For an embedded store writing statements (e.g. using `CREATE`, `SET` or `DELETE`) are rejected with the status `ERROR`.
+* For a remote store the type of a statement is not verified. A writing statement may be executed successfully, but its changes are discarded.
+
+Writing statements can be enabled by the configuration property `jqassistant.mcp.read-only`:
+
+[source,yaml]
+..jqassistant.yml
+----
+jqassistant:
+  mcp:
+    read-only: false
+----
+
+WARNING: If writing statements are enabled then they modify the store permanently.
 Review statements before approving their execution in the MCP client.
 A modified store can be restored by resetting it and executing scan and analysis again.
+
+WARNING: The read-only mode protects the data of the store, it is not a sandbox.
+Statements may still read files or URLs using `LOAD CSV`, and procedures of additional Neo4j plugins (e.g. APOC) may have side effects which cannot be discarded.
+For a shared remote store it is recommended to use a Neo4j user with restricted permissions.
 
 NOTE: An embedded store can only be used by one process at the same time.
 While the MCP server is running other tasks or goals using the same store (e.g. `scan`, `analyze` or `server`) will fail, and vice versa.

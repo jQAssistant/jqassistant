@@ -10,6 +10,7 @@ import com.buschmais.jqassistant.core.mcp.impl.tool.rules.GetConceptsTool;
 import com.buschmais.jqassistant.core.mcp.impl.tool.store.ExecuteCypherTool;
 import com.buschmais.jqassistant.core.rule.api.model.RuleSet;
 import com.buschmais.jqassistant.core.runtime.api.bootstrap.VersionProvider;
+import com.buschmais.jqassistant.core.runtime.api.configuration.MCP;
 import com.buschmais.jqassistant.core.store.api.Store;
 
 import io.modelcontextprotocol.json.jackson3.JacksonMcpJsonMapper;
@@ -41,6 +42,8 @@ public class MCPServer {
 
     private final RuleSet ruleSet;
 
+    private final MCP configuration;
+
     private final InputStream input;
 
     private final OutputStream output;
@@ -56,9 +59,11 @@ public class MCPServer {
      *     The {@link Store}, must be started.
      * @param ruleSet
      *     The {@link RuleSet}.
+     * @param configuration
+     *     The {@link MCP} configuration.
      */
-    public MCPServer(Store store, RuleSet ruleSet) {
-        this(store, ruleSet, System.in, System.out, true);
+    public MCPServer(Store store, RuleSet ruleSet, MCP configuration) {
+        this(store, ruleSet, configuration, System.in, System.out, true);
     }
 
     /**
@@ -68,18 +73,21 @@ public class MCPServer {
      *     The {@link Store}, must be started.
      * @param ruleSet
      *     The {@link RuleSet}.
+     * @param configuration
+     *     The {@link MCP} configuration.
      * @param input
      *     The {@link InputStream} to read MCP messages from.
      * @param output
      *     The {@link OutputStream} to write MCP messages to.
      */
-    public MCPServer(Store store, RuleSet ruleSet, InputStream input, OutputStream output) {
-        this(store, ruleSet, input, output, false);
+    public MCPServer(Store store, RuleSet ruleSet, MCP configuration, InputStream input, OutputStream output) {
+        this(store, ruleSet, configuration, input, output, false);
     }
 
-    private MCPServer(Store store, RuleSet ruleSet, InputStream input, OutputStream output, boolean redirectSystemOut) {
+    private MCPServer(Store store, RuleSet ruleSet, MCP configuration, InputStream input, OutputStream output, boolean redirectSystemOut) {
         this.store = store;
         this.ruleSet = ruleSet;
+        this.configuration = configuration;
         this.input = input;
         this.output = output;
         this.redirectSystemOut = redirectSystemOut;
@@ -118,7 +126,7 @@ public class MCPServer {
 
     private McpSyncServer createServer(StdioServerTransportProvider transportProvider) {
         McpServerFeatures.SyncToolSpecification getSchemaToolSpec = getToolSpec(new GetSchemaTool(store, mcpJsonMapper));
-        McpServerFeatures.SyncToolSpecification executeCypherToolSpec = getToolSpec(new ExecuteCypherTool(store, mcpJsonMapper));
+        McpServerFeatures.SyncToolSpecification executeCypherToolSpec = getToolSpec(new ExecuteCypherTool(store, mcpJsonMapper, configuration.readOnly()));
         McpServerFeatures.SyncToolSpecification getConceptsToolSpec = getToolSpec(new GetConceptsTool(ruleSet, mcpJsonMapper));
         return McpServer.sync(transportProvider)
             .serverInfo("jQAssistant MCP Server", VersionProvider.getVersionProvider()

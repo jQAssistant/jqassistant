@@ -73,4 +73,11 @@ public interface Configuration {
      * @return The {@link Server} configuration.
      */
     Server server();
+
+    /**
+     * The {@link MCP} configuration.
+     *
+     * @return The {@link MCP} configuration.
+     */
+    MCP mcp();
 }
