@@ -89,7 +89,7 @@
         <junit.version>5.14.5</junit.version>
         <junit-pioneer.version>2.3.0</junit-pioneer.version>
         <lombok.version>1.18.48</lombok.version>
-        <mapstruct.version>1.6.3</mapstruct.version>
+        <mapstruct.version>1.7.0</mapstruct.version>
         <maven.version>3.6.3</maven.version>
         <micrometer.version>1.18.1</micrometer.version>
         <mockito.version>5.25.0</mockito.version>
