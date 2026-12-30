@@ -5,6 +5,10 @@ import com.buschmais.jqassistant.core.report.api.model.Row;
 import com.buschmais.jqassistant.core.rule.api.model.Constraint;
 import com.buschmais.jqassistant.core.rule.api.model.RuleException;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
+import com.buschmais.jqassistant.plugin.java.test.set.scanner.technicaldebt.CustomTechnicalDebt;
+import com.buschmais.jqassistant.plugin.java.test.set.scanner.technicaldebt.MarkerTechnicalDebt;
+import com.buschmais.jqassistant.plugin.java.test.set.scanner.technicaldebt.MetaAnnotatedTechnicalDebtExample;
+import com.buschmais.jqassistant.plugin.java.test.set.scanner.technicaldebt.PartialTechnicalDebt;
 import com.buschmais.jqassistant.plugin.java.test.set.scanner.technicaldebt.TechnicalDebtExample;
 import com.buschmais.jqassistant.plugin.java.test.set.scanner.technicaldebt.WithoutTechnicalDebt;
 
@@ -36,6 +40,26 @@ class TechnicalDebtIT extends AbstractJavaPluginIT {
         verifyRow(constraintResult, 3, "2", "com.buschmais.jqassistant.plugin.java.test.set.scanner.technicaldebt.TechnicalDebtExample",
             "void doSomething()", "technicalDebt:Method with debts", "3");
 
+        store.commitTransaction();
+    }
+
+    @Test
+    void metaAnnotation() throws RuleException {
+        scanClasses(MetaAnnotatedTechnicalDebtExample.class, CustomTechnicalDebt.class, MarkerTechnicalDebt.class, PartialTechnicalDebt.class);
+
+        Result<Constraint> constraintResult = validateConstraint("java:TechnicalDebt");
+
+        assertThat(constraintResult.getStatus()).isEqualTo(FAILURE);
+        store.beginTransaction();
+        String type = MetaAnnotatedTechnicalDebtExample.class.getName();
+        // the annotation types themselves must not be reported
+        assertThat(constraintResult.getRows()).hasSize(6);
+        verifyRow(constraintResult, 0, "0", type, "java.lang.String partial", "partial description", "42");
+        verifyRow(constraintResult, 1, "0", type, "void doSomething()", "custom description", "45");
+        verifyRow(constraintResult, 2, "1", type, "", "marker description", "2");
+        verifyRow(constraintResult, 3, "2", type, "java.lang.String defaults", "default description", "1");
+        verifyRow(constraintResult, 4, "2", type, "java.lang.String repeated", "repeated description 1", "43");
+        verifyRow(constraintResult, 5, "2", type, "java.lang.String repeated", "repeated description 2", "44");
         store.commitTransaction();
     }
 

@@ -62,6 +62,7 @@ public interface BaseProfileDescriptor extends Descriptor {
      *
      * @return The sources.
      */
+    @Description("The source definitions of the build (POM model version 4.1.0), only available if scanned using Maven 4.")
     @Relation("HAS_SOURCE")
     List<MavenSourceDescriptor> getSources();
 }
