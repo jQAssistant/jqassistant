@@ -744,3 +744,35 @@ public class ClassWithTechnicalDebt {
 ----
 
 TIP: The `TechnicalDebt` annotation is repeatable.
+
+`TechnicalDebt` can also be used as meta annotation to define custom annotations for specific kinds of technical debt:
+
+[source,java]
+----
+@TechnicalDebt(value = "Legacy persistence must be migrated", priority = HIGH)
+@Retention(CLASS)
+public @interface LegacyPersistence {
+
+    String value() default "Uses the legacy persistence API";
+
+    String issue() default "";
+}
+
+@LegacyPersistence(value = "Uses the legacy OrderDao", issue = "123")
+public class OrderService {
+}
+----
+
+The constraint `java:TechnicalDebt` reports `OrderService` with the given description and issue and the priority `HIGH`.
+The annotation type `LegacyPersistence` itself is not reported.
+
+The custom annotation may declare the attributes `value`, `priority` and `issue`, all of them are optional.
+The constants of the type used for `priority` must be named `HIGH`, `MEDIUM` or `LOW`, e.g. by using `TechnicalDebt.Priority`.
+The reported values are determined for each attribute in the following order:
+
+. the value specified where the custom annotation is used
+. the default value declared by the custom annotation, empty strings are ignored
+. the value specified by the meta annotation `@TechnicalDebt`
+. the default value of `@TechnicalDebt`, e.g. `MEDIUM` for `priority`
+
+NOTE: The custom annotation must be annotated directly with `@TechnicalDebt` and its type must be scanned, otherwise its usages are not reported.

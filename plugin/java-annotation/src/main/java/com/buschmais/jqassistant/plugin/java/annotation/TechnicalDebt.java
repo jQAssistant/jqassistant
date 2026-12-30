@@ -9,6 +9,10 @@ import static java.lang.annotation.RetentionPolicy.CLASS;
 
 /**
  * Indicates technical debt related to the annotated element.
+ * <p>
+ * May be used as meta annotation, i.e. elements annotated by an annotation which is itself annotated by {@link TechnicalDebt} are reported as technical debt.
+ * That annotation may declare the attributes <code>value</code>, <code>priority</code> and <code>issue</code> to override the values specified by the meta
+ * annotation.
  */
 @Retention(CLASS)
 @Repeatable(TechnicalDebt.Repeatable.class)
