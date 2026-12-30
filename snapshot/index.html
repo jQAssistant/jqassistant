@@ -7033,6 +7033,62 @@ The <code>TechnicalDebt</code> annotation is repeatable.
 </tr>
 </table>
 </div>
+<div class="paragraph">
+<p><code>TechnicalDebt</code> can also be used as meta annotation to define custom annotations for specific kinds of technical debt:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><span class="annotation">@TechnicalDebt</span>(value = <span class="string"><span class="delimiter">&quot;</span><span class="content">Legacy persistence must be migrated</span><span class="delimiter">&quot;</span></span>, priority = HIGH)
+<span class="annotation">@Retention</span>(CLASS)
+<span class="directive">public</span> <span class="annotation">@interface</span> LegacyPersistence {
+
+    <span class="predefined-type">String</span> value() <span class="keyword">default</span> <span class="string"><span class="delimiter">&quot;</span><span class="content">Uses the legacy persistence API</span><span class="delimiter">&quot;</span></span>;
+
+    <span class="predefined-type">String</span> issue() <span class="keyword">default</span> <span class="string"><span class="delimiter">&quot;</span><span class="delimiter">&quot;</span></span>;
+}
+
+<span class="annotation">@LegacyPersistence</span>(value = <span class="string"><span class="delimiter">&quot;</span><span class="content">Uses the legacy OrderDao</span><span class="delimiter">&quot;</span></span>, issue = <span class="string"><span class="delimiter">&quot;</span><span class="content">123</span><span class="delimiter">&quot;</span></span>)
+<span class="directive">public</span> <span class="type">class</span> <span class="class">OrderService</span> {
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The constraint <code>java:TechnicalDebt</code> reports <code>OrderService</code> with the given description and issue and the priority <code>HIGH</code>.
+The annotation type <code>LegacyPersistence</code> itself is not reported.</p>
+</div>
+<div class="paragraph">
+<p>The custom annotation may declare the attributes <code>value</code>, <code>priority</code> and <code>issue</code>, all of them are optional.
+The constants of the type used for <code>priority</code> must be named <code>HIGH</code>, <code>MEDIUM</code> or <code>LOW</code>, e.g. by using <code>TechnicalDebt.Priority</code>.
+The reported values are determined for each attribute in the following order:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>the value specified where the custom annotation is used</p>
+</li>
+<li>
+<p>the default value declared by the custom annotation, empty strings are ignored</p>
+</li>
+<li>
+<p>the value specified by the meta annotation <code>@TechnicalDebt</code></p>
+</li>
+<li>
+<p>the default value of <code>@TechnicalDebt</code>, e.g. <code>MEDIUM</code> for <code>priority</code></p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The custom annotation must be annotated directly with <code>@TechnicalDebt</code> and its type must be scanned, otherwise its usages are not reported.
+</td>
+</tr>
+</table>
+</div>
 </div>
 </div>
 <div class="sect3">
@@ -8311,31 +8367,63 @@ ORDER BY
 <div class="sect4">
 <h5 id="java:TechnicalDebt"><a class="link" href="#java:TechnicalDebt">Constraint <code>java:TechnicalDebt</code></a></h5>
 <div class="paragraph">
-<p>Technical debt should be removed from code elements annotated by "@com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt".</p>
+<p>Technical debt should be removed from code elements annotated by "@com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt" or
+            by an annotation which is itself annotated by it (meta annotation).</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="cypher">MATCH
-  (type:Type)-[declares:DECLARES*0..]-&gt;(element),
-  (element)-[:ANNOTATED_BY]-&gt;()-[:HAS|CONTAINS*0..]-&gt;(technicalDebt)-[:OF_TYPE]-&gt;(:Type{fqn:&quot;com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt&quot;}),
-  (technicalDebt)-[:HAS]-&gt;(descriptionValue:Value{name: &quot;value&quot;})
-OPTIONAL MATCH
-  (technicalDebt)-[:HAS]-&gt;(:Value{name: &quot;priority&quot;})-[:IS]-&gt;(priorityField:Field)
-OPTIONAL MATCH
-  (technicalDebt)-[:HAS]-&gt;(issueValue:Value{name: &quot;issue&quot;})
+  (technicalDebt)-[:OF_TYPE]-&gt;(:Type{fqn:&quot;com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt&quot;})
+CALL {
+  // direct usage of @TechnicalDebt
+  WITH
+    technicalDebt
+  RETURN
+    technicalDebt as annotation, null as annotationType
+  UNION
+  // usage of an annotation having @TechnicalDebt as meta annotation
+  WITH
+    technicalDebt
+  MATCH
+    (annotationType:Type:Annotation)-[:ANNOTATED_BY]-&gt;()-[:HAS|CONTAINS*0..]-&gt;(technicalDebt),
+    (annotation)-[:OF_TYPE]-&gt;(annotationType)
+  RETURN
+    annotation, annotationType
+}
+MATCH
+  (type:Type)-[:DECLARES*0..]-&gt;(element),
+  (element)-[:ANNOTATED_BY]-&gt;()-[:HAS|CONTAINS*0..]-&gt;(annotation)
+WHERE
+  NOT (element:Annotation AND annotation = technicalDebt) // meta annotation, describes the usages of the annotated annotation
 WITH
   type,
   case
     when element:Member then element
   end as member,
-  descriptionValue.value as description,
-  case split(priorityField.signature, &quot; &quot;)[1]
+  // order of precedence: annotation value, non-empty default value of the annotation, value of the meta annotation
+  coalesce(
+    head([(annotation)-[:HAS]-&gt;(v:Value{name: &quot;value&quot;}) | v.value]),
+    head([(annotationType)-[:DECLARES]-&gt;(:Method{name: &quot;value&quot;})-[:HAS_DEFAULT]-&gt;(v:Value) WHERE v.value &lt;&gt; &quot;&quot; | v.value]),
+    head([(technicalDebt)-[:HAS]-&gt;(v:Value{name: &quot;value&quot;}) | v.value])
+  ) as description,
+  coalesce(
+    head([(annotation)-[:HAS]-&gt;(v:Value{name: &quot;issue&quot;}) | v.value]),
+    head([(annotationType)-[:DECLARES]-&gt;(:Method{name: &quot;issue&quot;})-[:HAS_DEFAULT]-&gt;(v:Value) WHERE v.value &lt;&gt; &quot;&quot; | v.value]),
+    head([(technicalDebt)-[:HAS]-&gt;(v:Value{name: &quot;issue&quot;}) | v.value])
+  ) as issue,
+  [
+    head([(annotation)-[:HAS]-&gt;(:Value{name: &quot;priority&quot;})-[:IS]-&gt;(f:Field) | split(f.signature, &quot; &quot;)[1]]),
+    head([(annotationType)-[:DECLARES]-&gt;(:Method{name: &quot;priority&quot;})-[:HAS_DEFAULT]-&gt;(:Value)-[:IS]-&gt;(f:Field) | split(f.signature, &quot; &quot;)[1]]),
+    head([(technicalDebt)-[:HAS]-&gt;(:Value{name: &quot;priority&quot;})-[:IS]-&gt;(f:Field) | split(f.signature, &quot; &quot;)[1]])
+  ] as priorities
+WITH
+  type, member, description, issue,
+  case head([p in priorities WHERE p in [&quot;HIGH&quot;, &quot;MEDIUM&quot;, &quot;LOW&quot;]])
     when &quot;HIGH&quot; then 0
     when &quot;MEDIUM&quot; then 1
     when &quot;LOW&quot; then 2
     else 1 // default priority is MEDIUM
-  end as priority,
-  issueValue.value as issue
+  end as priority
 RETURN DISTINCT
   priority as Priority, type.fqn as Type, member as Member, description as Description, issue as Issue
 ORDER BY
@@ -13394,7 +13482,7 @@ jqassistant.sh scan analyze</code></pre>
 <div id="footer">
 <div id="footer-text">
 Version 2.10.0-SNAPSHOT<br/>
-Last updated 2026-12-30 09:32:52 UTC
+Last updated 2026-12-30 21:02:16 UTC
 </div>
 </div>
 </body>
