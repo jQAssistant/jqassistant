@@ -70,6 +70,16 @@ These engines may not keep up with new JDK versions.
 |Medium
 |Medium
 |Integration tests for single and multi-module builds (Maven Invoker); test against Maven 4 release candidates.
+
+|TR-10
+|*Unrestricted Cypher access for AI assistants:* the MCP tool `execute-cypher` accepts writing statements.
+An assistant may modify or delete data by mistake or because it is misled by content of the scanned artifacts (prompt injection), which leads to wrong analysis results.
+For a remote store all of its users are affected.
+|Medium
+|Medium
+|The tool is marked as destructive and its description recommends read-only statements, so that clients can ask for approval; the user manual contains a warning.
+The server opens no network port. The store can be recreated by a reset followed by scan and analysis.
+Possible further measure: restrict the tool to read-only statements by default (ADR 9.10.1).
 |===
 
 === 11.2. Technical Debts

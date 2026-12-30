@@ -1,0 +1,11 @@
+ifndef::imagesdir[:imagesdir: ../images]
+
+== 9.10. AI Integration
+
+ifndef::confluence[]
+:leveloffset: +1
+
+include::09_10_ai_integration/09_10_mcp_server_based_on_mcp_java_sdk.adoc[]
+
+:leveloffset: -1
+endif::confluence[]
