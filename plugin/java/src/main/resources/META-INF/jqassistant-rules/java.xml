@@ -817,29 +817,61 @@
     </constraint>
 
     <constraint id="java:TechnicalDebt">
-        <description>Technical debt should be removed from code elements annotated by "@com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt".</description>
+        <description>Technical debt should be removed from code elements annotated by "@com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt" or
+            by an annotation which is itself annotated by it (meta annotation).</description>
         <cypher><![CDATA[
             MATCH
-              (type:Type)-[declares:DECLARES*0..]->(element),
-              (element)-[:ANNOTATED_BY]->()-[:HAS|CONTAINS*0..]->(technicalDebt)-[:OF_TYPE]->(:Type{fqn:"com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt"}),
-              (technicalDebt)-[:HAS]->(descriptionValue:Value{name: "value"})
-            OPTIONAL MATCH
-              (technicalDebt)-[:HAS]->(:Value{name: "priority"})-[:IS]->(priorityField:Field)
-            OPTIONAL MATCH
-              (technicalDebt)-[:HAS]->(issueValue:Value{name: "issue"})
+              (technicalDebt)-[:OF_TYPE]->(:Type{fqn:"com.buschmais.jqassistant.plugin.java.annotation.TechnicalDebt"})
+            CALL {
+              // direct usage of @TechnicalDebt
+              WITH
+                technicalDebt
+              RETURN
+                technicalDebt as annotation, null as annotationType
+              UNION
+              // usage of an annotation having @TechnicalDebt as meta annotation
+              WITH
+                technicalDebt
+              MATCH
+                (annotationType:Type:Annotation)-[:ANNOTATED_BY]->()-[:HAS|CONTAINS*0..]->(technicalDebt),
+                (annotation)-[:OF_TYPE]->(annotationType)
+              RETURN
+                annotation, annotationType
+            }
+            MATCH
+              (type:Type)-[:DECLARES*0..]->(element),
+              (element)-[:ANNOTATED_BY]->()-[:HAS|CONTAINS*0..]->(annotation)
+            WHERE
+              NOT (element:Annotation AND annotation = technicalDebt) // meta annotation, describes the usages of the annotated annotation
             WITH
               type,
               case
                 when element:Member then element
               end as member,
-              descriptionValue.value as description,
-              case split(priorityField.signature, " ")[1]
+              // order of precedence: annotation value, non-empty default value of the annotation, value of the meta annotation
+              coalesce(
+                head([(annotation)-[:HAS]->(v:Value{name: "value"}) | v.value]),
+                head([(annotationType)-[:DECLARES]->(:Method{name: "value"})-[:HAS_DEFAULT]->(v:Value) WHERE v.value <> "" | v.value]),
+                head([(technicalDebt)-[:HAS]->(v:Value{name: "value"}) | v.value])
+              ) as description,
+              coalesce(
+                head([(annotation)-[:HAS]->(v:Value{name: "issue"}) | v.value]),
+                head([(annotationType)-[:DECLARES]->(:Method{name: "issue"})-[:HAS_DEFAULT]->(v:Value) WHERE v.value <> "" | v.value]),
+                head([(technicalDebt)-[:HAS]->(v:Value{name: "issue"}) | v.value])
+              ) as issue,
+              [
+                head([(annotation)-[:HAS]->(:Value{name: "priority"})-[:IS]->(f:Field) | split(f.signature, " ")[1]]),
+                head([(annotationType)-[:DECLARES]->(:Method{name: "priority"})-[:HAS_DEFAULT]->(:Value)-[:IS]->(f:Field) | split(f.signature, " ")[1]]),
+                head([(technicalDebt)-[:HAS]->(:Value{name: "priority"})-[:IS]->(f:Field) | split(f.signature, " ")[1]])
+              ] as priorities
+            WITH
+              type, member, description, issue,
+              case head([p in priorities WHERE p in ["HIGH", "MEDIUM", "LOW"]])
                 when "HIGH" then 0
                 when "MEDIUM" then 1
                 when "LOW" then 2
                 else 1 // default priority is MEDIUM
-              end as priority,
-              issueValue.value as issue
+              end as priority
             RETURN DISTINCT
               priority as Priority, type.fqn as Type, member as Member, description as Description, issue as Issue
             ORDER BY
