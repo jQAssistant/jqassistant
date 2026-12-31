@@ -76,7 +76,7 @@ These engines may not keep up with new JDK versions.
 If writing is enabled (`jqassistant.mcp.read-only=false`) then data may be modified or deleted by mistake or because the assistant is misled by content of the scanned artifacts (prompt injection), which leads to wrong analysis results.
 For a remote store all of its users are affected.
 In read-only mode files and URLs can still be read (`LOAD CSV`) and procedures of Neo4j plugins may have side effects.
-|Medium
+|Low
 |Medium
 |Read-only mode by default: writing statements are rejected (embedded store) and transactions are always rolled back.
 If writing is enabled then the tool is marked as destructive, so that clients can ask for approval; the user manual contains a warning.
