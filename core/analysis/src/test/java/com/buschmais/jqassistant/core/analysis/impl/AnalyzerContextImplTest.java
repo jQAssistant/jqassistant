@@ -232,6 +232,33 @@ class AnalyzerContextImplTest {
     }
 
     @Test
+    void suppressedRowMustNotBeAddedToBaseline() {
+        SuppressDescriptor suppressedValue = createSuppressedValue(empty(), of(VALID_DATE), of(REASON), CONSTRAINT_ID);
+
+        Row row = analyzerContext.toRow(getConstraint(), Map.of(PRIMARY_COLUMN, analyzerContext.toColumn(suppressedValue)), of(PRIMARY_COLUMN), FAILURE);
+
+        assertThat(row.isHidden()).isTrue();
+        // BaselineManager#isExisting adds rows to the baseline
+        verify(baselineManager, never()).isExisting(any(), any(), any());
+    }
+
+    @Test
+    void rowWithExpiredSuppressionMustBeEvaluatedAgainstBaseline() {
+        SuppressDescriptor suppressedValue = createSuppressedValue(empty(), of(INVALID_DATE), empty(), CONSTRAINT_ID);
+        Constraint constraint = getConstraint();
+        Map<String, Column<?>> columns = Map.of(PRIMARY_COLUMN, analyzerContext.toColumn(suppressedValue));
+        doReturn(true).when(baselineManager)
+            .isExisting(constraint, ReportHelper.getRowKey(constraint, columns), columns);
+
+        Row row = analyzerContext.toRow(constraint, columns, of(PRIMARY_COLUMN), FAILURE);
+
+        assertThat(row.getHidden()).hasValueSatisfying(hidden -> {
+            assertThat(hidden.getSuppressions()).isEmpty();
+            assertThat(hidden.getBaseline()).isPresent();
+        });
+    }
+
+    @Test
     void getStatus() {
         assertThat(analyzerContext.getStatus(VerificationResult.builder()
             .success(true)
