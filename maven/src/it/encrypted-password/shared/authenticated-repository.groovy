@@ -42,17 +42,23 @@ files.putAll(files.collectEntries { path, content ->
 def authorization = 'Basic ' + "${username}:${password}".getBytes('UTF-8').encodeBase64()
 def downloads = Collections.synchronizedSet(new TreeSet<String>())
 
+// The HTTP server of Java 11 closes the connection after responses without a body but does not announce it, clients re-using the connection would fail
+def sendEmptyResponse = { exchange, status ->
+    exchange.responseHeaders.add('Connection', 'close')
+    exchange.sendResponseHeaders(status, -1)
+}
+
 def server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0)
 server.createContext('/') { exchange ->
     def path = exchange.requestURI.path
     def content = files[path]
     if (exchange.requestHeaders.getFirst('Authorization') != authorization) {
         exchange.responseHeaders.add('WWW-Authenticate', 'Basic realm="jQAssistant IT"')
-        exchange.sendResponseHeaders(401, -1)
+        sendEmptyResponse(exchange, 401)
     } else if (content == null) {
-        exchange.sendResponseHeaders(404, -1)
+        sendEmptyResponse(exchange, 404)
     } else if (exchange.requestMethod == 'HEAD') {
-        exchange.sendResponseHeaders(200, -1)
+        sendEmptyResponse(exchange, 200)
     } else {
         exchange.sendResponseHeaders(200, content.length)
         exchange.responseBody.write(content)
