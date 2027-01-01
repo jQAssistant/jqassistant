@@ -35,7 +35,7 @@ mvn verify -pl plugin/java -am
 # Run a single integration test in a module
 mvn verify -PIT -pl plugin/java -Dit.test=LambdaMethodIT -Dtest=NoSuchTest -Dsurefire.failIfNoSpecifiedTests=false
 
-# Run the Maven Invoker tests for Maven 4 (4.1.0 POMs, encrypted passwords; excluded from -PIT, requires a Maven 4 installation)
+# Run the Maven Invoker tests for Maven 4 (4.1.0 POMs, encrypted passwords, goal "mcp"; partly excluded from -PIT, requires a Maven 4 installation)
 mvn verify -Pmaven4-IT -Dmaven4.home=/path/to/maven4 -pl maven
 ```
 

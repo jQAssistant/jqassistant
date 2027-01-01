@@ -16,15 +16,22 @@ import com.buschmais.jqassistant.core.store.api.Store;
 import com.buschmais.xo.api.CompositeObject;
 import com.buschmais.xo.api.Query;
 import com.buschmais.xo.api.XOManager;
+import com.buschmais.xo.api.XOTransaction;
 import com.buschmais.xo.neo4j.api.model.Neo4jLabel;
 import com.buschmais.xo.neo4j.api.model.Neo4jNode;
 import com.buschmais.xo.neo4j.api.model.Neo4jRelationship;
 import com.buschmais.xo.neo4j.api.model.Neo4jRelationshipType;
+import com.buschmais.xo.neo4j.embedded.api.EmbeddedNeo4jDatastoreSession;
+import com.buschmais.xo.spi.datastore.DatastoreSession;
 
 import io.modelcontextprotocol.json.jackson3.JacksonMcpJsonMapper;
 import io.modelcontextprotocol.spec.McpSchema;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.neo4j.graphdb.GraphDatabaseService;
+import org.neo4j.graphdb.QueryExecutionType;
+import org.neo4j.graphdb.Result;
+import org.neo4j.graphdb.Transaction;
 
 import static com.buschmais.jqassistant.core.mcp.impl.tool.store.output.ExecuteCypherResult.Status.ERROR;
 import static com.buschmais.jqassistant.core.mcp.impl.tool.store.output.ExecuteCypherResult.Status.SUCCESS;
@@ -39,9 +46,18 @@ public class ExecuteCypherTool implements Tool {
 
     static final int DEFAULT_MAX_ROWS = 1000;
 
+    private static final String READ_ONLY_DESCRIPTION = "Only read-only statements are allowed: writing clauses (e.g. CREATE, MERGE, SET, DELETE) are rejected or their changes are discarded.";
+
+    private static final String READ_WRITE_DESCRIPTION = "WARNING: Statements are not restricted to read-only access, i.e. writing clauses (e.g. CREATE, MERGE, SET, DELETE) modify the graph. Prefer read-only statements unless a modification is explicitly requested.";
+
     private final Store store;
 
     private final JacksonMcpJsonMapper mcpJsonMapper;
+
+    /**
+     * If <code>true</code> then modifications of the store are rejected or discarded.
+     */
+    private final boolean readOnly;
 
     @Override
     public String getInputSchema() {
@@ -194,9 +210,9 @@ public class ExecuteCypherTool implements Tool {
     @Override
     public McpSchema.ToolAnnotations getAnnotations() {
         return McpSchema.ToolAnnotations.builder()
-            .readOnlyHint(false)
-            .destructiveHint(true)
-            .idempotentHint(false)
+            .readOnlyHint(readOnly)
+            .destructiveHint(!readOnly)
+            .idempotentHint(readOnly)
             .openWorldHint(false)
             .build();
     }
@@ -212,7 +228,7 @@ public class ExecuteCypherTool implements Tool {
             Executes a Cypher statement with optional parameters (referenced as $name) against the jQAssistant Neo4j database.
             Returns the result rows enriched with source locations for nodes and relationships if available. The number of returned rows is limited by 'maxRows' (default: %d), use LIMIT within the query to restrict large results.
             Use the tools get-schema and get-concepts to discover the available labels, properties and relationships.
-            WARNING: Statements are not restricted to read-only access, i.e. writing clauses (e.g. CREATE, MERGE, SET, DELETE) modify the graph. Prefer read-only statements unless a modification is explicitly requested.""".formatted(DEFAULT_MAX_ROWS);
+            %s""".formatted(DEFAULT_MAX_ROWS, readOnly ? READ_ONLY_DESCRIPTION : READ_WRITE_DESCRIPTION);
     }
 
     @Override
@@ -223,39 +239,80 @@ public class ExecuteCypherTool implements Tool {
         int maxRows = executeCypherArguments.getMaxRows() != null ? executeCypherArguments.getMaxRows() : DEFAULT_MAX_ROWS;
         try (XOManager xoManager = store.getXOManagerFactory()
             .createXOManager()) {
-            try (Query.Result<Query.Result.CompositeRowObject> result = xoManager.createQuery(query)
-                .withParameters(parameters != null ? parameters : emptyMap())
-                .execute()) {
-                // fetch one additional row to detect if the result exceeds the limit
-                List<Map<String, Object>> rows = result.asStream()
-                    .limit(maxRows + 1L)
-                    .map(row -> {
-                        Map<String, Object> mappedRow = new LinkedHashMap<>();
-                        row.getColumns()
-                            .forEach(column -> mappedRow.put(column, map(row.get(column, Object.class))));
-                        return mappedRow;
-                    })
-                    .collect(toList());
-                boolean truncated = rows.size() > maxRows;
-                if (truncated) {
-                    rows = rows.subList(0, maxRows);
-                }
-                return ExecuteCypherResult.builder()
-                    .status(SUCCESS)
-                    .rowCount(rows.size())
-                    .truncated(truncated)
-                    .rows(rows)
-                    .build();
+            try {
+                return readOnly ? executeReadOnly(xoManager, query, parameters, maxRows) : executeQuery(xoManager, query, parameters, maxRows);
             } catch (RuntimeException e) {
                 // exceptions of the embedded database or the driver (e.g. for syntax errors) are not wrapped by XO and have no other common super type
                 log.debug("Cannot execute Cypher query '{}'.", query, e);
-                return ExecuteCypherResult.builder()
-                    .status(ERROR)
-                    .errorMessage(e.getMessage() != null ? e.getMessage() : e.getClass()
-                        .getName())
-                    .build();
+                return error(e.getMessage() != null ? e.getMessage() : e.getClass()
+                    .getName());
             }
         }
+    }
+
+    /**
+     * Executes a query without modifying the store.
+     * <p>
+     * The type of the query can only be verified for the embedded store. Independently of this check the transaction is always rolled back.
+     */
+    private static ExecuteCypherResult executeReadOnly(XOManager xoManager, String query, Map<String, Object> parameters, int maxRows) {
+        if (xoManager.getDatastoreSession(DatastoreSession.class) instanceof EmbeddedNeo4jDatastoreSession embeddedSession) {
+            QueryExecutionType.QueryType queryType = getQueryType(embeddedSession.getGraphDatabaseService(), query);
+            if (queryType != QueryExecutionType.QueryType.READ_ONLY) {
+                return error("The MCP server is running in read-only mode, statements of type " + queryType + " are not allowed.");
+            }
+        }
+        XOTransaction transaction = xoManager.currentTransaction();
+        transaction.begin();
+        try {
+            return executeQuery(xoManager, query, parameters, maxRows);
+        } finally {
+            transaction.rollback();
+        }
+    }
+
+    /**
+     * Determines the type of a query without executing it.
+     */
+    private static QueryExecutionType.QueryType getQueryType(GraphDatabaseService graphDatabaseService, String query) {
+        try (Transaction transaction = graphDatabaseService.beginTx(); Result result = transaction.execute("EXPLAIN " + query)) {
+            return result.getQueryExecutionType()
+                .queryType();
+        }
+    }
+
+    private static ExecuteCypherResult executeQuery(XOManager xoManager, String query, Map<String, Object> parameters, int maxRows) {
+        try (Query.Result<Query.Result.CompositeRowObject> result = xoManager.createQuery(query)
+            .withParameters(parameters != null ? parameters : emptyMap())
+            .execute()) {
+            // fetch one additional row to detect if the result exceeds the limit
+            List<Map<String, Object>> rows = result.asStream()
+                .limit(maxRows + 1L)
+                .map(row -> {
+                    Map<String, Object> mappedRow = new LinkedHashMap<>();
+                    row.getColumns()
+                        .forEach(column -> mappedRow.put(column, map(row.get(column, Object.class))));
+                    return mappedRow;
+                })
+                .collect(toList());
+            boolean truncated = rows.size() > maxRows;
+            if (truncated) {
+                rows = rows.subList(0, maxRows);
+            }
+            return ExecuteCypherResult.builder()
+                .status(SUCCESS)
+                .rowCount(rows.size())
+                .truncated(truncated)
+                .rows(rows)
+                .build();
+        }
+    }
+
+    private static ExecuteCypherResult error(String message) {
+        return ExecuteCypherResult.builder()
+            .status(ERROR)
+            .errorMessage(message)
+            .build();
     }
 
     /**

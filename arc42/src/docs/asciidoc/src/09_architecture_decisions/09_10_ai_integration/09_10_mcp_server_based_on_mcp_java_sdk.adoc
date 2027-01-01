@@ -19,7 +19,7 @@ jQAssistant provides its own MCP server in the module `core/mcp`, which is start
 
 * The protocol is implemented by the MCP Java SDK (`io.modelcontextprotocol.sdk`, MIT license).
 * The only supported transport is `stdio`, i.e. the server is started and stopped by the MCP client.
-* The tools `get-schema`, `get-concepts` and `execute-cypher` are provided. Cypher statements are not restricted to read-only access (TR-10).
+* The tools `get-schema`, `get-concepts` and `execute-cypher` are provided. By default, Cypher statements cannot modify the store, writing must be enabled explicitly (`jqassistant.mcp.read-only`, TR-10).
 
 === Consequences
 * *Positive:* no additional infrastructure, network port or authentication is required.

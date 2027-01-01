@@ -90,6 +90,7 @@ The `mcp` task provides access to the graph for AI assistants:
 While the server is running `System.out` is redirected to `System.err`, as stdout is reserved for the protocol.
 * The client discovers the tools and calls them:
 `get-schema` and `get-concepts` evaluate the metadata of the graph model and the rule set without executing queries, `execute-cypher` executes a statement and returns a limited number of rows, enriched by source locations.
+By default (`jqassistant.mcp.read-only`), `execute-cypher` rejects writing statements for the embedded store based on the query type determined by `EXPLAIN`, and always rolls back the transaction.
 Statements are not restricted to read-only access.
 * The server stops when the client closes the connection (i.e. end of input), afterwards the store is closed.
 
