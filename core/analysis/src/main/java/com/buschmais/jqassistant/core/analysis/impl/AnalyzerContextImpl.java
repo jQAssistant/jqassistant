@@ -90,17 +90,18 @@ class AnalyzerContextImpl implements AnalyzerContext {
     public Row toRow(ExecutableRule<?> rule, Map<String, Column<?>> columns, Optional<String> primaryColumn, Result.Status status) {
         if (rule.getReport() != null) {
             Hidden.HiddenBuilder hiddenBuilder = Hidden.builder();
+            evaluateSuppressions(rule, columns, primaryColumn, hiddenBuilder);
+            Hidden hidden = hiddenBuilder.build();
+            if (!hidden.getSuppressions()
+                .isEmpty()) {
+                // suppressed rows must not be passed to the baseline manager as they would be added to the baseline
+                return ReportHelper.toRow(rule, columns, status, Optional.of(hidden));
+            }
             String rowKey = ReportHelper.getRowKey(rule, columns);
             if (baselineManager.isExisting(rule, rowKey, columns)) {
                 hiddenBuilder.baseline(Optional.of(Hidden.Baseline.builder()
                     .build()));
-            }
-            evaluateSuppressions(rule, columns, primaryColumn, hiddenBuilder);
-            Hidden hidden = hiddenBuilder.build();
-            if (!hidden.getSuppressions()
-                .isEmpty() || hidden.getBaseline()
-                .isPresent()) {
-                return ReportHelper.toRow(rule, columns, status, Optional.of(hidden));
+                return ReportHelper.toRow(rule, columns, status, Optional.of(hiddenBuilder.build()));
             }
         }
         return ReportHelper.toRow(rule, columns, status, empty());

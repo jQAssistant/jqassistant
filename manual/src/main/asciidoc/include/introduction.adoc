@@ -586,6 +586,8 @@ At the same time a file `jqassistant-baseline.xml` will be created in the rule d
 The file `jqassistant-baseline.xml` is supposed to be checked in into the VCS.
 If an entry contained in the baseline file is no longer detected during an analysis, then the according entry will be removed from the file which can be updated in the VCS again.
 
+NOTE: Rows which are hidden by an active suppression (e.g. using the annotation `@jQASuppress`) are not included in the baseline. Existing entries for such rows will be removed from the file. If a suppression expires or is removed, then the violation will be reported again.
+
 TIP: Entries in the baseline can be removed manually if these entries no longer shall be suppressed during analysis. To achieve this the according `<row> ... </row>` must be deleted and the baseline file updated in the VCS.
 
 If baseline management is enabled then by default all constraint violations will be included.
