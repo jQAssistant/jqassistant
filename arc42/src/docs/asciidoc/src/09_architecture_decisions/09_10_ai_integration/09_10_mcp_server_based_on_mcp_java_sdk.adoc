@@ -1,7 +1,7 @@
 == 9.10.1. MCP Server Based on the MCP Java SDK Using stdio
 
 === Status
-Proposed (3.0)
+Accepted (since 3.0)
 
 === Context
 AI assistants and coding agents shall be able to explore the graph of a software system (R-15).

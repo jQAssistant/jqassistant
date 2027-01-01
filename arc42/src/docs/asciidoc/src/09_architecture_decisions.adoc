@@ -53,7 +53,7 @@ The fundamental decisions are summarized in <<section-solution-strategy>>.
 
 |9.10.1
 |MCP Server Based on the MCP Java SDK Using stdio
-|Proposed (3.0)
+|Accepted (since 3.0)
 |===
 
 ifndef::confluence[]
