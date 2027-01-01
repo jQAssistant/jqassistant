@@ -60,7 +60,7 @@ Columns of a result have defined roles:
 Rows of a result may be _hidden_, i.e. not considered for the status:
 
 * *Suppression:* elements in the analyzed code can be annotated with `@jQASuppress` (provided by `java-annotation`) to suppress specific rules; the rule `java-suppress:SuppressElementMustProvideAReason` enforces a reason.
-* *Baseline:* existing violations are recorded in `jqassistant-baseline.xml` (part of the rule directory, version controlled). Rows contained in the baseline are hidden, entries for rows which no longer occur are removed automatically. This allows introducing rules into existing code bases without failing builds (R-9).
+* *Baseline:* existing violations are recorded in `jqassistant-baseline.xml` (part of the rule directory, version controlled). Rows contained in the baseline are hidden, entries for rows which no longer occur are removed automatically. Rows hidden by an active suppression are not part of the baseline. This allows introducing rules into existing code bases without failing builds (R-9).
 
 === 8.5. Configuration
 
