@@ -3279,6 +3279,18 @@ At the same time a file <code>jqassistant-baseline.xml</code> will be created in
 <p>The file <code>jqassistant-baseline.xml</code> is supposed to be checked in into the VCS.
 If an entry contained in the baseline file is no longer detected during an analysis, then the according entry will be removed from the file which can be updated in the VCS again.</p>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Rows which are hidden by an active suppression (e.g. using the annotation <code>@jQASuppress</code>) are not included in the baseline. Existing entries for such rows will be removed from the file. If a suppression expires or is removed, then the violation will be reported again.
+</td>
+</tr>
+</table>
+</div>
 <div class="admonitionblock tip">
 <table>
 <tr>
@@ -13482,7 +13494,7 @@ jqassistant.sh scan analyze</code></pre>
 <div id="footer">
 <div id="footer-text">
 Version 2.10.0-SNAPSHOT<br/>
-Last updated 2027-01-01 02:24:33 UTC
+Last updated 2027-01-01 22:44:01 UTC
 </div>
 </div>
 </body>
