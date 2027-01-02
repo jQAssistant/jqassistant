@@ -1,7 +1,7 @@
 == 9.8.2. Java 17 and Neo4j v5 as Baseline
 
 === Status
-Proposed (3.0), supersedes 9.8.1
+Accepted (since 3.0), supersedes 9.8.1
 
 === Context
 ADR 9.8.1 introduced two distribution variants to support users on Java 11 (Neo4j v4) as well as users on Java 17 or later (Neo4j v5).

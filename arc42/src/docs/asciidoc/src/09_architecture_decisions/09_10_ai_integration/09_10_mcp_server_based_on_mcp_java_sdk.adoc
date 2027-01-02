@@ -1,7 +1,7 @@
 == 9.10.1. MCP Server Based on the MCP Java SDK Using stdio
 
 === Status
-Proposed (3.0)
+Accepted (since 3.0)
 
 === Context
 AI assistants and coding agents shall be able to explore the graph of a software system (R-15).
@@ -10,9 +10,9 @@ The integration must work with the CLI and the Maven plugin (R-12), must not req
 
 The following alternatives have been considered:
 
-* *Existing MCP servers for Neo4j:* they require a running Neo4j server and do not know the graph model, its descriptions or the concepts of jQAssistant.
+* *Existing MCP servers for Neo4j:* they do not know the descriptions of the graph model or the concepts of jQAssistant, and require a Neo4j server to be started separately (e.g. using the task `server`).
 * *Own implementation of the protocol:* avoids dependencies, but changes of the protocol have to be followed by the project.
-* *HTTP transport:* allows several clients to use one server, but requires a network port, authentication and a separately managed process.
+* *HTTP transport:* allows several clients to use one server, but requires a network port, protection against unauthorized access and a separately managed process.
 
 === Decision
 jQAssistant provides its own MCP server in the module `core/mcp`, which is started by the CLI task and the Maven goal `mcp`:
