@@ -5,6 +5,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 import java.time.ZonedDateTime;
 import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -315,7 +316,8 @@ public abstract class AbstractCLIIT {
         private ConsoleReader(InputStream stream, PrintStream printStream) {
             this.stream = stream;
             this.printStream = printStream;
-            this.output = new ArrayList<>();
+            // the output may be read while the process is still running
+            this.output = new CopyOnWriteArrayList<>();
         }
 
         @Override
