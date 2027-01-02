@@ -35,7 +35,7 @@ Further plugins are maintained in separate repositories (https://github.com/jqas
 
 |Maven Plugin
 |`maven/`
-|Integrates jQAssistant into Maven builds by providing goals (Mojos) like `scan`, `analyze` or `server`.
+|Integrates jQAssistant into Maven builds by providing goals (Mojos) like `scan`, `analyze`, `server` or `mcp`.
 
 |Command Line Utility
 |`cli/`
@@ -84,7 +84,7 @@ Interface(s)::
 APIs used by the integrations (e.g. `PluginRepository`, `Store`, `Scanner`, `Analyzer`) and SPIs implemented by plugins (see above).
 
 Fulfilled Requirements::
-R-1 - R-14 (infrastructure)
+R-1 - R-15 (infrastructure)
 
 ==== Core Plugins
 
@@ -92,7 +92,7 @@ Purpose/Responsibility::
 Support for basic technologies which are required by most users and by other plugins (e.g. file system scanning used by all file-based scanners).
 
 Interface(s)::
-Plugin descriptors, graph model (descriptors), rules (e.g. `java:*`, `maven3:*`), scanner scopes (e.g. `java:classpath`, `maven:repository`).
+Plugin descriptors, graph model (descriptors), rules (e.g. `java:*`, `maven:*`), scanner scopes (e.g. `java:classpath`, `maven:repository`).
 
 Fulfilled Requirements::
 R-1, R-5, R-10
@@ -103,10 +103,10 @@ Purpose/Responsibility::
 Execution of jQAssistant within Maven builds, including support for multi-module (reactor) projects, e.g. sharing a store between the modules of a reactor.
 
 Interface(s)::
-Maven goals `scan`, `analyze`, `report`, `reset`, `server`, `available-rules`, `available-scopes`, `effective-rules`, `effective-configuration`, `export-rules`.
+Maven goals `scan`, `analyze`, `report`, `reset`, `server`, `available-rules`, `available-scopes`, `effective-rules`, `effective-configuration`, `export-rules`, `mcp`.
 
 Fulfilled Requirements::
-R-12
+R-12, R-15
 
 ==== Command Line Utility
 
@@ -114,10 +114,10 @@ Purpose/Responsibility::
 Execution of jQAssistant outside of build tools, e.g. on CI servers, for non-Maven projects or for exploring existing artifacts.
 
 Interface(s)::
-Shell scripts (`bin/jqassistant`) with tasks `scan`, `analyze`, `report`, `reset`, `server`, `available-rules`, `available-scopes`, `effective-rules`, `effective-configuration` and the process exit code.
+Shell scripts (`bin/jqassistant`) with tasks `scan`, `analyze`, `report`, `reset`, `server`, `available-rules`, `available-scopes`, `effective-rules`, `effective-configuration`, `mcp` and the process exit code.
 
 Fulfilled Requirements::
-R-12
+R-12, R-15
 
 === 5.2. Level 2
 
@@ -137,6 +137,10 @@ The dependencies shown are the Maven dependencies between the modules.
 |`runtime`
 |Bootstrap of jQAssistant: reads plugin descriptors, resolves configured plugins and creates the plugin repositories (scanner, rule, store and analyzer plugins) using a `PluginClassLoader`.
 Contains the top-level `Configuration` interface.
+
+|`mcp`
+|MCP server (`MCPServer`) based on the MCP Java SDK, used by the Maven plugin and the command line utility.
+Provides the tools `get-schema` (graph model based on the XO metadata and `@Description` annotations of the descriptors), `get-concepts` (available concepts of the rule set) and `execute-cypher`.
 
 |`scanner`
 |`Scanner` implementation executing the scanner pipeline: selects the scanner plugins which accept an item (type, path and scope), calls them recursively and manages the `ScannerContext`.
@@ -158,7 +162,7 @@ Defines `ScannerPlugin` and `Scope`.
 |Management of the embedded Neo4j instance including the HTTP and Bolt connectors used by the `server` task.
 
 |`artifact-resolver`
-|Resolution of plugins and their dependencies from Maven repositories using Maven Resolver.
+|Resolution of plugins and their dependencies from Maven repositories using Maven Resolver (2.x).
 
 |`schemata`
 |XML and JSON schemas for plugin descriptors, rules, reports and baseline files.
@@ -203,7 +207,7 @@ include::../plantuml/05_plugins.puml[]
 |Model and rules for JUnit tests (e.g. test classes, test methods and assertions); scanner for JUnit XML test reports.
 
 |`maven`
-|Scanner and model for Maven projects, POMs, repositories and artifacts.
+|Scanner and model for Maven projects, POMs (including Maven 4.1.0 POMs), repositories and artifacts.
 |===
 
 ==== White Box Command Line Utility
@@ -215,8 +219,8 @@ include::../plantuml/05_plugins.puml[]
 |`application`
 |Command line parsing, configuration and the implementations of the tasks (`ScanTask`, `AnalyzeTask`, `ServerTask`, ...).
 
-|`neo4jv4`, `neo4jv5`
-|Distribution variants bundling Neo4j v4.x (JDK 11) or Neo4j v5.x (JDK 17 or later), see TC-2.
+|`neo4jv5`
+|Distribution bundling Neo4j v5.x (JDK 17 or later), see TC-2.
 
 |`assembly`
 |Packaging of the distribution archives (`*-distribution.zip`) including shell scripts.

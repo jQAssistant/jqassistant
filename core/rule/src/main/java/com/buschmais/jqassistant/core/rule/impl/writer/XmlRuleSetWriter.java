@@ -3,9 +3,6 @@ package com.buschmais.jqassistant.core.rule.impl.writer;
 import java.io.Writer;
 import java.util.*;
 
-import javax.xml.bind.JAXBContext;
-import javax.xml.bind.JAXBException;
-import javax.xml.bind.Marshaller;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
@@ -18,6 +15,9 @@ import com.buschmais.jqassistant.core.rule.api.writer.RuleSetWriter;
 import com.buschmais.jqassistant.core.rule.impl.reader.CDataXMLStreamWriter;
 
 import com.sun.xml.txw2.output.IndentingXMLStreamWriter;
+import jakarta.xml.bind.JAXBContext;
+import jakarta.xml.bind.JAXBException;
+import jakarta.xml.bind.Marshaller;
 import org.jqassistant.schema.rule.v2.*;
 
 import static java.util.Collections.emptySet;

@@ -38,7 +38,11 @@ public class CommunityEmbeddedNeo4jServerFactory implements EmbeddedNeo4jServerF
             .property(GraphDatabaseSettings.log_queries, GraphDatabaseSettings.LogQueryLevel.OFF)
             .property(GraphDatabaseInternalSettings.dump_diagnostics, false)
             // don't wait on server shutdown
-            .property(GraphDatabaseInternalSettings.netty_server_shutdown_quiet_period, 0);
+            .property(GraphDatabaseInternalSettings.netty_server_shutdown_quiet_period, 0)
+            // deactivate internal debug logs
+            .property(GraphDatabaseSettings.debug_log_enabled, false)
+            // deactivate user data collector
+            .property(GraphDatabaseSettings.index_background_sampling_enabled, false);
         if (connectorEnabled) {
             SocketAddress boltAddress = new SocketAddress(listenAddress, boltPort);
             propertiesBuilder.property(BoltConnector.enabled, true)
@@ -46,12 +50,8 @@ public class CommunityEmbeddedNeo4jServerFactory implements EmbeddedNeo4jServerF
                 // used by clients connecting via neo4j://, a wildcard is not a valid target so let Neo4j determine the host
                 .property(BoltConnector.advertised_address, boltAddress.isWildcard() ? new SocketAddress(boltPort) : boltAddress);
         }
+        // custom properties take precedence over the defaults set above
         neo4jProperties.forEach(propertiesBuilder::property);
-        // set string properties which are not available for Neo4j v4
-        // deactivate internal debug logs
-        propertiesBuilder.property("server.logs.debug.enabled", FALSE.toString());
-        // deactivate user data collector
-        propertiesBuilder.property("dbms.usage_report.enabled", FALSE.toString());
         Properties properties = propertiesBuilder.build();
         if (!plugins.isEmpty()) {
             properties.setProperty(EmbeddedNeo4jXOProvider.PROPERTY_XO_NEO4J_EMBEDDED_PLUGINS, plugins.stream()

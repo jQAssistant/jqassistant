@@ -80,3 +80,18 @@ All modules with the same root module share one store, which is held by the `Cac
 The `server` task opens the store and starts the embedded Neo4j with its HTTP and Bolt connectors (default ports 7474 and 7687).
 Users can explore the graph using the Neo4j Browser (optionally opened automatically) until the server is stopped by pressing `<Enter>`.
 In daemon mode the server keeps running until the process is terminated, e.g. for using jQAssistant in a container.
+
+=== 6.6. MCP Server
+
+The `mcp` task provides access to the graph for AI assistants:
+
+* An MCP client starts the task as a process and communicates with it using JSON-RPC messages via stdin and stdout.
+* The task determines the available rules, opens the store and starts the `MCPServer`.
+While the server is running `System.out` is redirected to `System.err`, as stdout is reserved for the protocol.
+* The client discovers the tools and calls them:
+`get-schema` and `get-concepts` evaluate the metadata of the graph model and the rule set without executing queries, `execute-cypher` executes a statement and returns a limited number of rows, enriched by source locations.
+By default (`jqassistant.mcp.read-only`), `execute-cypher` rejects writing statements for the embedded store based on the query type determined by `EXPLAIN`, and always rolls back the transaction.
+Statements are not restricted to read-only access.
+* The server stops when the client closes the connection (i.e. end of input), afterwards the store is closed.
+
+An embedded store is locked by the running server, i.e. it cannot be used by other jQAssistant processes at the same time.

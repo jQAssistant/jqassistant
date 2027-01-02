@@ -4,7 +4,7 @@
     <parent>
         <groupId>com.buschmais.jqassistant</groupId>
         <artifactId>parent</artifactId>
-        <version>2.10.0-SNAPSHOT</version>
+        <version>3.0.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>jqa-distribution-specification</artifactId>
@@ -60,6 +60,10 @@
             <groupId>com.buschmais.jqassistant.core</groupId>
             <artifactId>runtime</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.buschmais.jqassistant.core</groupId>
+            <artifactId>mcp</artifactId>
+        </dependency>
         <!-- The default plugins. Actually they're declared in .jqassistant.yml but here as well to ensure build order in an aggregated reactor -->
         <dependency>
             <groupId>com.buschmais.jqassistant.plugin</groupId>
@@ -93,7 +97,7 @@
         </dependency>
         <dependency>
             <groupId>com.buschmais.jqassistant.plugin</groupId>
-            <artifactId>maven3</artifactId>
+            <artifactId>maven</artifactId>
             <scope>provided</scope>
         </dependency>
     </dependencies>

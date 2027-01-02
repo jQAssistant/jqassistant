@@ -1,9 +1,9 @@
 @startuml
 
 node host as "Developer Machine / CI Agent" {
-  node jvm as "JVM (JDK 11 / 17+)" {
+  node jvm as "JVM (JDK 17+)" {
     component maven as "Maven\n+ jqassistant-maven-plugin"
-    component cli as "jQAssistant CLI\n(jqassistant-commandline-neo4jv4/v5)"
+    component cli as "jQAssistant CLI\n(jqassistant-commandline-neo4jv5)"
     component plugins as "jQAssistant Plugins\n(Plugin Class Loader)"
     database embedded as "Embedded Neo4j"
   }

@@ -99,6 +99,10 @@ This enables introducing rules into existing (legacy) systems and reducing techn
 |Extend by plugins
 |Scanners, rules and report formats are provided by plugins.
 Plugins can be developed independently of the core framework and are resolved from Maven repositories as configured by the user.
+
+|R-15
+|Provide access for AI assistants
+|AI assistants and coding agents can discover the graph model and the available concepts and execute Cypher statements using the Model Context Protocol (MCP).
 |===
 
 

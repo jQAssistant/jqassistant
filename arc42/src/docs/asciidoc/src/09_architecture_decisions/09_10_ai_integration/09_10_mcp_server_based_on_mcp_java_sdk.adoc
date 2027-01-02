@@ -1,0 +1,30 @@
+== 9.10.1. MCP Server Based on the MCP Java SDK Using stdio
+
+=== Status
+Accepted (since 3.0)
+
+=== Context
+AI assistants and coding agents shall be able to explore the graph of a software system (R-15).
+The Model Context Protocol (MCP) is an open protocol supported by many of these tools.
+The integration must work with the CLI and the Maven plugin (R-12), must not require additional infrastructure (QG 2) and must be maintainable by a small team (OC-1).
+
+The following alternatives have been considered:
+
+* *Existing MCP servers for Neo4j:* they do not know the descriptions of the graph model or the concepts of jQAssistant, and require a Neo4j server to be started separately (e.g. using the task `server`).
+* *Own implementation of the protocol:* avoids dependencies, but changes of the protocol have to be followed by the project.
+* *HTTP transport:* allows several clients to use one server, but requires a network port, protection against unauthorized access and a separately managed process.
+
+=== Decision
+jQAssistant provides its own MCP server in the module `core/mcp`, which is started by the CLI task and the Maven goal `mcp`:
+
+* The protocol is implemented by the MCP Java SDK (`io.modelcontextprotocol.sdk`, MIT license).
+* The only supported transport is `stdio`, i.e. the server is started and stopped by the MCP client.
+* The tools `get-schema`, `get-concepts` and `execute-cypher` are provided. By default, Cypher statements cannot modify the store, writing must be enabled explicitly (`jqassistant.mcp.read-only`, TR-10).
+
+=== Consequences
+* *Positive:* no additional infrastructure, network port or authentication is required.
+* *Positive:* clients can discover the graph model including its descriptions and the available concepts, also those provided by plugins.
+* *Positive:* changes of the protocol are covered by updates of the SDK.
+* *Negative:* the SDK and its transitive dependencies (e.g. Reactor) become part of the distributions, which increases the risk of library conflicts (TR-3).
+* *Negative:* stdout is reserved for the protocol; Maven must be executed in quiet and batch mode.
+* *Negative:* an embedded store is locked while the server is running, i.e. it cannot be used by other clients or tasks at the same time.
