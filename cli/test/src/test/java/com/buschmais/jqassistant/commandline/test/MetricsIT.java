@@ -1,8 +1,10 @@
 package com.buschmais.jqassistant.commandline.test;
 
-import javax.ws.rs.client.Client;
-import javax.ws.rs.client.ClientBuilder;
-import javax.ws.rs.client.WebTarget;
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 
 import com.buschmais.jqassistant.core.runtime.api.metrics.MeterRegistryFactory;
 
@@ -30,20 +32,19 @@ class MetricsIT extends AbstractCLIIT {
             .forPort(PUSHGATEWAY_PORT));
 
     @DistributionTest
-    void metrics() {
+    void metrics() throws IOException, InterruptedException {
         String pushgatewayAddress = "localhost:" + pushgatewayContainer.getMappedPort(PUSHGATEWAY_PORT);
         String[] args = new String[] { "analyze", "-D", "jqassistant.analyze.rule.directory=" + RULES_DIRECTORY, "-D",
             "jqassistant.metrics.prometheus.pushgateway.address=" + pushgatewayAddress };
         // Expecting exit code 2 for a constraint violation
         assertThat(execute(args).getExitCode()).isEqualTo(2);
 
-        Client client = ClientBuilder.newClient();
-        WebTarget webTarget = client.target("http://" + pushgatewayAddress)
-            .path("/metrics");
-        String response = webTarget.request()
-            .get(String.class);
-        client.close();
-        assertThat(response).contains(MeterRegistryFactory.METER_JQASSISTANT_DISTRIBUTION);
+        HttpRequest request = HttpRequest.newBuilder(URI.create("http://" + pushgatewayAddress + "/metrics"))
+            .build();
+        HttpResponse<String> response = HttpClient.newHttpClient()
+            .send(request, HttpResponse.BodyHandlers.ofString());
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body()).contains(MeterRegistryFactory.METER_JQASSISTANT_DISTRIBUTION);
     }
 
 }
