@@ -28,6 +28,9 @@
          ! Oliver B. Fischer, 2016-10-30
          !-->
         <org.apache.maven_dependency-tree.version>3.3.0</org.apache.maven_dependency-tree.version>
+        <!-- Only use the C1 compiler for the short-lived Maven processes started by the Maven Invoker Plugin, reduces execution time and CPU load.
+             Use -Dinvoker.mavenOpts=<options> to override it on the commandline. -->
+        <invoker.mavenOpts>-XX:TieredStopAtLevel=1</invoker.mavenOpts>
     </properties>
 
     <profiles>
